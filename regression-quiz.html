@@ -187,7 +187,7 @@ window.__QT=function(rows,types,color){
 <script>/* 每 4 題一組的升降級規則＋補救影片（套用新題庫.py 加的，2026-11-23）
    一組答對 ≥UP 題升一級、≤DOWN 題降一級、其他維持；答完 MAX 題停止。難度 1–3 級＝「最終難度」Excel */
 window.__BLK=(function(){
-  var C={"SIZE": 4, "MAX": 20, "START": 2, "UP": 3, "DOWN": 1, "LO": 1, "HI": 3}, VIDS={"km": [{"f": "km_t1_basic", "t": "分群基本概念", "len": "約 1 分鐘"}, {"f": "km_t2_distance", "t": "距離與資料前處理", "len": "約 1 分鐘"}, {"f": "km_t3_choose_k", "t": "選擇 K 與分群評估", "len": "約 1 分鐘"}, {"f": "km_t4_algorithm", "t": "演算法流程與計算", "len": "約 1 分鐘"}, {"f": "km_t5_init_limits", "t": "初始化、限制與進階方法", "len": "約 1 分鐘"}], "vz": [{"f": "vz_t1_chart_type", "t": "圖表類型選擇", "len": "約 4 分鐘"}, {"f": "vz_t2_purpose_data", "t": "視覺化目的與資料型態", "len": "約 2 分鐘"}, {"f": "vz_t3_misleading", "t": "誤導圖表與指標設計", "len": "約 4 分鐘"}, {"f": "vz_t4_design_color", "t": "圖表設計與配色", "len": "約 3 分鐘"}, {"f": "vz_t5_stats_advanced", "t": "統計解讀與進階圖表", "len": "約 4 分鐘"}], "dt": [{"f": "dt_t01_basic", "t": "基本概念與結構", "ids": [12, 3, 1, 2, 101, 16, 17, 19, 20, 25, 6, 27, 104, 9, 14, 26, 28, 30, 56, 107], "ab": true, "len": "2 個版本・各約 3 分鐘"}, {"f": "dt_t02_split", "t": "分裂準則與不純度", "ids": [102, 4, 22, 34, 40, 50, 55, 35, 36, 37, 39, 65, 41, 42, 69, 70, 83, 84, 86, 93, 111], "ab": true, "len": "2 個版本・各約 3 分鐘"}, {"f": "dt_t03_regtree", "t": "迴歸樹", "ids": [24, 29, 7, 108, 52, 92], "ab": true, "len": "2 個版本・各約 2–3 分鐘"}, {"f": "dt_t04_algo", "t": "演算法比較", "ids": [100, 68, 74, 75, 69, 95], "ab": true, "len": "2 個版本・各約 2–3 分鐘"}, {"f": "dt_t05_prune", "t": "過度配適與剪枝", "ids": [15, 32, 43, 44, 45, 57, 63, 76, 87], "ab": true, "len": "2 個版本・各約 2–3 分鐘"}, {"f": "dt_t06_pros", "t": "優點與適用情境", "ids": [8, 64, 78, 99], "ab": true, "len": "2 個版本・各約 2–3 分鐘"}, {"f": "dt_t07_cons", "t": "缺點與限制", "ids": [85, 110, 80, 46, 71, 82, 98], "ab": true, "len": "2 個版本・各約 2–3 分鐘"}, {"f": "dt_t08_ensemble", "t": "集成學習延伸", "ids": [79, 88, 89, 90, 109], "ab": true, "len": "2 個版本・各約 2–3 分鐘"}, {"f": "dt_t09_eval", "t": "模型評估與驗證", "ids": [51, 59, 60, 72, 73, 91, 97, 58, 96, 94], "ab": true, "len": "2 個版本・各約 3 分鐘"}, {"f": "dt_t10_practice", "t": "實務應用與解釋", "ids": [95, 18, 103, 105, 106, 62, 48, 49, 66, 67, 31, 81, 53, 77, 80], "ab": true, "len": "2 個版本・各約 2–3 分鐘"}], "reg": [{"f": "reg_t1_basic_scatter", "t": "基本概念與散佈圖", "len": "約 2 分鐘"}, {"f": "reg_t2_line_predict", "t": "迴歸線與預測", "len": "約 2 分鐘"}, {"f": "reg_t3_correlation", "t": "相關係數與關係強弱", "len": "約 2 分鐘"}, {"f": "reg_t4_outlier_diag", "t": "離群值與模型診斷", "len": "約 2 分鐘"}, {"f": "reg_t5_causal", "t": "因果與混淆陷阱", "len": "約 2 分鐘"}, {"f": "reg_t6_advanced", "t": "進階觀念", "ids": ["R0407", "R0409", "R0411", "R0609", "R0313", "R1209", "R0413", "R1007", "R0314", "R1210"], "len": "約 2 分鐘"}]}, RANGE={"km": "每支約 1 分鐘", "vz": "每支約 2–4 分鐘", "dt": "每支約 2–3 分鐘", "reg": "每支約 2 分鐘"}, NAME={1:"初級",2:"中級",3:"高級"}, COL={1:"#1a9e6e",2:"#c98a00",3:"#d4572a"};
+  var C={"SIZE": 4, "MAX": 20, "START": 2, "UP": 3, "DOWN": 1, "LO": 1, "HI": 3}, VIDS={"km": [{"f": "km_t1_basic", "t": "分群基本概念"}, {"f": "km_t2_distance", "t": "距離與資料前處理"}, {"f": "km_t3_choose_k", "t": "選擇 K 與分群評估"}, {"f": "km_t4_algorithm", "t": "演算法流程與計算"}, {"f": "km_t5_init_limits", "t": "初始化、限制與進階方法"}], "vz": [{"f": "vz_t1_chart_type", "t": "圖表類型選擇"}, {"f": "vz_t2_purpose_data", "t": "視覺化目的與資料型態"}, {"f": "vz_t3_misleading", "t": "誤導圖表與指標設計"}, {"f": "vz_t4_design_color", "t": "圖表設計與配色"}, {"f": "vz_t5_stats_advanced", "t": "統計解讀與進階圖表"}], "dt": [{"f": "dt_t01_basic", "t": "基本概念與結構", "ids": [12, 3, 1, 2, 101, 16, 17, 19, 20, 25, 6, 27, 104, 9, 14, 26, 28, 30, 56, 107], "ab": true}, {"f": "dt_t02_split", "t": "分裂準則與不純度", "ids": [102, 4, 22, 34, 40, 50, 55, 35, 36, 37, 39, 65, 41, 42, 69, 70, 83, 84, 86, 93, 111], "ab": true}, {"f": "dt_t03_regtree", "t": "迴歸樹", "ids": [24, 29, 7, 108, 52, 92], "ab": true}, {"f": "dt_t04_algo", "t": "演算法比較", "ids": [100, 68, 74, 75, 69, 95], "ab": true}, {"f": "dt_t05_prune", "t": "過度配適與剪枝", "ids": [15, 32, 43, 44, 45, 57, 63, 76, 87], "ab": true}, {"f": "dt_t06_pros", "t": "優點與適用情境", "ids": [8, 64, 78, 99], "ab": true}, {"f": "dt_t07_cons", "t": "缺點與限制", "ids": [85, 110, 80, 46, 71, 82, 98], "ab": true}, {"f": "dt_t08_ensemble", "t": "集成學習延伸", "ids": [79, 88, 89, 90, 109], "ab": true}, {"f": "dt_t09_eval", "t": "模型評估與驗證", "ids": [51, 59, 60, 72, 73, 91, 97, 58, 96, 94], "ab": true}, {"f": "dt_t10_practice", "t": "實務應用與解釋", "ids": [95, 18, 103, 105, 106, 62, 48, 49, 66, 67, 31, 81, 53, 77, 80], "ab": true}], "reg": [{"f": "reg_t1_basic_scatter", "t": "基本概念與散佈圖"}, {"f": "reg_t2_line_predict", "t": "迴歸線與預測"}, {"f": "reg_t3_correlation", "t": "相關係數與關係強弱"}, {"f": "reg_t4_outlier_diag", "t": "離群值與模型診斷"}, {"f": "reg_t5_causal", "t": "因果與混淆陷阱"}, {"f": "reg_t6_advanced", "t": "進階觀念", "ids": ["R0407", "R0409", "R0411", "R0609", "R0313", "R1209", "R0413", "R1007", "R0314", "R1210"]}]}, RANGE={}, NAME={1:"初級",2:"中級",3:"高級"}, COL={1:"#1a9e6e",2:"#c98a00",3:"#d4572a"};
   var esc=function(s){return String(s==null?"":s).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c];});};
   function init(){ return {lv:C.START,n:0,blk:[],cur:{lv:C.START,n:0,ok:0,ty:[]},seen:{},last:null}; }
   /* 從「目前這一級」挑題：同一組盡量不同題目類型、整體考比較少的類型優先、同分隨機；這一級沒題了才往旁邊一級借 */
@@ -944,7 +944,7 @@ window.ULAB={ev:ev, visit:visit, sid:sid,
 </script>
 <script>/* ============================================================
    成就系統（輕量版，2026-11-10）
-   - 做上線版.py 插進各主題頁（ULAB_TOPIC＝reg|km|dt|vz）與選主題頁（ULAB_TOPIC＝home）；原始檔不動
+   - 做上線版.py 插進各主題頁（ULAB_TOPIC＝reg|km|dt|vz|ar）與選主題頁（ULAB_TOPIC＝home）；原始檔不動
    - 只存在這台瀏覽器：localStorage "ulab_ach"（換電腦／清瀏覽資料就歸零）
    - 主題頁：偵測到就跳一個小提示；選主題頁：畫「我的成就」徽章牆
    - 隱藏彩蛋：牆上不列出，只在頁尾用很淡的一行字顯示找到幾個
@@ -954,9 +954,9 @@ window.ULAB={ev:ev, visit:visit, sid:sid,
 var TOPIC = window.ULAB_TOPIC || "";
 var KEY = "ulab_ach";
 var STEPS = ["life","guess","story","principle","lab","chaos","myth","quiz","diag","next"];
-var T = {reg:"迴歸分析", km:"K-means 分群", dt:"決策樹", vz:"資料視覺化"};
-var COLOR = {reg:"#17798E", km:"#2A78D6", dt:"#C7391F", vz:"#B26A00"};
-var TOPICS = ["reg","km","dt","vz"];
+var T = {reg:"迴歸分析", km:"K-means 分群", dt:"決策樹", vz:"資料視覺化", ar:"關聯法則"};
+var COLOR = {reg:"#17798E", km:"#2A78D6", dt:"#C7391F", vz:"#B26A00", ar:"#7B4BB7"};
+var TOPICS = ["reg","km","dt","vz","ar"];   // 2026-12-10 加第 5 單元 ar＝關聯法則
 
 // 徽章清單：每主題 3 個＋跨主題 4 個（顯示在牆上）；hidden＝彩蛋
 // name＝成就名（諧音梗）、desc＝怎麼拿、quip＝解鎖時的吐槽（要跟該主題內容有關）
@@ -973,10 +973,13 @@ var LIST = [
  {id:"vz_steps",  t:"vz",  icon:"🗡️", name:"圖窮匕見", desc:"把「資料視覺化」十步都走過一遍", quip:"十步走完，每一張圖藏的那把刀，你都看到了。"},
  {id:"vz_chaos",  t:"vz",  icon:"📺", name:"圖不驚人死不休", desc:"在「資料視覺化」的搞亂資料按 3 次以上", quip:"y 軸偷偷從 200 開始？某些新聞台已經在打聽你的聯絡方式。"},
  {id:"vz_quiz",   t:"vz",  icon:"➗", name:"分母控", desc:"做完「資料視覺化」的測驗", quip:"測驗完成。從今以後看到排行榜，你的第一句話都是：「分母是什麼？」"},
- {id:"all_open",  icon:"🗺️", name:"四處留情", desc:"四個主題都打開過", quip:"四個主題都點開過了。渣，但是很好學。"},
+ {id:"ar_steps",  t:"ar",  icon:"🛒", name:"一拍即合", desc:"把「關聯法則」十步都走過一遍", quip:"十步走完。你和關聯法則的提升度，遠遠大於 1。"},
+ {id:"ar_chaos",  t:"ar",  icon:"🛍️", name:"搭便車大師", desc:"在「關聯法則」的搞亂資料按 3 次以上", quip:"你塞了萬年爆款，信賴度衝上 95%。提升度冷冷地說：我還是 1。"},
+ {id:"ar_quiz",   t:"ar",  icon:"🍺", name:"尿布配啤酒", desc:"做完「關聯法則」的測驗", quip:"測驗完成。順帶一提，尿布配啤酒這個故事，到現在都還查不到原始出處。"},
+ {id:"all_open",  icon:"🗺️", name:"四處留情", desc:"五個主題都打開過", quip:"五個主題都點開過了。渣，但是很好學。"},
  {id:"two_day",   icon:"🔥", name:"一日雙修", desc:"同一天學了兩個不同主題", quip:"一天學兩個主題，你的大腦今天加班，而且沒有加班費。"},
- {id:"all_quiz",  icon:"🧠", name:"刷題狂魔", desc:"四個主題的測驗都做完", quip:"四個測驗都做完了。適性測驗表示：不知道還能出什麼給你。"},
- {id:"all_steps", icon:"🏆", name:"數據之神（自封）", desc:"四個主題的十步全部走完", quip:"四十步全部走完。名片可以印「全民數據科學家」了，雖然沒有人會認證。"},
+ {id:"all_quiz",  icon:"🧠", name:"刷題狂魔", desc:"五個主題的測驗都做完", quip:"五個測驗都做完了。適性測驗表示：不知道還能出什麼給你。"},
+ {id:"all_steps", icon:"🏆", name:"數據之神（自封）", desc:"五個主題的十步全部走完", quip:"五十步全部走完。名片可以印「全民數據科學家」了，雖然沒有人會認證。"},
  {id:"egg_owl",   hidden:1, icon:"🦉", name:"深夜食統", desc:"半夜 0 點到 5 點之間還在學", quip:"半夜還在學統計。晚睡和成績的相關係數，我們今天先不要算。"},
  {id:"egg_back",  hidden:1, icon:"🔁", name:"迴頭客", desc:"在兩個不同的日子回來學", quip:"你又回來了。這就是傳說中的「迴歸平均」嗎？"},
  {id:"egg_tutor", hidden:1, icon:"🙋", name:"問題兒童", desc:"問小助教 5 個問題", quip:"問了小助教 5 題。它很開心，但它的薪水沒有變多。"},
@@ -1081,8 +1084,8 @@ function touchDay(){
 }
 
 /* ---------- 走到 ⑩ 時：大大的「完成了！」框，選回選主題或下一個主題 ---------- */
-var FILE={reg:"regression.html", km:"kmeans.html", dt:"tree.html", vz:"road.html"};
-var ICON={reg:"📈", km:"🎯", dt:"🌳", vz:"📊"};
+var FILE={reg:"regression.html", km:"kmeans.html", dt:"tree.html", vz:"road.html", ar:"association.html"};
+var ICON={reg:"📈", km:"🎯", dt:"🌳", vz:"📊", ar:"🛒"};
 var doneShown=false;
 function finishCard(){
   if(doneShown || document.querySelector(".fin-wrap")) return;
@@ -1118,7 +1121,7 @@ function finishCard(){
     '<button class="x" aria-label="關閉">×</button><div class="big">🎉</div>'+
     '<h2>「'+T[TOPIC]+'」完成了！</h2>'+
     dots+
-    '<p>'+(nx?'十步全部走完，還有 '+left.length+' 個主題等你。接下來想做什麼？':'十步全部走完，四個主題你都學完了，太強了！')+'</p>'+
+    '<p>'+(nx?'十步全部走完，還有 '+left.length+' 個主題等你。接下來想做什麼？':'十步全部走完，'+TOPICS.length+' 個主題你都學完了，太強了！')+'</p>'+
     '<div class="btns">'+
     (nx?'<a class="go" href="'+FILE[nx]+'">'+ICON[nx]+' 繼續學下一個：'+T[nx]+' →</a>':'')+
     '<a class="home" href="index.html">← 回到選主題頁'+(nx?'':'，看看我的成就 🏅')+'</a></div>'+
@@ -1155,7 +1158,8 @@ if(TOPICS.indexOf(TOPIC)>=0){
     km:function(){ return document.querySelector("#cat-app h2.cat-h"); },
     dt:function(){ return document.querySelector("#cat-root #to-diag"); },
     vz:function(){ var a=document.getElementById("qDone"), b=document.getElementById("pDone");
-      return (a && a.style.display==="block") || (b && b.style.display==="block"); }
+      return (a && a.style.display==="block") || (b && b.style.display==="block"); },
+    ar:function(){ return document.querySelector("#arQuiz .qz-done"); }
   };
   setInterval(function(){ if(!(load().got||{})[TOPIC+"_quiz"] && DONE[TOPIC]()) unlock(TOPIC+"_quiz"); }, 2000);
 }

@@ -1,0 +1,1636 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>買了尿布又買啤酒，是真的嗎？用關聯法則找出值得推的搭配</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&family=Noto+Serif+TC:wght@700;900&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
+<!-- 2026-12-09 新增第 5 單元「關聯法則」：版型沿用 regression.html（.seg／.sh／.toy／.msg…），主題色紫色 -->
+<style>
+:root{
+  --bg:#F1ECF8; --paper:#F7F3FC; --card:#FFFFFF;
+  --ar:#7B4BB7; --ar-dk:#4B2A7B; --ar-lt:#EDE4F8;
+  --acc:#D9661A; --acc-lt:#FDEBDC;
+  --ink:#2A2238; --soft:#605878; --faint:#958DA8; --line:#DFD6EC;
+  --pos:#16A085; --zero:#8C9298; --neg:#C0392B;
+  --r:16px;
+  --sans:'Noto Sans TC','PingFang TC','Microsoft JhengHei',sans-serif;
+  --serif:'Noto Serif TC',serif; --mono:'JetBrains Mono',ui-monospace,monospace;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:var(--sans);background:var(--bg);color:var(--ink);line-height:1.8;-webkit-font-smoothing:antialiased}
+.wrap{max-width:1010px;margin:0 auto;padding:0 20px}
+
+/* 頁首 */
+.mast{padding-top:60px;padding-bottom:26px}
+.eyebrow{font:700 12px/1 var(--sans);letter-spacing:.2em;color:var(--ar);margin-bottom:16px}
+h1{font-family:var(--serif);font-weight:900;font-size:clamp(29px,5.4vw,46px);line-height:1.22}
+h1 em{font-style:normal;color:var(--acc)}
+.sub{color:var(--soft);max-width:58ch;font-size:16.5px;margin-top:16px}
+
+/* 導覽（原始檔用；上線版換成分頁導覽） */
+.rail{position:sticky;top:0;z-index:20;background:rgba(241,236,248,.94);backdrop-filter:blur(8px);padding:11px 0;border-bottom:1px solid var(--line);margin-bottom:32px}
+.rail-in{display:flex;gap:7px;overflow-x:auto;max-width:1010px;margin:0 auto;padding:0 20px}
+.rail a{flex:none;font:700 12px/1 var(--sans);padding:9px 12px;border-radius:99px;text-decoration:none;border:1.5px solid var(--line);background:var(--card);color:var(--soft);white-space:nowrap}
+.rail a:hover{border-color:var(--ar);color:var(--ar)}
+
+/* 區段 */
+.seg{margin-bottom:54px;scroll-margin-top:66px}
+.sh{display:flex;align-items:baseline;gap:11px;flex-wrap:wrap}
+.sh .no{font:700 11px/1 var(--mono);letter-spacing:.14em;color:#fff;background:var(--ar);padding:6px 8px;border-radius:5px}
+.sh .lb{font:700 12.5px/1 var(--sans);letter-spacing:.1em;color:var(--ar)}
+h2{font-family:var(--serif);font-weight:700;font-size:clamp(22px,3.4vw,30px);line-height:1.3;margin:9px 0 10px;color:var(--ar-dk)}
+h3{font-size:17px;color:var(--ar-dk);margin:0 0 8px}
+.lede{color:var(--soft);max-width:64ch;margin-bottom:22px;font-size:15.5px}
+.ttl{font-weight:700;font-size:16px;color:var(--ar-dk);margin:26px 0 12px}
+
+/* 卡 */
+.toy{background:var(--card);border:1px solid var(--line);border-radius:var(--r);overflow:hidden;margin-bottom:20px;box-shadow:0 1px 3px rgba(75,42,123,.06)}
+.toy-h{padding:15px 20px;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;background:var(--paper)}
+.toy-h .tt{font-weight:700;font-size:17px;color:var(--ar-dk)}
+.toy-h .ts{font-size:13px;color:var(--faint)}
+.toy-b{padding:20px}
+.split{display:grid;grid-template-columns:1.35fr 1fr;gap:20px;align-items:start}
+@media(max-width:820px){.split{grid-template-columns:1fr}}
+.daily{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px}
+.dl{background:var(--paper);border-radius:12px;padding:14px 16px;font-size:14px;color:var(--soft)}
+.dl b{color:var(--ar-dk);display:block;margin-bottom:3px}
+.dl .em{font-size:26px;line-height:1;display:block;margin-bottom:6px}
+
+/* 按鈕 */
+button{font-family:var(--sans);font-size:13.5px;cursor:pointer;border:none;border-radius:9px;padding:9px 13px;transition:.15s;font-weight:600;color:inherit}
+button:focus-visible,a:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+button:active{transform:translateY(1px)}
+button:disabled{opacity:.45;cursor:not-allowed}
+.b1{background:var(--ar);color:#fff}.b1:hover{background:var(--ar-dk)}
+a.b1{display:inline-block;text-decoration:none;border-radius:9px;font-weight:700}
+.b2{background:var(--card);border:1.5px solid var(--line);color:var(--soft)}
+.b2:hover{border-color:var(--ar);color:var(--ar)}
+.b2[aria-pressed="true"]{background:var(--ar);border-color:var(--ar);color:#fff}
+.bh{background:var(--acc);color:#fff}.bh:hover{filter:brightness(.95)}
+.row{display:flex;gap:8px;flex-wrap:wrap}
+.opt-col{display:grid;gap:9px;max-width:720px}
+.opt-col .b2{text-align:left;padding:13px 16px;font-size:15px;line-height:1.55}
+
+/* 訊息 */
+.msg{border-left:4px solid var(--acc);background:#FEF5EC;border-radius:0 11px 11px 0;padding:13px 16px;font-size:14.5px;line-height:1.75;margin-top:14px}
+.msg.g{border-color:var(--pos);background:#E4F5F0}
+.msg.r{border-color:var(--neg);background:#FBEAE8}
+.msg.p{border-color:var(--ar);background:var(--ar-lt)}
+.msg b{color:var(--ink)}
+.msg[hidden]{display:none}
+
+/* 故事 */
+.story{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;margin:18px 0}
+.story .st,.core .cc{background:var(--card);border:1.5px solid var(--line);border-radius:14px;padding:16px}
+.story .k{font:900 22px/1 var(--serif);color:var(--acc);margin-bottom:6px}
+.story .t,.core .t{font-weight:700;color:var(--ar-dk);margin-bottom:6px}
+.story .d{font-size:14px;color:var(--soft);line-height:1.7}
+.stage{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:18px 18px 14px;margin-bottom:16px}
+.scene-h{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:12px}
+.scene-h .tag{font:700 11px/1 var(--mono);letter-spacing:.12em;color:#fff;background:var(--acc);padding:6px 8px;border-radius:5px}
+.scene-h b{font-size:17px;color:var(--ar-dk)}
+.receipts{display:grid;grid-template-columns:repeat(6,1fr);gap:10px}
+@media(max-width:720px){.receipts{grid-template-columns:repeat(4,1fr)}}
+@media(max-width:420px){.receipts{grid-template-columns:repeat(3,1fr)}}
+.rc{position:relative;background:#FFFDF7;border:1.5px dashed #D8CBB5;border-radius:6px 6px 2px 2px;padding:8px 6px 10px;text-align:center;min-height:92px;
+  transition:opacity .35s ease,transform .35s ease,border-color .35s,background .35s}
+.rc::after{content:"";position:absolute;left:0;right:0;bottom:-6px;height:6px;background:radial-gradient(circle at 5px 0,transparent 4px,#FFFDF7 4.5px) repeat-x;background-size:10px 6px}
+.rc .no{display:block;font:700 10px/1 var(--mono);color:var(--faint);margin-bottom:6px;letter-spacing:.08em}
+.rc .it{display:inline-block;font-size:21px;line-height:1.25;margin:0 1px;border-radius:6px;padding:1px 2px;transition:background .3s,transform .3s}
+.rc.dim{opacity:.28}
+.rc.on{border-style:solid;border-color:var(--ar);background:#FBF8FF;transform:translateY(-3px)}
+.rc .it.hl{background:#FFE1C7;transform:scale(1.12)}
+.rc.in{animation:rcIn .45s cubic-bezier(.2,.8,.3,1) both}
+@keyframes rcIn{from{opacity:0;transform:translateY(16px)}}
+.scene-t{font-size:15px;line-height:1.8;margin:14px 0 4px;min-height:3.6em}
+.scene-t b{color:var(--ar-dk)}
+.scene-nav{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-top:12px}
+.scene-dots{display:flex;gap:6px;margin-left:auto}
+.scene-dots i{width:10px;height:10px;border-radius:50%;background:var(--line)}
+.scene-dots i.on{background:var(--ar)}
+.cmp{width:100%;border-collapse:collapse;font-size:14px;margin-top:10px}
+.cmp th,.cmp td{padding:8px 10px;border-bottom:1px solid var(--line);text-align:center}
+.cmp th:first-child,.cmp td:first-child{text-align:left}
+.cmp th{font-size:12px;color:var(--faint);font-weight:700}
+.cmp td.hi{font-weight:800;color:var(--pos)}
+.cmp td.lo{font-weight:800;color:var(--zero)}
+@media(prefers-reduced-motion:reduce){.rc,.rc .it{transition:none}.rc.in{animation:none}}
+
+/* 原理 */
+.core{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:12px}
+.core p{font-size:14.5px;line-height:1.75;margin:0 0 8px}
+.core .f{font:700 15px/1.5 var(--mono);color:var(--ar-dk);text-align:center;background:var(--ar-lt);border-radius:10px;padding:8px 6px}
+.core .ex{font-size:13px;color:var(--soft);background:var(--paper);border-radius:9px;padding:8px 10px}
+.core .q{font-size:15px;font-weight:700;color:var(--acc);margin-bottom:6px}
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px}
+.stp{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:18px}
+.stp .n{font:700 30px/1 var(--mono);color:var(--ar);opacity:.35}
+.stp .t{font-weight:700;font-size:16px;color:var(--acc);margin:8px 0 5px}
+.stp .d{font-size:13.5px;color:var(--soft);line-height:1.7}
+.liftbar{margin:8px 0 4px}
+.liftbar .tr{display:grid;grid-template-columns:1fr 1fr 1fr;border-radius:99px;overflow:hidden;height:16px}
+.liftbar .tr i:nth-child(1){background:var(--neg)}.liftbar .tr i:nth-child(2){background:var(--zero)}.liftbar .tr i:nth-child(3){background:var(--pos)}
+.liftbar .lb{display:grid;grid-template-columns:1fr 1fr 1fr;font-size:13px;margin-top:8px;gap:8px}
+.liftbar .lb div{text-align:center;line-height:1.5}
+.liftbar .lb b{display:block;font-family:var(--mono)}
+.liftbar .lb .a b{color:var(--neg)}.liftbar .lb .z b{color:var(--zero)}.liftbar .lb .p b{color:var(--pos)}
+details.more{margin-top:16px;background:var(--card);border:1.5px solid var(--line);border-radius:12px;padding:2px 16px}
+details.more>summary,details.myth>summary{cursor:pointer;font-weight:700;color:var(--ar-dk);padding:10px 0}
+details.more p{font-size:14.5px;color:var(--soft);margin:0 0 12px}
+
+/* 實驗台 */
+.ctlrow{display:grid;grid-template-columns:1fr 1fr auto;gap:16px;align-items:end;margin-bottom:14px}
+@media(max-width:720px){.ctlrow{grid-template-columns:1fr}}
+.ctl label{display:flex;justify-content:space-between;font-size:13px;font-weight:600;color:var(--soft);margin-bottom:4px}
+.ctl label b{font-family:var(--mono);color:var(--ar-dk)}
+input[type=range]{width:100%;accent-color:var(--ar);height:22px}
+svg.net{display:block;width:100%;height:auto;background:#FDFCFF;border-radius:11px;border:1px solid var(--line);touch-action:manipulation}
+.net .lk{transition:opacity .35s ease}
+.net .lk.off{opacity:0;pointer-events:none}
+.net .lk path.v{fill:none;stroke-linecap:round;transition:stroke .25s,stroke-width .25s}
+.net .lk path.hit{fill:none;stroke:transparent;stroke-width:16;cursor:pointer}
+.net .lk.sel path.v{filter:drop-shadow(0 0 3px rgba(123,75,183,.55))}
+.net .nd circle{fill:#fff;stroke:var(--ar);stroke-width:2}
+.net .nd.hot circle{stroke:var(--acc);stroke-dasharray:4 3}
+.net .nd text{font-family:var(--sans);text-anchor:middle;dominant-baseline:central}
+.net .nd .nm{font-size:12.5px;font-weight:700;fill:var(--ink)}
+.net .tag{font:700 11.5px var(--sans);fill:var(--ar-dk);paint-order:stroke;stroke:#fff;stroke-width:4px;text-anchor:middle}
+.legend{display:flex;gap:14px;flex-wrap:wrap;font-size:12.5px;color:var(--soft);margin-top:8px}
+.legend i{display:inline-block;width:22px;height:4px;border-radius:2px;vertical-align:middle;margin-right:5px}
+.detail{background:var(--paper);border-radius:12px;padding:14px 16px;font-size:14px}
+.detail .rule{font-size:17px;font-weight:800;color:var(--ar-dk);margin-bottom:8px}
+.detail .warn{font-size:12.5px;color:var(--acc);font-weight:700;margin:-4px 0 8px}
+.stats{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin-bottom:12px}
+.stx{background:var(--card);border-radius:10px;padding:9px 11px}
+.stx .k{font:500 11.5px/1.2 var(--sans);color:var(--faint)}
+.stx .v{font:700 20px/1.3 var(--mono);color:var(--ar-dk);margin-top:3px}
+.stx .v.pos{color:var(--pos)}.stx .v.zero{color:var(--zero)}.stx .v.neg{color:var(--neg)}
+.cbar{margin:6px 0 10px}
+.cbar .l{display:flex;justify-content:space-between;font-size:12.5px;color:var(--soft)}
+.cbar .t{height:12px;border-radius:99px;background:#E9E3F2;overflow:hidden}
+.cbar .t i{display:block;height:100%;border-radius:99px;transition:width .35s ease}
+.why{font-size:13.5px;line-height:1.75;color:var(--soft)}
+.why b{color:var(--ink)}
+.rt-wrap{max-height:280px;overflow:auto;border:1px solid var(--line);border-radius:11px;margin-top:14px;background:var(--card)}
+.rtab{width:100%;border-collapse:collapse;font-size:13.5px}
+.rtab th{position:sticky;top:0;background:var(--paper);text-align:right;font-weight:700;color:var(--faint);font-size:11.5px;padding:8px 10px;border-bottom:1.5px solid var(--line);white-space:nowrap}
+.rtab th:first-child,.rtab td:first-child{text-align:left}
+.rtab td{padding:7px 10px;border-bottom:1px solid var(--line);text-align:right;font-family:var(--mono);white-space:nowrap;cursor:pointer}
+.rtab td:first-child{font-family:var(--sans)}
+.rtab tr:hover td{background:var(--paper)}
+.rtab tr.sel td{background:var(--ar-lt);font-weight:700}
+.rtab .pos{color:var(--pos);font-weight:700}.rtab .zero{color:var(--zero)}.rtab .neg{color:var(--neg);font-weight:700}
+.cnt{font-size:13px;color:var(--soft);margin-top:10px}
+.cnt b{color:var(--ar-dk)}
+.quick{display:flex;gap:7px;flex-wrap:wrap;margin:0 0 14px}
+.quick span{font-size:13px;color:var(--faint);align-self:center;margin-right:2px}
+
+/* 搞亂資料 */
+.chaos-now{display:flex;align-items:center;gap:10px;flex-wrap:wrap;font-size:14px;margin-bottom:12px}
+.chaos-now .pill{font-weight:700;background:var(--acc-lt);color:var(--acc);border-radius:99px;padding:4px 12px}
+.cz{background:var(--card);border:1.5px solid var(--line);border-radius:var(--r);padding:18px 20px;margin-bottom:16px;scroll-margin-top:80px}
+.cz.done{border-color:var(--ar)}
+.cz h3{font-size:18px}
+.cz .p{font-size:14.5px;color:var(--soft);margin-bottom:10px}
+.cz .lbl{font:700 12px/1 var(--sans);letter-spacing:.1em;color:var(--faint);margin:14px 0 8px}
+.cz .row .b2{padding:11px 14px;font-size:14px}
+.mini{width:100%;border-collapse:collapse;font-size:13.5px;margin-top:10px}
+.mini th,.mini td{padding:7px 9px;border-bottom:1px solid var(--line);text-align:right;white-space:nowrap}
+.mini th:first-child,.mini td:first-child{text-align:left}
+.mini th{font-size:11.5px;color:var(--faint)}
+.mini td{font-family:var(--mono)}.mini td:first-child{font-family:var(--sans)}
+.mini .pos{color:var(--pos);font-weight:700}.mini .zero{color:var(--zero);font-weight:700}.mini .neg{color:var(--neg);font-weight:700}
+.tw{overflow-x:auto}
+.judge{display:grid;gap:12px;margin-top:6px}
+.jc{border:1.5px solid var(--line);border-radius:12px;padding:12px 14px;background:var(--paper)}
+.jc .q{font-weight:700;margin-bottom:8px;font-size:14.5px}
+
+/* 迷思 */
+.myths{display:grid;gap:10px;margin-bottom:26px}
+details.myth{background:var(--card);border:1.5px solid var(--line);border-radius:12px;padding:4px 16px}
+details.myth[open]{border-color:var(--ar)}
+details.myth>summary{color:var(--ink);line-height:1.6}
+.mq{display:inline-block;font:700 11.5px/1 var(--sans);color:#fff;background:var(--acc);border-radius:5px;padding:4px 7px;margin-right:9px;vertical-align:2px}
+.mb{font-size:14.5px;line-height:1.75;color:var(--soft);padding:2px 0 12px}
+.mb a{color:var(--ar);font-weight:700;white-space:nowrap}
+
+/* 測驗 */
+.qz{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:20px 22px}
+.qz-top{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;font-size:13px;color:var(--faint);margin-bottom:10px}
+.qz-top b{color:var(--ar-dk)}
+.qz-prog{height:6px;border-radius:99px;background:var(--ar-lt);overflow:hidden;margin-bottom:16px}
+.qz-prog i{display:block;height:100%;background:var(--ar);transition:width .3s}
+.qz-lv{letter-spacing:.1em;color:var(--acc)}
+.qz-q{font-size:17px;font-weight:700;line-height:1.7;margin-bottom:14px}
+.qz-opts{display:grid;gap:9px}
+.qz-opts button{text-align:left;background:var(--paper);border:2px solid var(--line);padding:12px 15px;font-size:15px;line-height:1.55;font-weight:500;color:var(--ink)}
+.qz-opts button:hover:not(:disabled){border-color:var(--ar)}
+.qz-opts button[aria-pressed="true"]{border-color:var(--ar);background:var(--ar-lt)}
+.qz-opts button.ok{border-color:var(--pos);background:#E4F5F0}
+.qz-opts button.no{border-color:var(--neg);background:#FBEAE8}
+.qz-opts button.idk{background:transparent;border-style:dashed;color:var(--soft);font-size:14px}
+.qz-opts button:disabled{opacity:1;cursor:default}
+.qz-conf{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:14px 0 4px;font-size:13.5px;color:var(--soft)}
+.qz-conf .b2{padding:7px 12px;font-size:13px}
+.qz-act{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-top:14px}
+.qz-fb{margin-top:14px}
+.qz-fb .msg{margin-top:0}
+.qz-blk{font-size:13px;color:var(--ar-dk);font-weight:700;margin-top:10px}
+.qz-done h3{font-size:20px}
+.qz-big{font:900 44px/1.1 var(--serif);color:var(--ar)}
+.vbox video{display:block;width:100%;max-width:640px;margin:10px 0 4px;border-radius:10px;background:#000}
+
+/* 診斷、下一步 */
+.dgrid{display:grid;gap:2px}
+.drow{display:grid;grid-template-columns:minmax(120px,170px) 1fr auto;gap:12px;align-items:center;padding:9px 0;border-bottom:1px solid var(--line);font-size:14.5px}
+.drow:last-child{border-bottom:none}
+.dots{display:flex;gap:5px;flex-wrap:wrap}.dots i{width:14px;height:14px;border-radius:50%}
+.dots i.o{background:var(--ar)}.dots i.x{border:2.5px solid var(--acc)}
+.dmis{border:1.5px solid var(--acc);border-radius:14px;padding:14px 16px;margin-top:10px;background:var(--card)}
+.dmis p{margin:0 0 6px;font-size:14.5px;line-height:1.7}
+.dmis .h{font-weight:800;color:var(--acc)}
+.dmis a{color:var(--ar);font-weight:700}
+.chk{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:8px;font-size:14px}
+.chk div{background:var(--paper);border-radius:10px;padding:9px 12px}
+.chk .y{color:var(--pos);font-weight:800}.chk .n{color:var(--faint)}
+.rec{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:14px 16px;border:1.5px solid var(--line);border-radius:12px;text-decoration:none;color:var(--ink);background:var(--card);margin-bottom:8px}
+.rec:hover{border-color:var(--ar)}
+.rec b{font-size:15px}.rec small{display:block;color:var(--soft);font-size:13px;font-weight:400;margin-top:2px}
+.rec span{font:700 12px var(--mono);color:var(--ar);white-space:nowrap}
+.rec .n{flex:none;display:grid;place-items:center;width:30px;height:30px;border-radius:50%;background:var(--ar);color:#fff;font:800 14px var(--mono)}
+.take{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px;margin-top:8px}
+.take div{background:var(--card);border:1.5px solid var(--line);border-radius:14px;padding:14px 16px;font-size:14.5px}
+.take b{display:block;color:var(--ar-dk);margin-bottom:4px}
+@media(max-width:560px){.drow{grid-template-columns:1fr auto}.drow .dots{grid-column:1/-1;grid-row:2}}
+
+.foot{background:var(--ar-dk);color:#D5C8EA;padding:30px 0;font-size:12.5px;margin-top:26px}
+.foot b{color:#fff;display:block;margin-bottom:8px;font-size:13.5px}
+.foot p{margin-bottom:5px;line-height:1.7}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+<script>window.AR_VIDS={};</script>
+<style>/* 十步標籤統一（做上線版.py 加的） */
+.u-row{margin:0 0 10px}
+.u-step{display:inline-flex;align-items:center;gap:9px;font:800 13px/1.2 'Noto Sans TC','Microsoft JhengHei',system-ui,sans-serif;letter-spacing:.06em;color:var(--u)}
+.u-step b{background:var(--u);color:#fff;border-radius:999px;padding:5px 11px;font-size:11.5px;letter-spacing:.12em}
+</style>
+<style>/* 開頭插畫（做上線版.py 加的） */
+.u-art{float:right;width:220px;height:132px;margin:0 0 14px 24px;border-radius:16px;display:grid;place-items:center;background:var(--u-lt);
+  --reg:#17798E;--km:#2A78D6;--dt:#C7391F;--vz:#B26A00;--ar:#7B4BB7;--gold:#B88412;--ink:#1F2328;--card:#FFFFFF}
+.u-art svg{width:190px;height:114px}
+@media(max-width:720px){.u-art{float:none;width:100%;height:110px;margin:0 0 16px}.u-art svg{height:96px}}
+#page-life .hero-life{clear:both}
+</style>
+<style>/* 背景花紋只在兩側（做上線版.py 加的） */body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='360' height='360'%3E%3Cg fill='none' stroke='%237B4BB7' stroke-width='2.5'%3E%3Cpath d='M40 70 Q90 40 140 70'/%3E%3Cpath d='M230 260 Q280 230 330 260'/%3E%3C/g%3E%3Cg fill='%237B4BB7'%3E%3Ccircle cx='40' cy='76' r='7'/%3E%3Ccircle cx='140' cy='76' r='7'/%3E%3Ccircle cx='230' cy='266' r='7'/%3E%3Ccircle cx='330' cy='266' r='7'/%3E%3Cpath d='M132 62 L142 70 L130 74 z'/%3E%3Cpath d='M322 252 L332 260 L320 264 z'/%3E%3C/g%3E%3C/svg%3E");background-size:360px 360px;opacity:0.16;-webkit-mask-image:linear-gradient(90deg,#000 0,#000 calc(50% - 545px),transparent calc(50% - 505px),transparent calc(50% + 505px),#000 calc(50% + 545px),#000 100%);mask-image:linear-gradient(90deg,#000 0,#000 calc(50% - 545px),transparent calc(50% - 505px),transparent calc(50% + 505px),#000 calc(50% + 545px),#000 100%)}</style>
+<style>/* 可點的方塊：滑鼠移上去浮起來（做上線版.py 加的） */
+@media (hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference){
+:where(button,[role=button],summary,select,.station,[data-goto],label:has(>input[type=checkbox]),label:has(>input[type=radio]),a[class]:not(p a):not(li a):not(.topic)):not(:disabled):not([aria-disabled=true]):not(nav *):not(.topbar *):not(.topnav *):not(.pg-bar *):not(.pg-foot *):not(#stationnav *):not(#pagefoot *):not([class*=stt]):not([class*=stt] *):not([class*=ach-] *):not(.fin-wrap *):not(#u-cover *){
+  transition:translate .16s ease,filter .16s ease}
+:where(button,[role=button],summary,select,.station,[data-goto],label:has(>input[type=checkbox]),label:has(>input[type=radio]),a[class]:not(p a):not(li a):not(.topic)):not(:disabled):not([aria-disabled=true]):not(nav *):not(.topbar *):not(.topnav *):not(.pg-bar *):not(.pg-foot *):not(#stationnav *):not(#pagefoot *):not([class*=stt]):not([class*=stt] *):not([class*=ach-] *):not(.fin-wrap *):not(#u-cover *):hover{
+  translate:0 -2px;filter:drop-shadow(0 5px 7px rgba(20,30,50,.18))}
+}
+</style>
+<style>/* iOS 防自動放大（做上線版.py 加的） */@supports (-webkit-touch-callout:none){input:not([type=range]):not([type=checkbox]):not([type=radio]):not([type=button]):not([type=submit]),textarea,select{font-size:16px!important}}</style>
+<!-- 搜尋引擎（做上線版.py 加的） -->
+<meta name="description" content="買了尿布又買啤酒是真的嗎？用超商發票互動學會關聯法則：支持度、信賴度、提升度，分辨真的有關聯和只是大家都在買，附 20 題適性測驗。">
+<link rel="canonical" href="https://statlulume-is-me.github.io/stat_1111/association.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="全民數據科學實驗室">
+<meta property="og:title" content="買了尿布又買啤酒，是真的嗎？用關聯法則找出值得推的搭配">
+<meta property="og:description" content="買了尿布又買啤酒是真的嗎？用超商發票互動學會關聯法則：支持度、信賴度、提升度，分辨真的有關聯和只是大家都在買，附 20 題適性測驗。">
+<meta property="og:url" content="https://statlulume-is-me.github.io/stat_1111/association.html">
+<meta property="og:image" content="https://statlulume-is-me.github.io/stat_1111/cover.jpg">
+<meta name="twitter:card" content="summary_large_image">
+</head>
+<body>
+
+<div class="wrap mast">
+<div class="u-art" style="--u-lt:#E3D6F4" aria-hidden="true"><svg viewBox="0 0 200 120" fill="none" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M58 56 H142 L134 100 H66 Z" fill="var(--ar)" opacity=".18" stroke="var(--ar)" stroke-width="3"/>
+        <path d="M76 56 L90 30 M124 56 L110 30" stroke="var(--ink)" stroke-width="2.5"/>
+        <g fill="var(--ar)"><circle cx="34" cy="34" r="12"/><circle cx="166" cy="34" r="12" opacity=".75"/></g>
+        <path d="M50 30 Q100 6 148 30" stroke="var(--ar)" stroke-width="3"/>
+        <path d="M140 23 L150 31 L138 35" stroke="var(--ar)" stroke-width="3"/>
+        <g fill="var(--card)" stroke="var(--ar)" stroke-width="2.5"><circle cx="84" cy="78" r="7"/><circle cx="104" cy="82" r="7"/><circle cx="122" cy="76" r="7"/></g>
+      </svg></div>
+  <a href="index.html" style="display:inline-block;margin:0 0 10px;font-size:14px;font-weight:700;color:inherit;opacity:.7;text-decoration:none">← 選主題</a>
+  <div class="eyebrow">全民數據科學實驗室 ｜ 我的生活 › 購物籃</div>
+  <h1>「買了尿布又買啤酒」<br>是<em>真的</em>，還是只是巧合？</h1>
+  <p class="sub">用關聯法則找答案。從「一起出現」看見「值不值得推」，並學會分辨「真的有關聯」和「只是大家都在買」。</p>
+</div>
+
+<nav class="rail"><div class="rail-in">
+  <a href="#s1">1 · 生活問題</a><a href="#s2">2 · 先猜答案</a><a href="#s3">3 · 故事動畫</a><a href="#s4">4 · 核心原理</a><a href="#s5">5 · 互動實驗</a>
+  <a href="#s6">6 · 搞亂資料</a><a href="#s7">7 · 迷思破解</a><a href="#s8">8 · 學習挑戰</a><a href="#s9">9 · 學習診斷</a><a href="#s10">10 · 下一步</a>
+</div></nav>
+
+<main class="wrap">
+
+<!-- ==================== STEP 1 生活問題 ==================== -->
+<section class="seg" id="s1">
+  <div class="u-row"><span class="u-step" style="--u:#7B4BB7"><b>STEP 1</b>生活問題</span></div><div style="display:none" class="sh"><span class="no">STEP 1</span><span class="lb">生活問題</span></div>
+  <h2>系統怎麼知道，要把什麼東西湊在一起？</h2>
+  <p class="lede">你每天都被「搭配推薦」包圍。它們背後常常用的是同一招：翻遍過去的購物紀錄，找出哪些東西總是一起出現。</p>
+  <div class="daily">
+    <div class="dl"><span class="em">🏪</span><b>超商貨架</b>為什麼洋芋片旁邊常常就是飲料冰櫃？</div>
+    <div class="dl"><span class="em">🛵</span><b>外送加購</b>點了炸雞，結帳前跳出「加 30 元配可樂？」</div>
+    <div class="dl"><span class="em">🎬</span><b>串流片單</b>「看完這部的人，也看了……」</div>
+  </div>
+  <div class="toy" style="margin-top:20px"><div class="toy-b">
+    <div style="font-weight:700;font-size:16px;color:var(--ar-dk);margin-bottom:8px">換你當店長</div>
+    <p style="color:var(--soft);font-size:15px;margin:0 0 10px">你開了一家手搖飲＋點心店，發現客人點「🧋 珍珠奶茶」時，常順手點一份「🍗 雞排」。你想推出「珍奶＋雞排」套餐。</p>
+    <p style="font-size:19px;font-weight:700;color:var(--ink);margin:0 0 10px">可是，是珍奶讓人想吃雞排？還是晚上八點本來就是珍奶和雞排的尖峰時段？</p>
+    <p style="color:var(--soft);font-size:14.5px;margin:0">這一單元要學會三個數字：<b>支持度</b>、<b>信賴度</b>、<b>提升度</b>。學完你就能分辨：哪些搭配是「真的有關聯」，哪些只是「大家都在買」。</p>
+  </div></div>
+</section>
+
+<!-- ==================== STEP 2 先猜答案 ==================== -->
+<section class="seg" id="s2">
+  <div class="u-row"><span class="u-step" style="--u:#7B4BB7"><b>STEP 2</b>先猜答案</span></div><div style="display:none" class="sh"><span class="no">STEP 2</span><span class="lb">先猜答案</span></div>
+  <h2>先憑直覺猜兩題</h2>
+  <p class="lede">猜錯沒關係，這兩題會留下來，第 9 步「學習診斷」會拿你的直覺和實驗結果對照。</p>
+  <div class="toy"><div class="toy-b">
+    <div style="font-weight:700;margin-bottom:10px">猜題 1：A 商品和 B 商品常常出現在同一張訂單，就代表「買 A 的人很可能會買 B」嗎？</div>
+    <div class="opt-col" id="g1">
+      <button class="b2" data-g="yes">對，常一起出現，就代表兩者關係很強</button>
+      <button class="b2" data-g="depends">不一定，要看 B 是不是本來就很多人買</button>
+      <button class="b2" data-g="no">不對，一起出現完全不代表什麼</button>
+    </div>
+    <div class="msg p" id="g1msg" hidden></div>
+  </div></div>
+  <div class="toy"><div class="toy-b">
+    <div style="font-weight:700;margin-bottom:10px">猜題 2：如果把「最低支持度門檻」設得非常高（只留很常出現的組合），會發生什麼事？</div>
+    <div class="opt-col" id="g2">
+      <button class="b2" data-g="better">留下來的都是最好、最值得推的搭配</button>
+      <button class="b2" data-g="lose">只剩熱門商品的組合，冷門但超精準的搭配會被漏掉</button>
+      <button class="b2" data-g="same">差不多，門檻高低影響不大</button>
+    </div>
+    <div class="msg p" id="g2msg" hidden></div>
+  </div></div>
+</section>
+
+<!-- ==================== STEP 3 故事動畫 ==================== -->
+<section class="seg" id="s3">
+  <div class="u-row"><span class="u-step" style="--u:#7B4BB7"><b>STEP 3</b>故事動畫</span></div><div style="display:none" class="sh"><span class="no">STEP 3</span><span class="lb">故事動畫</span></div>
+  <h2>深夜 11 點的超商，12 張發票</h2>
+  <p class="lede">店員小林一直覺得「泡麵＋茶葉蛋」是本店最強組合。我們把今晚的 12 張發票攤開，一幕一幕看。</p>
+  <div class="stage" id="story">
+    <div class="scene-h"><span class="tag" id="scTag">第 1 幕</span><b id="scTitle"></b></div>
+    <div class="receipts" id="rcGrid"></div>
+    <div class="scene-t" id="scText" aria-live="polite"></div>
+    <div id="scExtra"></div>
+    <div class="scene-nav">
+      <button class="b2" id="scPrev">← 上一幕</button>
+      <button class="b1" id="scNext">下一幕 →</button>
+      <button class="b2" id="scPlay">▶ 自動播放</button>
+      <div class="scene-dots" id="scDots"></div>
+    </div>
+  </div>
+  <div class="story">
+    <div class="st"><div class="k">起</div><div class="t">直覺</div><div class="d">泡麵和茶葉蛋常同框，店員覺得是最強組合。</div></div>
+    <div class="st"><div class="k">承</div><div class="t">攤開發票</div><div class="d">茶葉蛋幾乎每張單都有，有沒有買泡麵都一樣。</div></div>
+    <div class="st"><div class="k">轉</div><div class="t">真正的搭檔</div><div class="d">海苔洋芋片很少見，但只要出現，幾乎都帶著無糖綠茶。</div></div>
+    <div class="st"><div class="k">合</div><div class="t">用數字說話</div><div class="d">同框次數一樣多，「提升度」卻差很多。這就是關聯法則要算的東西。</div></div>
+  </div>
+</section>
+
+<!-- ==================== STEP 4 核心原理 ==================== -->
+<section class="seg" id="s4">
+  <div class="u-row"><span class="u-step" style="--u:#7B4BB7"><b>STEP 4</b>核心原理</span></div><div style="display:none" class="sh"><span class="no">STEP 4</span><span class="lb">核心原理</span></div>
+  <h2>三個數字，看穿一組搭配</h2>
+  <p class="lede">關聯法則就是：<b>從很多張購物籃裡，找出「買了 A 的人，也常買 B」這種規則，並用三個數字檢查它值不值得相信。</b>規則寫成 <b>A → B</b>，A 叫「前項」，B 叫「後項」。</p>
+
+  <div class="core">
+    <div class="cc"><div class="q">🧺 項目集</div><div class="t">購物籃裡的一組商品</div>
+      <p>例如 {洋芋片, 綠茶}。一張發票就是一個購物籃，裡面的商品組合就是項目集。</p>
+      <p class="ex">故事裡第 5 張發票：{茶葉蛋, 洋芋片, 綠茶}</p></div>
+    <div class="cc"><div class="q">📣 支持度 Support</div><div class="t">整間店有多常出現這組組合？</div>
+      <p class="f">A、B 同框的單數 ÷ 全部單數</p>
+      <p>太少見的組合，怕只是偶發，不值得大張旗鼓。</p>
+      <p class="ex">洋芋片＋綠茶：3 ÷ 12 ＝ 25%</p></div>
+    <div class="cc"><div class="q">🎯 信賴度 Confidence</div><div class="t">買了 A 的人，有多少比例也帶走 B？</div>
+      <p class="f">A、B 同框 ÷ 有 A 的單數</p>
+      <p>注意方向：「A → B」和「B → A」的信賴度可以不一樣。</p>
+      <p class="ex">洋芋片 → 綠茶：3 ÷ 3 ＝ 100%<br>泡麵 → 茶葉蛋：3 ÷ 4 ＝ 75%</p></div>
+    <div class="cc"><div class="q">🚀 提升度 Lift</div><div class="t">這組搭配，有沒有比「各買各的」更強？</div>
+      <p class="f">信賴度 ÷ B 本來的出現比例</p>
+      <p>把「B 本來就很多人買」這件事扣掉，才看得出真正的拉抬。</p>
+      <p class="ex">洋芋片 → 綠茶：100% ÷ 42% ≈ 2.4<br>泡麵 → 茶葉蛋：75% ÷ 75% ＝ 1.0</p></div>
+  </div>
+
+  <div class="ttl">提升度怎麼讀</div>
+  <div class="toy"><div class="toy-b">
+    <div class="liftbar"><div class="tr"><i></i><i></i><i></i></div>
+      <div class="lb"><div class="a"><b>&lt; 1</b>反而互斥<br><small>買了這個，就不太會買那個（例：御飯糰和泡麵，都是正餐）</small></div>
+        <div class="z"><b>≈ 1</b>互不相干<br><small>只是剛好都熱門（例：泡麵和茶葉蛋）</small></div>
+        <div class="p"><b>&gt; 1</b>真的互相拉抬<br><small>買了 A，買 B 的機會變高（例：洋芋片和綠茶）</small></div></div></div>
+  </div></div>
+
+  <div class="ttl">操作步驟</div>
+  <div class="steps">
+    <div class="stp"><div class="n">01</div><div class="t">收集購物籃</div><div class="d">把每一張發票（或每一次訂單）當成一個籃子，記下裡面有什麼。</div></div>
+    <div class="stp"><div class="n">02</div><div class="t">找常見組合</div><div class="d">設一個「最低支持度」，太少見的組合先濾掉。</div></div>
+    <div class="stp"><div class="n">03</div><div class="t">寫成規則</div><div class="d">把組合寫成 A → B，設「最低信賴度」，留下夠穩的規則。</div></div>
+    <div class="stp"><div class="n">04</div><div class="t">檢查是不是搭便車</div><div class="d">看提升度：≈1 的只是 B 本來就熱門；&gt;1 才是真的拉抬。</div></div>
+  </div>
+  <div class="msg" style="margin-top:16px"><b>記住三件事：</b>支持度看「常不常見」；信賴度看「買了 A 多常帶 B」；提升度看「是不是只是大家都在買」。三個一起看，才不會被騙。</div>
+  <details class="more"><summary>進階：多個商品的規則、Apriori 的偷懶技巧</summary>
+    <p>規則的前項可以不只一個商品，例如 {啤酒, 洋芋片} → 魷魚絲。商品一多，組合數會爆炸（10 種商品就有上千種組合）。</p>
+    <p>常用的 <b>Apriori 演算法</b>有個聰明的偷懶原則：<b>如果 {A, B} 本身就不常見，那 {A, B, C} 一定更不常見</b>，所以可以直接跳過不算。這讓電腦只需要檢查一小部分組合。</p>
+  </details>
+</section>
+
+<!-- ==================== STEP 5 互動實驗 ==================== -->
+<section class="seg" id="s5">
+  <div class="u-row"><span class="u-step" style="--u:#7B4BB7"><b>STEP 5</b>互動實驗</span></div><div style="display:none" class="sh"><span class="no">STEP 5</span><span class="lb">互動實驗</span></div>
+  <h2>自己調門檻，看規則怎麼被篩出來</h2>
+  <p class="lede">這是一家超商深夜 200 張發票（模擬資料）。每個圓圈是一種商品，越大代表越多人買；每支箭頭是一條規則 A → B，越粗代表信賴度越高。拖動兩個滑桿，看箭頭一條條消失；點任何一支箭頭或表格裡的一列，右邊會拆解給你看。</p>
+  <div class="toy" id="lab">
+    <div class="toy-h"><div><div class="tt">實驗台 ｜ 深夜超商 200 張發票</div><div class="ts">打開「顯示提升度」，箭頭會依提升度上色</div></div></div>
+    <div class="toy-b">
+      <div class="quick" id="labQuick"><span>直接看：</span></div>
+      <div id="labBoard"></div>
+      <div class="msg p" id="labReveal" hidden></div>
+    </div>
+  </div>
+</section>
+
+<!-- ==================== STEP 6 搞亂資料 ==================== -->
+<section class="seg" id="s6">
+  <div class="u-row"><span class="u-step" style="--u:#7B4BB7"><b>STEP 6</b>搞亂資料</span></div><div style="display:none" class="sh"><span class="no">STEP 6</span><span class="lb">搞亂資料</span></div>
+  <h2>關聯法則什麼時候會騙人？</h2>
+  <p class="lede">五個反直覺按鈕。每一個都照「<b>先猜 → 按下 → 再解釋</b>」：先選你覺得會發生什麼，再按下去看實驗台怎麼變。</p>
+  <div class="toy">
+    <div class="toy-b">
+      <div class="chaos-now">目前的資料：<span class="pill" id="czNow">原始 200 張發票</span><button class="b2" id="czReset">↺ 還原資料</button></div>
+      <div id="czBoard"></div>
+    </div>
+  </div>
+
+  <div class="cz" id="c1">
+    <h3>💣 1. 塞入萬年爆款</h3>
+    <p class="p">我們在 95% 的發票裡都塞進「🛍️ 塑膠袋」。幾乎每個人都買，當然也會跟每樣東西同框。</p>
+    <div class="lbl">先猜：「泡麵 → 塑膠袋」這條規則會變成？</div>
+    <div class="row" data-guess="c1">
+      <button class="b2" data-v="a">信賴度很高，提升度也很高：超強關聯</button>
+      <button class="b2" data-v="b">信賴度很高，但提升度 ≈ 1：只是搭便車</button>
+      <button class="b2" data-v="c">信賴度和提升度都很低</button>
+    </div>
+    <div class="lbl">再按下去</div>
+    <button class="bh" data-apply="c1">💣 塞入萬年爆款</button>
+    <div class="cz-out" id="c1out"></div>
+  </div>
+
+  <div class="cz" id="c2">
+    <h3>🎯 2. 製造超冷門神準組合</h3>
+    <p class="p">加進 2 張發票，兩張都只買了「🍍 鳳梨酥」和「🎁 烏龍茶禮盒」，其他 200 張完全沒人買這兩樣。</p>
+    <div class="lbl">先猜：「鳳梨酥 → 烏龍茶禮盒」的提升度會是？</div>
+    <div class="row" data-guess="c2">
+      <button class="b2" data-v="a">很普通，大約 1</button>
+      <button class="b2" data-v="b">超高，破 100</button>
+      <button class="b2" data-v="c">算不出來，資料太少</button>
+    </div>
+    <div class="lbl">再按下去</div>
+    <button class="bh" data-apply="c2">🎯 加入冷門神準組合</button>
+    <div class="cz-out" id="c2out"></div>
+  </div>
+
+  <div class="cz" id="c3">
+    <h3>🔀 3. 打亂籃子邊界</h3>
+    <p class="p">原本一張發票＝一個籃子。改成「同一天、同一位客人的所有消費」＝一個籃子。有 30 位客人晚餐來買泡麵，宵夜又回來一次。</p>
+    <div class="lbl">先猜：改成「一人一天一籃」後，「泡麵 → 啤酒」會？</div>
+    <div class="row" data-guess="c3">
+      <button class="b2" data-v="a">變強</button>
+      <button class="b2" data-v="b">變弱</button>
+      <button class="b2" data-v="c">完全不變，資料是同一份</button>
+    </div>
+    <div class="lbl">再按下去</div>
+    <button class="bh" data-apply="c3">🔀 改成「一人一天一籃」</button>
+    <div class="cz-out" id="c3out"></div>
+  </div>
+
+  <div class="cz" id="c4">
+    <h3>📉 4. 門檻設太死</h3>
+    <p class="p">把最低支持度一口氣拉到 25%：只有超過四分之一發票都出現的組合才能留下來。</p>
+    <div class="lbl">先猜：最有特色的「洋芋片 → 綠茶」（提升度約 3）會？</div>
+    <div class="row" data-guess="c4">
+      <button class="b2" data-v="a">還在，好規則不怕門檻</button>
+      <button class="b2" data-v="b">消失了</button>
+    </div>
+    <div class="lbl">再按下去</div>
+    <button class="bh" data-apply="c4">📉 支持度拉到 25%</button>
+    <div class="cz-out" id="c4out"></div>
+  </div>
+
+  <div class="cz" id="c5">
+    <h3>🎭 5. 混淆因果方向</h3>
+    <p class="p">規則算出來了，但「該不該照著推」是另一回事。下面四個情境，你覺得值得照做嗎？</p>
+    <div class="judge" id="judge"></div>
+  </div>
+</section>
+
+<!-- ==================== STEP 7 迷思破解 ==================== -->
+<section class="seg" id="s7">
+  <div class="u-row"><span class="u-step" style="--u:#7B4BB7"><b>STEP 7</b>迷思破解</span></div><div style="display:none" class="sh"><span class="no">STEP 7</span><span class="lb">迷思破解</span></div>
+  <h2>這些說法，你信了幾個？</h2>
+  <p class="lede">點開每一句，看看真相，以及可以回到哪裡親手驗證。</p>
+  <div class="myths">
+    <details class="myth" id="m1"><summary><span class="mq">迷思 1</span>「信賴度 80%，代表推 B 一定會中 8 成。」</summary>
+      <div class="mb"><b>真相：</b>信賴度是「過去的資料裡，買 A 的單有 80% 也有 B」。那些人很多本來就會買 B，推不推都一樣；也有人根本不看推播。它不等於未來推播的轉換率，上線前最好用小規模測試比一比。 <a href="#c1">到 💣 塞入萬年爆款驗證 →</a></div></details>
+    <details class="myth" id="m2"><summary><span class="mq">迷思 2</span>「提升度越高，這條規則就越有商業價值。」</summary>
+      <div class="mb"><b>真相：</b>如果支持度極低，可能只是兩三張單的特例。2 張單就能做出提升度破百的規則，拿去全店促銷只會白忙一場。要和支持度一起看。 <a href="#c2">到 🎯 冷門神準組合驗證 →</a></div></details>
+    <details class="myth" id="m3"><summary><span class="mq">迷思 3</span>「關聯法則找到的就是因果關係。」</summary>
+      <div class="mb"><b>真相：</b>共現不等於因果。洋芋片和綠茶常一起買，可能是「追劇的人」兩樣都要，不是洋芋片讓人想喝綠茶。還要看時間先後、情境和其他干擾因素。 <a href="#c5">到 🎭 混淆因果方向驗證 →</a></div></details>
+    <details class="myth" id="m4"><summary><span class="mq">迷思 4</span>「門檻越低，找到的規則越多越好。」</summary>
+      <div class="mb"><b>真相：</b>門檻太低，規則會爆炸，大量只出現一兩次的雜訊會淹沒重點；門檻太高，又會把小眾但精準的搭配濾掉。門檻是要調的，沒有越低越好或越高越好。 <a href="#c4">到 📉 門檻設太死驗證 →</a></div></details>
+    <details class="myth" id="m5"><summary><span class="mq">迷思 5</span>「兩組商品同框次數一樣多，關聯就一樣強。」</summary>
+      <div class="mb"><b>真相：</b>故事裡「泡麵＋茶葉蛋」和「洋芋片＋綠茶」都同框 3 張（支持度一樣），提升度卻是 1.0 和 2.4。同框多，可能只是兩樣都熱門。 <a href="#s3">回故事動畫看一次 →</a></div></details>
+  </div>
+</section>
+
+<!-- ==================== STEP 8 學習挑戰 ==================== -->
+<section class="seg" id="s8">
+  <div class="u-row"><span class="u-step" style="--u:#7B4BB7"><b>STEP 8</b>學習挑戰</span></div><div style="display:none" class="sh"><span class="no">STEP 8</span><span class="lb">學習挑戰</span></div>
+  <h2>20 題適性測驗</h2>
+  <p class="lede">每 4 題一組：答對 3 題以上，下一組變難；答對 1 題以下，下一組變簡單。每題答完馬上告訴你答案和解析；不會就按「我不知道」，診斷會更準。</p>
+  <div class="qz" id="arQuiz"></div>
+</section>
+
+<!-- ==================== STEP 9 學習診斷 ==================== -->
+<section class="seg" id="s9">
+  <div class="u-row"><span class="u-step" style="--u:#7B4BB7"><b>STEP 9</b>學習診斷</span></div><div style="display:none" class="sh"><span class="no">STEP 9</span><span class="lb">學習診斷</span></div>
+  <h2>你的關聯法則診斷報告</h2>
+  <p class="lede">整合你在第 2 步的直覺、第 5～6 步的實驗紀錄，以及第 8 步的錯題和確定度。</p>
+  <div id="arDiag"></div>
+</section>
+
+<!-- ==================== STEP 10 下一步 ==================== -->
+<section class="seg" id="s10">
+  <div class="u-row"><span class="u-step" style="--u:#7B4BB7"><b>STEP 10</b>下一步建議</span></div><div style="display:none" class="sh"><span class="no">STEP 10</span><span class="lb">下一步建議</span></div>
+  <h2>接下來，最值得做的三件事</h2>
+  <p class="lede">依你的作答和操作紀錄挑出來的。</p>
+  <div id="arNext"></div>
+  <div class="ttl">帶走三件事</div>
+  <div class="take">
+    <div><b>📣 支持度：常不常見</b>太少見的組合，再神準也可能只是巧合。</div>
+    <div><b>🎯 信賴度：買 A 多常帶 B</b>有方向性，也不等於未來推播的命中率。</div>
+    <div><b>🚀 提升度：是不是搭便車</b>≈1 只是大家都在買；&gt;1 才是真的拉抬；共現仍不等於因果。</div>
+  </div>
+  <div style="text-align:center;padding:36px 16px 40px"><p style="margin:0 0 12px;font-size:17px;font-weight:700">接下來去哪裡？</p>
+    <a data-nav="1" href="index.html" target="_top" style="display:inline-block;padding:12px 22px;border-radius:10px;font-weight:700;text-decoration:none;margin:6px;border:2px solid #7B4BB7;color:#7B4BB7;background:#fff">回到首頁</a>
+    <a data-nav="1" href="tree.html" target="_top" style="display:inline-block;padding:12px 22px;border-radius:10px;font-weight:700;text-decoration:none;margin:6px;background:#C7391F;color:#fff">去學決策樹</a>
+    <a data-nav="1" href="road.html" target="_top" style="display:inline-block;padding:12px 22px;border-radius:10px;font-weight:700;text-decoration:none;margin:6px;background:#B26A00;color:#fff">去學資料視覺化</a></div>
+</section>
+
+</main>
+
+<footer class="foot"><div class="wrap">
+  <b>資料說明</b>
+  <p>本單元的超商發票、手搖飲店情境皆為教學用模擬資料，依常見購物型態設計，不是任何真實門市的紀錄。</p>
+  <p>「尿布與啤酒」是資料探勘課常被引用的故事，但原始出處與細節說法不一，本單元只把它當作引發思考的例子。</p>
+  <p>Agrawal, R., Imieliński, T., &amp; Swami, A. (1993). Mining association rules between sets of items in large databases. <i>Proceedings of the ACM SIGMOD</i>, 207–216.</p>
+</div></footer>
+
+<script>
+(function(){
+"use strict";
+/* ===================== 共用：狀態（只存在這台瀏覽器） ===================== */
+var KEY="ar_state";
+var MEMO=null;
+function load(){ try{ var v=localStorage.getItem(KEY); if(v && !MEMO) return JSON.parse(v)||{}; }catch(e){} return MEMO?JSON.parse(MEMO):{}; }
+var S=load(); S.guess=S.guess||{}; S.lab=S.lab||{sl:0,sel:0,lift:0}; S.chaos=S.chaos||{}; S.judge=S.judge||{};
+function save(){ var j=JSON.stringify(S); try{ localStorage.setItem(KEY,j); MEMO=null; }catch(e){ MEMO=j; } refreshReports(); }
+function ev(t,d){ try{ if(window.ULAB&&ULAB.ev) ULAB.ev(t,d); }catch(e){} }
+function $(id){ return document.getElementById(id); }
+function pct(x){ return (x*100>=10||x===0?Math.round(x*100):Math.round(x*1000)/10)+"%"; }
+function f2(x){ return isFinite(x)?(x>=10?Math.round(x):Math.round(x*100)/100).toString():"—"; }
+function liftCls(l){ return l>=1.2?"pos":(l<=0.83?"neg":"zero"); }
+function liftWord(l){ return l>=1.2?"真的互相拉抬":(l<=0.83?"反而互斥":"互不相干（≈1）"); }
+
+/* ===================== 資料：深夜超商 200 張發票（固定種子，每次都一樣） ===================== */
+var ITEMS=[{n:"茶葉蛋",e:"🥚"},{n:"泡麵",e:"🍜"},{n:"無糖綠茶",e:"🍵"},{n:"海苔洋芋片",e:"🥔"},{n:"啤酒",e:"🍺"},{n:"魷魚絲",e:"🦑"},{n:"御飯糰",e:"🍙"},{n:"衛生紙",e:"🧻"},
+  {n:"塑膠袋",e:"🛍️"},{n:"鳳梨酥",e:"🍍"},{n:"烏龍茶禮盒",e:"🎁"}];
+var EGG=0,NOODLE=1,TEA=2,CHIPS=3,BEER=4,SQUID=5,ONIGIRI=6,TISSUE=7,BAG=8,PINE=9,GIFT=10;
+function rng(a){ return function(){ a|=0; a=a+0x6D2B79F5|0; var t=Math.imul(a^a>>>15,1|a); t=t+Math.imul(t^t>>>7,61|t)^t; return ((t^t>>>14)>>>0)/4294967296; }; }
+function genBase(){
+  var r=rng(20261209), B=[], C=[];
+  for(var i=0;i<200;i++){
+    var on=r()<.30, nd=r()<(on?.12:.42), eg=r()<.72, ch=r()<.12, te=r()<(ch?.85:.18), be=r()<.13, ti=r()<.06;
+    if(i<60){ if(i%2===0){ nd=true; be=false; } else { be=r()<.7; nd=false; } }   // 30 位客人：晚餐買泡麵、宵夜回來買啤酒
+    var sq=r()<(be?.6:.04);
+    var b=[]; if(eg)b.push(EGG); if(nd)b.push(NOODLE); if(te)b.push(TEA); if(ch)b.push(CHIPS); if(be)b.push(BEER); if(sq)b.push(SQUID); if(on)b.push(ONIGIRI); if(ti)b.push(TISSUE);
+    if(!b.length) b.push(EGG);
+    B.push(b); C.push(i<60?Math.floor(i/2):30+i);
+  }
+  return {b:B,c:C,items:[0,1,2,3,4,5,6,7],label:"原始 200 張發票"};
+}
+var BASE=genBase();
+function variant(k){
+  var d={b:BASE.b.map(function(x){return x.slice();}),c:BASE.c.slice(),items:BASE.items.slice(),label:BASE.label};
+  if(k==="c1"){ var r=rng(77); d.b.forEach(function(x){ if(r()<.95) x.push(BAG); }); d.items.push(BAG); d.label="塞入萬年爆款「塑膠袋」"; }
+  if(k==="c2"){ d.b.push([PINE,GIFT]); d.b.push([PINE,GIFT]); d.c.push(900,901); d.items.push(PINE,GIFT); d.label="加入 2 張冷門神準發票（202 張）"; }
+  if(k==="c3"){ var m={}, out=[]; d.b.forEach(function(x,i){ var c=d.c[i]; if(!(c in m)){ m[c]=out.length; out.push([]); } var t=out[m[c]]; x.forEach(function(it){ if(t.indexOf(it)<0) t.push(it); }); });
+    d.b=out; d.label="一人一天一籃（"+out.length+" 籃）"; }
+  return d;
+}
+function mine(d){
+  var N=d.b.length, cnt={}, pair={};
+  d.items.forEach(function(i){ cnt[i]=0; });
+  d.b.forEach(function(x){ x.forEach(function(i){ cnt[i]=(cnt[i]||0)+1; });
+    for(var p=0;p<x.length;p++) for(var q=0;q<x.length;q++) if(p!==q){ var k=x[p]+">"+x[q]; pair[k]=(pair[k]||0)+1; } });
+  var rules=[];
+  d.items.forEach(function(a){ d.items.forEach(function(b){ if(a===b) return; var n=pair[a+">"+b]||0; if(!n) return;
+    var conf=n/cnt[a], pb=cnt[b]/N; rules.push({a:a,b:b,n:n,na:cnt[a],nb:cnt[b],N:N,sup:n/N,conf:conf,pb:pb,lift:conf/pb}); }); });
+  return {N:N,cnt:cnt,rules:rules,items:d.items};
+}
+function findRule(M,a,b){ for(var i=0;i<M.rules.length;i++){ var r=M.rules[i]; if(r.a===a&&r.b===b) return r; } return null; }
+function rname(r){ return ITEMS[r.a].e+" "+ITEMS[r.a].n+" → "+ITEMS[r.b].e+" "+ITEMS[r.b].n; }
+
+/* ===================== 實驗台（第 5、6 步共用） ===================== */
+var NS="http://www.w3.org/2000/svg";
+function el(tag,attrs,parent){ var e=document.createElementNS(NS,tag); for(var k in attrs) e.setAttribute(k,attrs[k]); if(parent) parent.appendChild(e); return e; }
+var COL={pos:"#16A085",zero:"#A3A8AE",neg:"#C0392B",plain:"#7B4BB7"};
+function Board(root,opt){
+  var self=this, uid="b"+Math.random().toString(36).slice(2,7);
+  this.sup=opt.sup||0.05; this.conf=opt.conf||0.4; this.showLift=false; this.sel=null; this.onSel=opt.onSel||function(){}; this.onCtl=opt.onCtl||function(){};
+  root.innerHTML='<div class="ctlrow">'+
+    '<div class="ctl"><label>最低支持度 <b class="vs"></b></label><input type="range" class="rs" min="0.5" max="40" step="0.5" aria-label="最低支持度"></div>'+
+    '<div class="ctl"><label>最低信賴度 <b class="vc"></b></label><input type="range" class="rc2" min="10" max="100" step="5" aria-label="最低信賴度"></div>'+
+    '<button class="b2 lt" aria-pressed="false">🚀 顯示提升度</button></div>'+
+    '<div class="split"><div><svg class="net" viewBox="0 0 560 460" role="img" aria-label="商品關聯網路圖：圓圈是商品，箭頭是規則"></svg>'+
+    '<div class="legend"></div></div><div class="detail" aria-live="polite"></div></div>'+
+    '<div class="cnt"></div><div class="rt-wrap"><table class="rtab"><thead></thead><tbody></tbody></table></div>';
+  this.q=function(s){ return root.querySelector(s); };
+  this.svg=this.q("svg"); this.rs=this.q(".rs"); this.rc=this.q(".rc2"); this.lt=this.q(".lt");
+  this.uid=uid;
+  this.rs.addEventListener("input",function(){ self.sup=+self.rs.value/100; self.filter(); self.onCtl("sup"); });
+  this.rc.addEventListener("input",function(){ self.conf=+self.rc.value/100; self.filter(); self.onCtl("conf"); });
+  this.lt.addEventListener("click",function(){ self.showLift=!self.showLift; self.lt.setAttribute("aria-pressed",self.showLift); self.paint(); self.onCtl("lift"); });
+  this.q("tbody").addEventListener("click",function(e){ var tr=e.target.closest("tr[data-k]"); if(tr){ var p=tr.dataset.k.split(">"); self.select(+p[0],+p[1],true); } });
+}
+Board.prototype.setThr=function(sup,conf){ if(sup!=null) this.sup=sup; if(conf!=null) this.conf=conf; this.filter(); };
+Board.prototype.setData=function(d){
+  this.M=mine(d); var M=this.M, svg=this.svg, self=this; svg.innerHTML="";
+  var defs=el("defs",{},svg);
+  Object.keys(COL).forEach(function(k){ var m=el("marker",{id:self.uid+k,viewBox:"0 0 10 10",refX:"7",refY:"5",markerWidth:"4.2",markerHeight:"4.2",orient:"auto-start-reverse"},defs);
+    el("path",{d:"M0 0 L10 5 L0 10 z",fill:COL[k]},m); });
+  var n=M.items.length, P={};
+  M.items.forEach(function(it,i){ var t=-Math.PI/2+2*Math.PI*i/n; P[it]={x:280+178*Math.cos(t),y:232+150*Math.sin(t),r:13+28*Math.sqrt(M.cnt[it]/M.N),c:Math.cos(t),s:Math.sin(t)}; });
+  this.P=P;
+  var gl=el("g",{},svg); this.links={};
+  M.rules.forEach(function(r){
+    var a=P[r.a], b=P[r.b], dx=b.x-a.x, dy=b.y-a.y, L=Math.hypot(dx,dy), ux=dx/L, uy=dy/L, nx=-uy, ny=ux;
+    var sx=a.x+ux*a.r, sy=a.y+uy*a.r, ex=b.x-ux*(b.r+5), ey=b.y-uy*(b.r+5), cx=(sx+ex)/2+nx*26, cy=(sy+ey)/2+ny*26;
+    var d="M"+sx.toFixed(1)+" "+sy.toFixed(1)+" Q"+cx.toFixed(1)+" "+cy.toFixed(1)+" "+ex.toFixed(1)+" "+ey.toFixed(1);
+    var g=el("g",{"class":"lk"},gl); var v=el("path",{d:d,"class":"v"},g); el("path",{d:d,"class":"hit"},g);
+    var tt=el("title",{},g); tt.textContent=rname(r)+"｜信賴度 "+pct(r.conf)+"、提升度 "+f2(r.lift);
+    g.addEventListener("click",function(){ self.select(r.a,r.b,true); });
+    self.links[r.a+">"+r.b]={g:g,v:v,r:r,cx:(sx+2*cx+ex)/4,cy:(sy+2*cy+ey)/4};
+  });
+  var gn=el("g",{},svg);
+  M.items.forEach(function(it){ var p=P[it], g=el("g",{"class":"nd"+(it===EGG||it===BAG?" hot":"")},gn);
+    el("circle",{cx:p.x,cy:p.y,r:p.r},g);
+    var e=el("text",{x:p.x,y:p.y,"font-size":Math.max(15,p.r*0.95)},g); e.textContent=ITEMS[it].e;
+    /* 名稱放圓圈下方（最上面那個放上方） */ var t=el("text",{x:p.x,y:p.y+(p.s<-0.9?-p.r-12:p.r+13),"class":"nm"},g); t.textContent=ITEMS[it].n+" "+Math.round(M.cnt[it]/M.N*100)+"%";
+    var tl=el("title",{},g); tl.textContent=ITEMS[it].n+"：出現在 "+M.cnt[it]+" / "+M.N+" 籃";
+  });
+  this.tag=el("text",{"class":"tag"},svg);
+  if(this.sel && !this.links[this.sel]) this.sel=null;
+  this.filter();
+};
+Board.prototype.pass=function(r){ return r.sup>=this.sup-1e-9 && r.conf>=this.conf-1e-9; };
+Board.prototype.filter=function(){
+  this.rs.value=Math.round(this.sup*1000)/10; this.rc.value=Math.round(this.conf*100);
+  this.q(".vs").textContent=(Math.round(this.sup*1000)/10)+"%"; this.q(".vc").textContent=Math.round(this.conf*100)+"%";
+  var self=this; Object.keys(this.links).forEach(function(k){ var L=self.links[k]; L.g.classList.toggle("off",!self.pass(L.r)); });
+  this.paint();
+};
+Board.prototype.paint=function(){
+  var self=this, M=this.M;
+  Object.keys(this.links).forEach(function(k){ var L=self.links[k], c=self.showLift?liftCls(L.r.lift):"plain";
+    L.v.setAttribute("stroke",COL[c]); L.v.setAttribute("stroke-width",(1.2+6*L.r.conf).toFixed(2)); L.v.setAttribute("marker-end","url(#"+self.uid+c+")");
+    L.v.setAttribute("stroke-opacity",self.showLift&&c==="zero"?".7":".85"); L.g.classList.toggle("sel",k===self.sel); });
+  this.q(".legend").innerHTML=this.showLift?
+    '<span><i style="background:'+COL.pos+'"></i>提升度 &gt; 1.2：真的互相拉抬</span><span><i style="background:'+COL.zero+'"></i>≈ 1：互不相干</span><span><i style="background:'+COL.neg+'"></i>&lt; 0.83：反而互斥</span>':
+    '<span><i style="background:'+COL.plain+'"></i>箭頭越粗＝信賴度越高</span><span>圓圈越大＝越多人買</span>';
+  var list=M.rules.filter(function(r){ return self.pass(r); }).sort(function(a,b){ return b.conf-a.conf||b.lift-a.lift; });
+  this.q(".cnt").innerHTML='符合門檻的規則：<b>'+list.length+'</b> 條（所有曾同框的組合共 '+M.rules.length+' 條）';
+  this.q("thead").innerHTML='<tr><th>規則 A → B</th><th>同框</th><th>支持度</th><th>信賴度</th>'+(this.showLift?'<th>提升度</th>':'')+'</tr>';
+  this.q("tbody").innerHTML=list.length?list.map(function(r){ var k=r.a+">"+r.b;
+    return '<tr data-k="'+k+'"'+(k===self.sel?' class="sel"':'')+'><td>'+rname(r)+'</td><td>'+r.n+'</td><td>'+pct(r.sup)+'</td><td>'+pct(r.conf)+'</td>'+
+      (self.showLift?'<td class="'+liftCls(r.lift)+'">'+f2(r.lift)+'</td>':'')+'</tr>'; }).join(""):
+    '<tr><td colspan="5" style="text-align:center;color:var(--faint);font-family:var(--sans)">沒有任何規則過得了這個門檻</td></tr>';
+  this.detail();
+};
+Board.prototype.select=function(a,b,user){
+  var k=a+">"+b; if(!this.links[k]) return; this.sel=k; this.paint();
+  var r=this.links[k].r; if(user) this.onSel(r);
+};
+Board.prototype.detail=function(){
+  var box=this.q(".detail"), t=this.tag;
+  if(!this.sel){ box.innerHTML='<div class="why"><b>點一支箭頭</b>（或下面表格的一列），這裡會拆解那條規則：出現幾次、信賴度和提升度怎麼算出來。</div>'; t.textContent=""; return; }
+  var L=this.links[this.sel], r=L.r, A=ITEMS[r.a], B=ITEMS[r.b], lc=liftCls(r.lift);
+  t.setAttribute("x",L.cx.toFixed(1)); t.setAttribute("y",(L.cy-8).toFixed(1)); t.textContent=this.pass(r)?"信賴 "+pct(r.conf)+" · 提升 "+f2(r.lift):"";
+  var w=lc==="pos"?"買了"+A.n+"，再買"+B.n+"的機會是平常的 <b>"+f2(r.lift)+" 倍</b>：真的有互相拉抬。":
+        lc==="zero"?"買了"+A.n+"的人，買"+B.n+"的比例跟所有人<b>差不多</b>。"+B.n+"本來就很多人買，這條規則只是搭便車。":
+        "買了"+A.n+"的人，<b>反而比較少</b>買"+B.n+"（只有平常的 "+f2(r.lift)+" 倍）：兩者可能互相取代。";
+  box.innerHTML='<div class="rule">'+rname(r)+'</div>'+(this.pass(r)?'':'<div class="warn">⚠ 這條目前被門檻擋掉了（箭頭已隱藏）</div>')+
+    '<div class="stats"><div class="stx"><div class="k">同框次數</div><div class="v">'+r.n+' <small style="font-size:12px;color:var(--faint)">/ '+r.N+'</small></div></div>'+
+    '<div class="stx"><div class="k">📣 支持度</div><div class="v">'+pct(r.sup)+'</div></div>'+
+    '<div class="stx"><div class="k">🎯 信賴度</div><div class="v">'+pct(r.conf)+'</div></div>'+
+    '<div class="stx"><div class="k">🚀 提升度</div><div class="v '+lc+'">'+f2(r.lift)+'</div></div></div>'+
+    '<div class="cbar"><div class="l"><span>買了'+A.n+'的 '+r.na+' 籃裡，有'+B.n+'</span><b>'+r.n+'／'+r.na+'＝'+pct(r.conf)+'</b></div><div class="t"><i style="width:'+(r.conf*100)+'%;background:var(--ar)"></i></div></div>'+
+    '<div class="cbar"><div class="l"><span>所有 '+r.N+' 籃裡，有'+B.n+'（平常比例）</span><b>'+r.nb+'／'+r.N+'＝'+pct(r.pb)+'</b></div><div class="t"><i style="width:'+(r.pb*100)+'%;background:var(--zero)"></i></div></div>'+
+    '<div class="why">提升度＝'+pct(r.conf)+' ÷ '+pct(r.pb)+' ≈ <b>'+f2(r.lift)+'</b>。'+w+'</div>';
+};
+
+/* ===================== 第 2 步：先猜 ===================== */
+var GUESS_TXT={g1:{yes:"對，常一起出現就代表關係很強",depends:"不一定，要看 B 是不是本來就很多人買",no:"不對，一起出現完全不代表什麼"},
+  g2:{better:"留下來的都是最好的搭配",lose:"只剩熱門組合，冷門精準的會被漏掉",same:"門檻高低影響不大"}};
+var GUESS_OK={g1:"depends",g2:"lose"};
+["g1","g2"].forEach(function(g){
+  var box=$(g), msg=$(g+"msg");
+  function show(v){ box.querySelectorAll("button").forEach(function(b){ b.setAttribute("aria-pressed",b.dataset.g===v); });
+    msg.hidden=false; msg.innerHTML="記下來了！你猜：「"+GUESS_TXT[g][v]+"」。"+(g==="g1"?"答案在 <a href=\"#s5\">⑤ 互動實驗</a>揭曉（點「泡麵 → 茶葉蛋」那支箭頭）。":"答案在 <a href=\"#c4\">⑥ 搞亂資料的 📉 門檻設太死</a>揭曉。"); }
+  box.addEventListener("click",function(e){ var b=e.target.closest("button[data-g]"); if(!b) return; S.guess[g]=b.dataset.g; save(); show(b.dataset.g); ev("ar_guess",{q:g,v:b.dataset.g}); });
+  if(S.guess[g]) show(S.guess[g]);
+});
+
+/* ===================== 第 3 步：故事（12 張發票） ===================== */
+var RC=[[EGG,NOODLE],[EGG,NOODLE,BEER],[EGG,NOODLE],[NOODLE,ONIGIRI],[EGG,CHIPS,TEA],[EGG,CHIPS,TEA],[CHIPS,TEA],[EGG,TEA],[EGG,TEA,ONIGIRI],[EGG,BEER,SQUID],[EGG,ONIGIRI],[TISSUE,ONIGIRI]];
+function has(r,i){ return r.indexOf(i)>=0; }
+var SCENES=[
+  {t:"店員小林的直覺",hl:function(r){ return has(r,NOODLE)&&has(r,EGG); },chip:[NOODLE,EGG],
+   x:"小林說：「泡麵配茶葉蛋，絕對是本店最強組合！」今晚 12 張發票裡，<b>泡麵和茶葉蛋同框 3 張</b>。看起來好像真的很常一起買。"},
+  {t:"攤開發票：茶葉蛋到處都是",hl:function(r){ return has(r,EGG); },chip:[EGG],
+   x:"可是茶葉蛋 12 張裡就有 <b>9 張（75%）</b>。買泡麵的 4 張裡有 3 張有蛋，也是 75%——<b>跟平常一模一樣</b>。泡麵沒有讓人更想買蛋，蛋本來就人人都買。"},
+  {t:"真正的搭檔",hl:function(r){ return has(r,CHIPS); },chip:[CHIPS,TEA],
+   x:"海苔洋芋片只出現 3 張，但 <b>3 張都帶了無糖綠茶（100%）</b>。平常只有 5／12≈42% 的發票有綠茶。買洋芋片的人，買綠茶的機會是平常的 <b>2.4 倍</b>。"},
+  {t:"把直覺變成數字",hl:function(r){ return (has(r,NOODLE)&&has(r,EGG))||(has(r,CHIPS)&&has(r,TEA)); },chip:[NOODLE,EGG,CHIPS,TEA],
+   x:"兩組都同框 3 張，<b>常見程度一樣</b>；但一組只是搭了熱門商品的便車，另一組才是真的互相拉抬。下一步就來認識這三個數字。",
+   extra:'<div class="tw"><table class="cmp"><thead><tr><th>組合</th><th>同框</th><th>📣 支持度</th><th>🎯 信賴度</th><th>🚀 提升度</th></tr></thead><tbody>'+
+     '<tr><td>🍜 泡麵 → 🥚 茶葉蛋</td><td>3 張</td><td>25%</td><td>75%</td><td class="lo">1.0</td></tr>'+
+     '<tr><td>🥔 洋芋片 → 🍵 綠茶</td><td>3 張</td><td>25%</td><td>100%</td><td class="hi">2.4</td></tr></tbody></table></div>'}
+];
+var sc=0, played=false, timer=null;
+(function(){
+  var g=$("rcGrid");
+  g.innerHTML=RC.map(function(r,i){ return '<div class="rc" data-i="'+i+'"><span class="no">#'+String(i+1).padStart(2,"0")+'</span>'+
+    r.map(function(it){ return '<span class="it" data-it="'+it+'" title="'+ITEMS[it].n+'">'+ITEMS[it].e+'</span>'; }).join("")+'</div>'; }).join("");
+  $("scDots").innerHTML=SCENES.map(function(){ return "<i></i>"; }).join("");
+  function enter(){ if(played) return; played=true; g.querySelectorAll(".rc").forEach(function(c,i){ c.style.animationDelay=(i*45)+"ms"; c.classList.add("in"); }); }
+  if("IntersectionObserver" in window){ new IntersectionObserver(function(es,o){ es.forEach(function(e){ if(e.isIntersecting){ enter(); o.disconnect(); } }); }).observe(g); } else enter();
+  $("scPrev").onclick=function(){ stop(); show(sc-1); };
+  $("scNext").onclick=function(){ stop(); show(sc+1); };
+  $("scPlay").onclick=function(){ if(timer){ stop(); return; } $("scPlay").textContent="⏸ 暫停"; if(sc>=SCENES.length-1) show(0); timer=setInterval(function(){ if(sc>=SCENES.length-1){ stop(); return; } show(sc+1); },3800); };
+  function stop(){ if(timer){ clearInterval(timer); timer=null; } $("scPlay").textContent="▶ 自動播放"; }
+  show(0);
+})();
+function show(i){
+  sc=Math.max(0,Math.min(SCENES.length-1,i)); var s=SCENES[sc];
+  $("scTag").textContent="第 "+(sc+1)+" 幕"; $("scTitle").textContent=s.t; $("scText").innerHTML=s.x; $("scExtra").innerHTML=s.extra||"";
+  document.querySelectorAll("#rcGrid .rc").forEach(function(c){ var r=RC[+c.dataset.i], on=s.hl(r);
+    c.classList.toggle("on",on); c.classList.toggle("dim",!on);
+    c.querySelectorAll(".it").forEach(function(x){ x.classList.toggle("hl",on && s.chip.indexOf(+x.dataset.it)>=0); }); });
+  $("scDots").querySelectorAll("i").forEach(function(d,k){ d.classList.toggle("on",k===sc); });
+  $("scPrev").disabled=sc===0; $("scNext").disabled=sc===SCENES.length-1;
+  ev("ar_story",{scene:sc+1});
+}
+
+/* ===================== 第 5 步：互動實驗 ===================== */
+var lab=new Board($("labBoard"),{sup:.05,conf:.4,
+  onCtl:function(k){ S.lab[k==="lift"?"lift":"sl"]=(S.lab[k==="lift"?"lift":"sl"]||0)+1; saveSoon(); },
+  onSel:function(r){ S.lab.sel=(S.lab.sel||0)+1; saveSoon(); reveal(r); ev("ar_rule",{rule:ITEMS[r.a].n+">"+ITEMS[r.b].n}); }});
+lab.setData(BASE);
+var st=null; function saveSoon(){ clearTimeout(st); st=setTimeout(save,400); }
+[[NOODLE,EGG],[CHIPS,TEA],[BEER,SQUID],[ONIGIRI,NOODLE]].forEach(function(p){
+  var b=document.createElement("button"); b.className="b2"; b.textContent=ITEMS[p[0]].e+" "+ITEMS[p[0]].n+" → "+ITEMS[p[1]].e+" "+ITEMS[p[1]].n;
+  b.onclick=function(){ lab.select(p[0],p[1],true); }; $("labQuick").appendChild(b);
+});
+function reveal(r){
+  var m=$("labReveal");
+  if(r.a===NOODLE&&r.b===EGG){ var g=S.guess.g1;
+    m.hidden=false; m.innerHTML="<b>揭曉 ② 猜題 1：</b>泡麵 → 茶葉蛋的信賴度有 "+pct(r.conf)+"，看起來很高，但提升度只有 "+f2(r.lift)+"：茶葉蛋本來就 "+pct(r.pb)+" 的人都買。所以<b>「常一起出現」不一定代表「買 A 很可能買 B」</b>，要看 B 本來就有多熱門。"+
+      (g?(g===GUESS_OK.g1?"　✅ 你猜對了！":"　你當時猜「"+GUESS_TXT.g1[g]+"」，現在知道為什麼不是了。"):"");
+  } else if(r.a===ONIGIRI&&r.b===NOODLE){ m.hidden=false; m.innerHTML="<b>提升度小於 1：</b>買御飯糰的人反而比較少買泡麵。兩樣都是「正餐」，買了一個就不需要另一個，這叫互相取代。";
+  } else if(r.a===CHIPS&&r.b===TEA){ m.hidden=false; m.innerHTML="<b>真正的搭檔：</b>洋芋片不常見（支持度不高），但買了洋芋片的人有 "+pct(r.conf)+" 會帶綠茶，是平常的 "+f2(r.lift)+" 倍。這種規則才真的值得拿來做加購推薦。"; }
+}
+
+/* ===================== 第 6 步：搞亂資料 ===================== */
+var cz=new Board($("czBoard"),{sup:.05,conf:.4});
+var czCur="";
+cz.setData(BASE);
+function apply(k){
+  czCur=k; var d=k&&k!=="c4"?variant(k):BASE; cz.setData(d); $("czNow").textContent=k==="c4"?"原始 200 張發票（支持度門檻 25%）":d.label;
+  cz.setThr(k==="c4"?.25:(k==="c2"?.005:.05), .4);
+  return mine(d);
+}
+$("czReset").onclick=function(){ apply(""); };
+function mrow(r,lab){ if(!r) return '<tr><td>'+lab+'</td><td colspan="4" style="text-align:center;color:var(--faint)">沒有同框過</td></tr>';
+  return '<tr><td>'+(lab||rname(r))+'</td><td>'+r.n+' / '+r.N+'</td><td>'+pct(r.sup)+'</td><td>'+pct(r.conf)+'</td><td class="'+liftCls(r.lift)+'">'+f2(r.lift)+'</td></tr>'; }
+function mtab(rows){ return '<div class="tw"><table class="mini"><thead><tr><th>規則</th><th>同框</th><th>支持度</th><th>信賴度</th><th>提升度</th></tr></thead><tbody>'+rows+'</tbody></table></div>'; }
+var MB=mine(BASE);
+var CZ={
+  c1:{ok:"b",run:function(M){ var a=findRule(M,NOODLE,BAG), b=findRule(M,BEER,BAG), c=findRule(M,CHIPS,BAG); cz.select(NOODLE,BAG);
+    return mtab(mrow(a)+mrow(b)+mrow(c))+'<div class="msg">塑膠袋的信賴度全都 '+pct(a.conf)+' 上下，乍看「買什麼都會買塑膠袋」是超強規則；但提升度都 ≈ 1，因為 <b>塑膠袋本來就 '+pct(a.pb)+' 的人都買</b>。這就是「高信賴假象」：看似很準，其實只是搭了熱門商品的便車。打開實驗台的「🚀 顯示提升度」，指向塑膠袋的箭頭全是灰的。</div>'; }},
+  c2:{ok:"b",run:function(M){ var a=findRule(M,PINE,GIFT); cz.select(PINE,GIFT);
+    return mtab(mrow(a))+'<div class="msg">只有 2 張單，提升度就衝到 <b>'+f2(a.lift)+'</b>。因為這兩樣平常幾乎沒人買，分母很小，只要剛好一起出現，比例就被放到極大。支持度只有 '+pct(a.sup)+'，可能只是同一個人買兩次伴手禮的巧合。實驗台的支持度門檻已經調到 0.5%，你才看得到它；門檻回到 5%，它就消失了。</div>'; }},
+  c3:{ok:"a",run:function(M){ var a=findRule(MB,NOODLE,BEER), b=findRule(M,NOODLE,BEER); cz.select(NOODLE,BEER);
+    return mtab(mrow(a,"一張發票一籃："+rname(a))+mrow(b,"一人一天一籃："+rname(b)))+'<div class="msg">同一份消費紀錄，只是「籃子」的定義不同，提升度就從 '+f2(a.lift)+'（看起來互斥）變成 '+f2(b.lift)+'（互相拉抬）。因為這些客人晚餐買泡麵、宵夜才回來買啤酒，<b>從來不在同一張發票上</b>。分析前要先想清楚：你想推薦的是「同一次結帳的加購」，還是「同一個人的下一次購買」？</div>'; }},
+  c4:{ok:"b",run:function(M){ var a=findRule(M,CHIPS,TEA), left=M.rules.filter(function(r){ return r.sup>=.25&&r.conf>=.4; });
+    var g=S.guess.g2;
+    return mtab(left.map(function(r){ return mrow(r); }).join("")+mrow(a,"（被濾掉）"+rname(a)))+'<div class="msg">門檻拉到 25% 後，只剩 <b>'+left.length+' 條</b>規則，全都指向人人都買的茶葉蛋，提升度都 ≈ 1，最沒有資訊量。真正有特色的洋芋片 → 綠茶（提升度 '+f2(a.lift)+'）因為支持度只有 '+pct(a.sup)+'，被整條濾掉了。'+
+      (g?'<br><b>揭曉 ② 猜題 2：</b>'+(g===GUESS_OK.g2?"✅ 你猜對了！":"你當時猜「"+GUESS_TXT.g2[g]+"」。")+"門檻太高，熱門商品會吃掉長尾組合。":"")+'</div>'; }}
+};
+document.querySelectorAll("[data-guess]").forEach(function(row){
+  var k=row.dataset.guess;
+  row.addEventListener("click",function(e){ var b=e.target.closest("button[data-v]"); if(!b) return;
+    row.querySelectorAll("button").forEach(function(x){ x.setAttribute("aria-pressed",x===b); });
+    S.chaos[k]=S.chaos[k]||{}; S.chaos[k].g=b.dataset.v; save(); });
+  var c=S.chaos[k]; if(c&&c.g) row.querySelectorAll("button").forEach(function(x){ x.setAttribute("aria-pressed",x.dataset.v===c.g); });
+});
+document.querySelectorAll("[data-apply]").forEach(function(btn){
+  var k=btn.dataset.apply;
+  btn.addEventListener("click",function(){
+    var M=apply(k), c=S.chaos[k]=S.chaos[k]||{}, html=CZ[k].run(M);
+    var head=c.g?(c.g===CZ[k].ok?'<div class="msg g" style="margin-bottom:8px"><b>✅ 你猜對了！</b></div>':'<div class="msg r" style="margin-bottom:8px"><b>跟你猜的不一樣</b>，看看為什麼：</div>'):'<div class="msg p" style="margin-bottom:8px">你沒有先猜也沒關係，看看結果：</div>';
+    $(k+"out").innerHTML='<div class="lbl">再解釋</div>'+head+html;
+    c.done=1; c.ok=c.g?(c.g===CZ[k].ok?1:0):null; $(k).classList.add("done"); save();
+    ev("ar_chaos",{k:k,guess:c.g||"",ok:c.ok});
+  });
+});
+var JUDGE=[
+  {q:"買了 🍺 啤酒的人，結帳時推薦 🦑 魷魚絲（提升度約 "+f2(findRule(MB,BEER,SQUID).lift)+"）",ok:"yes",
+   a:"值得推。兩樣是互補品，提升度明顯大於 1，支持度也夠。不過推了會不會多賣，還是要上線後實際比一比。"},
+  {q:"買了 🍜 泡麵的人，推薦 🥚 茶葉蛋（信賴度 "+pct(findRule(MB,NOODLE,EGG).conf)+"，提升度 "+f2(findRule(MB,NOODLE,EGG).lift)+"）",ok:"no",
+   a:"要再想想。信賴度高，是因為茶葉蛋本來就人人買；這些人推不推都會買，等於浪費一個推薦版位。"},
+  {q:"「無糖綠茶 → 洋芋片」提升度約 "+f2(findRule(MB,TEA,CHIPS).lift)+"，所以把綠茶打對折，洋芋片一定會大賣",ok:"no",
+   a:"要再想想。共現不等於因果，方向也不一定：可能是「追劇的人」兩樣都要，不是綠茶讓人想吃洋芋片。綠茶打折，多來的可能只是想喝便宜綠茶的人。"},
+  {q:"剛買完一大串 🧻 衛生紙的人，馬上再推一次衛生紙",ok:"no",
+   a:"要再想想。消耗品剛買完不需要再買；比較合理的是估算用完的時間，再提醒補貨。規則要搭配情境和時機。"}
+];
+(function(){
+  $("judge").innerHTML=JUDGE.map(function(j,i){ return '<div class="jc" data-j="'+i+'"><div class="q">'+j.q+'</div><div class="row"><button class="b2" data-v="yes">👍 值得照做</button><button class="b2" data-v="no">🤔 要再想想</button></div><div class="msg" hidden></div></div>'; }).join("");
+  $("judge").addEventListener("click",function(e){ var b=e.target.closest("button[data-v]"); if(!b) return; var card=b.closest(".jc"), i=+card.dataset.j; pick(card,i,b.dataset.v,true); });
+  function pick(card,i,v,user){ var j=JUDGE[i], m=card.querySelector(".msg");
+    card.querySelectorAll("button").forEach(function(x){ x.setAttribute("aria-pressed",x.dataset.v===v); });
+    m.hidden=false; m.className="msg "+(v===j.ok?"g":"r"); m.innerHTML=(v===j.ok?"<b>✅ 想得好。</b>":"<b>再想一下：</b>")+j.a;
+    if(user){ S.judge[i]=v; var all=JUDGE.every(function(_,k){ return S.judge[k]; }); if(all){ S.chaos.c5={done:1,ok:JUDGE.filter(function(x,k){ return S.judge[k]===x.ok; }).length>=3?1:0}; $("c5").classList.add("done"); } save(); ev("ar_judge",{i:i,v:v}); } }
+  JUDGE.forEach(function(_,i){ if(S.judge[i]) pick($("judge").querySelector('[data-j="'+i+'"]'),i,S.judge[i],false); });
+  ["c1","c2","c3","c4","c5"].forEach(function(k){ if(S.chaos[k]&&S.chaos[k].done) $(k).classList.add("done"); });
+})();
+
+/* ===================== 第 8 步：適性測驗 ===================== */
+var TYPES=["概念定義","指標計算","指標解讀","門檻與陷阱","因果與應用"];
+var TYPE_GO=[["#s4","回 ④ 核心原理，複習四個名詞"],["#s4","回 ④ 核心原理，跟著例子算一次"],["#s5","回 ⑤ 互動實驗，點幾條規則看拆解"],["#s6","回 ⑥ 搞亂資料，把五個按鈕都按一次"],["#s7","回 ⑦ 迷思破解，看共現和因果的差別"]];
+var MIS={
+  M1:{n:"把信賴度當成未來命中率",go:"#m1",d:"信賴度是過去資料裡的同框比例，不等於推播之後真的會買的比例。"},
+  M2:{n:"只看提升度，忘了支持度",go:"#c2",d:"支持度太低時，兩三張單就能做出超高提升度，很可能只是巧合。"},
+  M3:{n:"誤把共現當因果",go:"#c5",d:"一起出現不代表一個造成另一個，可能有共同原因，方向也可能相反。"},
+  M4:{n:"以為門檻越低（或越高）越好",go:"#c4",d:"門檻太低規則爆炸、雜訊多；太高又會濾掉小眾精準的搭配。"},
+  M5:{n:"分不清高信賴與高提升度",go:"#c1",d:"信賴度高可能只是後項本來就熱門；要看提升度才知道是不是真的拉抬。"},
+  M6:{n:"搞混指標的定義或規則方向",go:"#s4",d:"支持度、信賴度、提升度各問不同的問題；A → B 和 B → A 的信賴度也不一樣。"}
+};
+/* 題庫：lv 難度 1～3；ty 題目類型 0～4；o 選項（第一個是正解，出題時會打亂）；m 每個選項對應的迷思（正解為 null） */
+var BANK=[
+ {id:"AR-101",lv:1,ty:0,q:"「支持度」在問什麼？",o:["所有交易裡，這組商品一起出現的比例","買了 A 的人裡，有多少比例也買 B","這組搭配比各買各的強多少","這組商品一共賺了多少錢"],m:[null,"M6","M6",null],ex:"支持度＝A、B 同框的單數 ÷ 全部單數，看的是「常不常見」。第二個是信賴度，第三個是提升度。"},
+ {id:"AR-102",lv:1,ty:0,q:"規則「A → B」的信賴度，意思是？",o:["有 A 的單裡，有幾成也有 B","全部單裡，A 和 B 一起出現的比例","之後推 B 給買 A 的人，會成交的比例","B 比 A 熱門多少"],m:[null,"M6","M1",null],ex:"信賴度＝A、B 同框 ÷ 有 A 的單數，是過去資料裡的條件比例，不是未來推播的成交率。"},
+ {id:"AR-103",lv:1,ty:0,q:"提升度大約等於 1，代表什麼？",o:["兩樣東西互不相干，只是各自被買","兩樣東西完全正相關","買了 A 就一定會買 B","買了 A 就一定不會買 B"],m:[null,"M6","M5",null],ex:"提升度＝1 表示「買了 A 的人買 B 的比例」跟「所有人買 B 的比例」一樣，A 沒有拉抬 B。"},
+ {id:"AR-104",lv:1,ty:0,q:"提升度小於 1，代表什麼？",o:["買了 A 的人，反而比較少買 B","兩者有一點點正相關","資料一定算錯了","跟提升度等於 1 意思一樣"],m:[null,"M6",null,"M6"],ex:"提升度 < 1 是負相關：買 A 的人買 B 的比例比平常低，例如御飯糰和泡麵互相取代。"},
+ {id:"AR-105",lv:1,ty:0,q:"在關聯法則裡，「項目集」指的是？",o:["購物籃裡的一組商品組合","一位客人的會員資料","一張發票上的總金額","商品的分類，例如飲料類"],m:[null,null,null,null],ex:"項目集就是一組商品，例如 {洋芋片, 綠茶}。關聯法則就是在找哪些項目集常出現、彼此有沒有拉抬。"},
+ {id:"AR-106",lv:1,ty:1,q:"100 張發票裡，啤酒和魷魚絲一起出現 8 張。這組的支持度是？",o:["8%","80%","0.8%","資料不夠，算不出來"],m:[null,"M6","M6",null],ex:"支持度＝8 ÷ 100＝8%。只要知道同框數和總單數就能算。"},
+ {id:"AR-107",lv:1,ty:1,q:"有 40 張發票買了泡麵，其中 30 張也有茶葉蛋。「泡麵 → 茶葉蛋」的信賴度是？",o:["75%","30%","40%","133%"],m:[null,"M6","M6","M6"],ex:"信賴度＝30 ÷ 40＝75%。分母是「有前項（泡麵）的單數」，不是全部單數。"},
+ {id:"AR-108",lv:1,ty:2,q:"規則「洋芋片 → 綠茶」信賴度 85%。下列說法哪個正確？",o:["過去買洋芋片的單裡，85% 也有綠茶","下次推綠茶給買洋芋片的人，85% 會買","85% 的發票同時有洋芋片和綠茶","洋芋片讓人想喝綠茶"],m:[null,"M1","M6","M3"],ex:"信賴度描述的是過去資料裡的比例；它不是未來轉換率，不是支持度，也不能說明因果。"},
+ {id:"AR-109",lv:1,ty:3,q:"茶葉蛋幾乎每張單都有，所以「任何商品 → 茶葉蛋」的信賴度都很高。這代表？",o:["不一定有關聯，茶葉蛋本來就熱門","茶葉蛋跟每種商品都是強關聯","應該把茶葉蛋擺在每一種商品旁邊","資料一定有錯"],m:[null,"M5","M5",null],ex:"後項本來就很熱門時，信賴度會被墊高。看提升度才知道有沒有真的拉抬，這裡大多 ≈ 1。"},
+ {id:"AR-110",lv:1,ty:4,q:"關聯法則找到「A → B」，可以說「A 造成 B」嗎？",o:["不能，只代表兩者常一起出現","可以，信賴度高就代表因果","可以，提升度大於 1 就代表因果","支持度夠高就可以"],m:[null,"M3","M3","M3"],ex:"關聯法則只描述「共現」。要談因果，還得看時間先後、情境，最好做實驗比較。"},
+ {id:"AR-111",lv:1,ty:3,q:"設「最低支持度門檻」主要是為了？",o:["濾掉太少見、可能只是偶發的組合","濾掉不賺錢的商品","確保找到的規則都是因果","讓規則越多越好"],m:[null,null,"M3","M4"],ex:"支持度門檻用來排除只出現一兩次、很可能是巧合的組合，也能讓計算量變小。"},
+ {id:"AR-112",lv:1,ty:2,q:"想知道一條規則「是不是只是大家都在買 B」，最該看哪個數字？",o:["提升度","支持度","信賴度","總交易筆數"],m:[null,"M6","M5",null],ex:"提升度把「B 本來的熱門程度」除掉了，所以最能看出是不是搭便車。"},
+ {id:"AR-113",lv:1,ty:4,q:"串流平台的「看完這部的人，也看了……」最接近哪一種方法？",o:["關聯法則","簡單線性迴歸","K-means 分群","長條圖"],m:[null,null,null,null],ex:"它是在找「常一起被看的片」，跟購物籃裡找「常一起被買的商品」是同一個想法。"},
+ {id:"AR-114",lv:1,ty:0,q:"規則「A → B」裡，A 叫做什麼？",o:["前項","後項","支持度","提升度"],m:[null,"M6","M6","M6"],ex:"箭頭左邊是前項（條件），右邊是後項（結果）。"},
+ {id:"AR-115",lv:1,ty:3,q:"把支持度和信賴度的門檻都設得很低，最可能發生什麼？",o:["規則暴增，很多是雜訊","找到的全都是好規則","一條規則都找不到","提升度全部變成 1"],m:[null,"M4",null,null],ex:"門檻太低，連只出現一兩次的組合也會變成規則，重點反而被淹沒。"},
+ {id:"AR-116",lv:1,ty:1,q:"200 張發票裡有 80 張買了茶葉蛋。茶葉蛋（單一商品）的支持度是？",o:["40%","80%","2.5","25%"],m:[null,"M6","M6","M6"],ex:"80 ÷ 200＝40%。單一商品也有支持度，就是它出現的比例，算提升度時會用到。"},
+
+ {id:"AR-201",lv:2,ty:1,q:"1000 張單：買 A 的有 200 張，其中 120 張也有 B；B 全部有 300 張。「A → B」的提升度是？",o:["2.0","0.6","1.2","0.12"],m:[null,"M5","M6","M6"],ex:"信賴度＝120÷200＝60%；B 平常的比例＝300÷1000＝30%；提升度＝60%÷30%＝2.0。0.6 是信賴度，0.12 是支持度。"},
+ {id:"AR-202",lv:2,ty:1,q:"1000 張單：買 A 的有 200 張，其中 120 張也有 B。A 和 B 這組的支持度是？",o:["12%","60%","20%","1.2%"],m:[null,"M6","M6","M6"],ex:"支持度＝同框 120 ÷ 全部 1000＝12%。60% 是信賴度（120÷200），20% 是 A 自己的出現比例。"},
+ {id:"AR-203",lv:2,ty:2,q:"規則 X：信賴度 90%、提升度 1.0；規則 Y：信賴度 40%、提升度 3.0。哪條比較值得拿來做「加購推薦」？",o:["Y，因為 X 的後項本來就有九成的人會買","X，因為信賴度比較高","兩條一樣好","兩條都不能用"],m:[null,"M5",null,null],ex:"X 的後項本來就熱門，推不推都會買；Y 的買家買後項的機會是平常的 3 倍，推薦才真的有作用。"},
+ {id:"AR-204",lv:2,ty:2,q:"「A → B」信賴度 60%，「B → A」信賴度 20%。下列哪個說法正確？",o:["方向不同，信賴度可以不同，但兩條的提升度一樣","兩條的提升度一定不同","算錯了，兩個方向的信賴度一定相同","B → A 代表 A、B 沒有關聯"],m:[null,"M6","M6","M6"],ex:"信賴度的分母不同（一個是 A 的單數，一個是 B 的單數），所以會不同；提升度＝P(A且B)÷(P(A)×P(B))，兩個方向一樣。"},
+ {id:"AR-205",lv:2,ty:3,q:"有一組商品只出現 2 次，但 2 次都一起買，提升度高達 100。應該怎麼做？",o:["先存疑，樣本太少可能是巧合","馬上全店促銷這個組合","提升度越高越好，直接用","把這 2 張單刪掉"],m:[null,"M2","M2",null],ex:"支持度太低時，提升度很容易被放大。先觀察更多資料或小規模測試，不要急著大推。"},
+ {id:"AR-206",lv:2,ty:3,q:"把「一張發票＝一個籃子」改成「一位客人一天＝一個籃子」，會怎樣？",o:["共現關係可能改變，原本不同張單的商品會變成同框","完全不會影響結果","只會讓支持度變小","所有提升度都會變成 1"],m:[null,null,null,null],ex:"籃子的定義（粒度）改了，誰跟誰同框就跟著改，規則可能變強也可能變弱。分析前要先決定你想回答哪一種問題。"},
+ {id:"AR-207",lv:2,ty:0,q:"為什麼要同時看支持度、信賴度、提升度，不能只看一個？",o:["三個回答不同的問題：常不常見、多常帶走、是不是搭便車","三個其實是同一件事，看一個就夠","只是傳統習慣，沒有特別原因","看越多數字，規則就越像因果"],m:[null,"M6",null,"M3"],ex:"支持度看常不常見；信賴度看買了 A 多常帶 B；提升度看是不是只因為 B 本來就熱門。缺一個都可能被騙。"},
+ {id:"AR-208",lv:2,ty:4,q:"店長發現「啤酒 → 魷魚絲」提升度 4.5，打算把魷魚絲擺到啤酒冰櫃旁。這個做法？",o:["合理，但最好擺了之後實際比一比銷量","一定能讓魷魚絲銷量變成 4.5 倍","不合理，提升度只是巧合","應該把魷魚絲擺到泡麵旁邊"],m:[null,"M1",null,null],ex:"互補品擺一起很合理；但提升度描述的是過去的共現，不代表擺了就會多賣幾倍，實際效果要測。"},
+ {id:"AR-209",lv:2,ty:3,q:"最低支持度從 5% 拉到 30%，最可能發生什麼？",o:["只剩熱門商品的組合，小眾精準的搭配被濾掉","留下來的規則提升度一定最高","規則數量變多","沒有任何影響"],m:[null,"M4",null,null],ex:"支持度門檻越高，留下來的越是熱門商品之間的組合，它們的提升度往往 ≈ 1，反而沒什麼資訊。"},
+ {id:"AR-210",lv:2,ty:2,q:"「御飯糰 → 泡麵」的提升度是 0.6，最合理的解讀是？",o:["買御飯糰的人比較少買泡麵，兩者可能互相取代","兩者有弱的正相關","有 60% 的人兩樣一起買","提升度小於 1 沒有意義"],m:[null,"M6","M6",null],ex:"提升度 < 1 代表負相關：都是正餐，買了一個就不太需要另一個。"},
+ {id:"AR-211",lv:2,ty:1,q:"500 張單：A 有 100 張、B 有 50 張、A 和 B 同框 10 張。「A → B」的提升度是？",o:["1.0","0.1","2.0","0.02"],m:[null,"M5","M6","M6"],ex:"信賴度＝10÷100＝10%；B 平常比例＝50÷500＝10%；提升度＝10%÷10%＝1.0，A 對 B 沒有拉抬。"},
+ {id:"AR-212",lv:2,ty:4,q:"資料發現「買嬰兒尿布 → 買啤酒」提升度 1.3。下列哪個推論最恰當？",o:["兩者常一起出現，可能跟誰去買、什麼時候買有關，要再查","喝啤酒會讓人想買尿布","買尿布的人都會買啤酒","應該停賣啤酒"],m:[null,"M3","M1",null],ex:"共現不等於因果。可能是「下班順路採買的人」兩樣都買，要再看時間、客群等情境。"},
+ {id:"AR-213",lv:2,ty:0,q:"「頻繁項目集」指的是？",o:["支持度達到門檻的商品組合","信賴度很高的規則","店裡最貴的商品組合","只有一個商品的組合"],m:[null,"M6",null,null],ex:"先找出支持度夠高的組合（頻繁項目集），再從裡面寫成 A → B 規則、檢查信賴度和提升度。"},
+ {id:"AR-214",lv:2,ty:2,q:"支持度很高的組合，提升度也一定很高嗎？",o:["不一定，兩樣熱門商品各自常被買，同框也多，但提升度可能 ≈ 1","一定，常見就代表關聯強","剛好相反，支持度高提升度一定低","兩個是同一個指標"],m:[null,"M5",null,"M6"],ex:"故事裡泡麵＋茶葉蛋就是例子：同框不少，但茶葉蛋本來就人人買，提升度只有 1.0。"},
+ {id:"AR-215",lv:2,ty:3,q:"在 95% 的發票都塞入「塑膠袋」後，「泡麵 → 塑膠袋」最可能是？",o:["信賴度約 95%，提升度約 1","信賴度約 95%，提升度遠大於 1","信賴度很低，提升度很高","兩個都很低"],m:[null,"M5",null,null],ex:"塑膠袋本來就 95% 的人買，所以任何商品 → 塑膠袋的信賴度都約 95%，但提升度 ≈ 1，只是搭便車。"},
+ {id:"AR-216",lv:2,ty:4,q:"推薦系統要決定「推 B 給買 A 的人」，最該優先看什麼？",o:["提升度大於 1，而且支持度夠多","只看信賴度","只看提升度","只看 B 有多熱門"],m:[null,"M5","M2",null],ex:"提升度確認真的有拉抬，支持度確認不是少數特例。只看信賴度會被熱門商品騙，只看提升度會被冷門巧合騙。"},
+
+ {id:"AR-301",lv:3,ty:1,q:"400 張單：A 有 80 張、B 有 200 張、A 和 B 同框 60 張。「A → B」的提升度是？",o:["1.5","0.75","0.15","3.0"],m:[null,"M5","M6","M6"],ex:"信賴度＝60÷80＝75%；B 平常比例＝200÷400＝50%；提升度＝75%÷50%＝1.5。"},
+ {id:"AR-302",lv:3,ty:1,q:"400 張單：A 有 80 張、B 有 200 張、A 和 B 同框 60 張。反過來「B → A」的信賴度是？",o:["30%","75%","20%","15%"],m:[null,"M6","M6","M6"],ex:"B → A 的信賴度＝同框 60 ÷ 有 B 的 200＝30%。方向一換，分母就換了。"},
+ {id:"AR-303",lv:3,ty:2,q:"已知「A → B」的提升度是 1.5，那「B → A」的提升度是？",o:["1.5","約 0.67","無法計算","3.0"],m:[null,"M6",null,"M6"],ex:"提升度＝P(A且B) ÷ (P(A)×P(B))，A、B 對調結果一樣，所以提升度沒有方向性。"},
+ {id:"AR-304",lv:3,ty:3,q:"規則甲：支持度 1%、信賴度 100%、提升度 50。規則乙：支持度 15%、信賴度 55%、提升度 2.2。要做全店促銷，選哪條？",o:["乙，涵蓋的單夠多，關聯也真的存在","甲，提升度最高","甲，信賴度 100% 一定中","兩條都不能用"],m:[null,"M2","M1",null],ex:"甲太少見，可能只是幾張單的巧合；乙常見又有明顯拉抬，比較適合大規模促銷。"},
+ {id:"AR-305",lv:3,ty:4,q:"一條信賴度 80% 的規則上線推播後，實際只有 15% 的人加購。最合理的解釋是？",o:["信賴度是過去的同框比例，很多人本來就會買或不理推播，不等於轉換率","演算法一定算錯了","客人變了，規則完全失效","應該把門檻調低，找更多規則"],m:[null,"M1",null,"M4"],ex:"信賴度不是「推了會買」的機率。推播的真正效果，要比較「有推」和「沒推」兩組的差別才知道。"},
+ {id:"AR-306",lv:3,ty:4,q:"冰淇淋和防曬乳的提升度是 3，而且幾乎只在夏天一起賣。最可能的原因是？",o:["第三個因素（天氣、季節）同時推動兩者","冰淇淋讓人想擦防曬乳","防曬乳讓人想吃冰淇淋","純粹巧合，不用理它"],m:[null,"M3","M3",null],ex:"兩者都被「天熱」推動。關聯是真的，但不是誰造成誰；把季節分開看，關聯可能就變弱了。"},
+ {id:"AR-307",lv:3,ty:3,q:"門檻設很低，一次跑出 3,000 條規則。下一步最好怎麼做？",o:["提高門檻或用提升度＋支持度篩選，挑出能行動的規則","全部上線推薦","只留信賴度最高的 10 條","再多加一些商品進來"],m:[null,"M4","M5","M4"],ex:"規則爆炸時要篩：支持度排除巧合、提升度排除搭便車，再看哪些在實務上做得到。"},
+ {id:"AR-308",lv:3,ty:2,q:"下列哪個式子等於「A → B」的提升度？",o:["P(A 且 B) ÷ (P(A) × P(B))","信賴度 ÷ P(A)","支持度 ÷ 信賴度","P(A) ＋ P(B)"],m:[null,"M6","M6",null],ex:"提升度＝信賴度 ÷ P(B)＝[P(A且B)÷P(A)] ÷ P(B)＝P(A且B) ÷ (P(A)×P(B))。"},
+ {id:"AR-309",lv:3,ty:3,q:"如果改成「同一位客人、一整週」當一個籃子，最可能發生什麼？",o:["幾乎什麼都會同框，支持度普遍上升、規則暴增，很多只是剛好同一週買","結果和一張發票一籃完全一樣","規則會變得更像因果","所有提升度都會小於 1"],m:[null,null,"M3",null],ex:"籃子越大，越多不相關的東西會被湊在一起。籃子大小要配合你想推薦的情境。"},
+ {id:"AR-310",lv:3,ty:4,q:"某規則提升度 2，但 1000 張單裡只同框 3 張。比較合理的做法是？",o:["先小規模測試，或累積更多資料再決定","馬上全面促銷","直接丟掉，提升度沒有用","改看 B → A 就好"],m:[null,"M2",null,"M6"],ex:"支持度太低，提升度不穩；不用丟掉，但要先驗證。"},
+ {id:"AR-311",lv:3,ty:1,q:"兩種商品都出現在 90% 的發票，而且彼此獨立（互不影響）。它們同時出現的支持度大約是？",o:["81%","90%","9%","100%"],m:[null,"M5","M6",null],ex:"獨立時同時出現的比例＝90%×90%＝81%。支持度看起來很高，提升度卻剛好是 1。"},
+ {id:"AR-312",lv:3,ty:1,q:"A 和 B 彼此獨立，P(A)＝20%、P(B)＝50%。「A → B」的信賴度大約是？",o:["50%","20%","10%","100%"],m:[null,"M6","M6",null],ex:"獨立時，買了 A 的人買 B 的比例就等於 B 平常的比例 50%，提升度＝1。"},
+ {id:"AR-313",lv:3,ty:4,q:"規則顯示「買了衛生紙的人，30 天內常再買衛生紙」。對剛買完的客人，最好怎麼做？",o:["估算用完的時間，接近時再提醒補貨","結帳時馬上再推一包","不用管，這條規則沒意義","推薦所有商品給他"],m:[null,"M1",null,null],ex:"消耗品的規則要搭配時機：剛買完不需要，快用完時提醒才有用。"},
+ {id:"AR-314",lv:3,ty:2,q:"某規則：支持度 40%、信賴度 92%、提升度 1.05。最好的描述是？",o:["很常見、看起來很準，但幾乎只是後項本來就熱門，加購推薦價值有限","非常強的關聯，應該優先推","支持度太低，不可信","提升度大於 1，所以一定是因果"],m:[null,"M5",null,"M3"],ex:"提升度 1.05 幾乎等於 1：後項本來就 88% 左右的人買，信賴度 92% 只多一點點。"},
+ {id:"AR-315",lv:3,ty:3,q:"為什麼「冷門但提升度超高」的規則常常是假象？",o:["分母很小，多一兩張單比例就大翻轉","因為冷門商品的資料一定錯","提升度的公式對冷門商品不適用","因為冷門商品不能放進購物籃"],m:[null,null,"M6",null],ex:"P(A)、P(B) 都很小時，分母很小，只要剛好同框一兩次，提升度就會被放大到幾十、幾百。"},
+ {id:"AR-316",lv:3,ty:0,q:"Apriori 演算法能少算很多組合，靠的是哪個原則？",o:["如果 {A, B} 不常見，那 {A, B, C} 一定更不常見","如果 A → B 成立，B → A 也一定成立","提升度大於 1 的組合才需要算","商品越多算得越快"],m:[null,"M6",null,null],ex:"包含更多商品的組合，出現次數只會更少（或一樣），所以不常見的組合可以整批跳過。"}
+];
+var QN=20, BLK=4;
+var Q=null;
+function shuffle(a){ for(var i=a.length-1;i>0;i--){ var j=Math.floor(Math.random()*(i+1)), t=a[i]; a[i]=a[j]; a[j]=t; } return a; }
+function newQuiz(){ Q={lv:2,asked:{},resp:[],blk:0,cur:null,picked:null,conf:null,answered:false,note:""}; next(); }
+function pickQ(){
+  var order=[Q.lv,Q.lv-1,Q.lv+1,Q.lv-2,Q.lv+2];
+  for(var k=0;k<order.length;k++){ var lv=order[k]; var pool=BANK.filter(function(x){ return x.lv===lv && !Q.asked[x.id]; }); if(!pool.length) continue;
+    var tc=[0,0,0,0,0]; Q.resp.forEach(function(r){ tc[r.ty]++; });
+    var min=Math.min.apply(null,pool.map(function(x){ return tc[x.ty]; })); pool=pool.filter(function(x){ return tc[x.ty]===min; });
+    return pool[Math.floor(Math.random()*pool.length)]; }
+  return null;
+}
+function next(){
+  var q=pickQ(); if(!q || Q.resp.length>=QN){ finish(); return; }
+  Q.asked[q.id]=1; Q.cur={q:q,order:shuffle([0,1,2,3])}; Q.picked=null; Q.conf=null; Q.answered=false; render();
+}
+function dotsLv(lv){ return "●●●".slice(0,lv)+"○○○".slice(0,3-lv); }
+function render(){
+  var box=$("arQuiz"), c=Q.cur, q=c.q, n=Q.resp.length+(Q.answered?0:1);
+  var h='<div class="qz-top"><span>第 <b>'+Math.min(n,QN)+'</b> / '+QN+' 題 · 題型：'+TYPES[q.ty]+'</span><span>難度 <span class="qz-lv">'+dotsLv(q.lv)+'</span></span></div>'+
+    '<div class="qz-prog"><i style="width:'+(Q.resp.length/QN*100)+'%"></i></div><div class="qz-q">'+q.q+'</div><div class="qz-opts">';
+  c.order.forEach(function(oi){ var cls=""; if(Q.answered){ if(oi===0) cls="ok"; else if(Q.picked===oi) cls="no"; }
+    h+='<button data-o="'+oi+'" class="'+cls+'" aria-pressed="'+(Q.picked===oi)+'"'+(Q.answered?" disabled":"")+'>'+q.o[oi]+'</button>'; });
+  h+='<button class="idk" data-o="-1" aria-pressed="'+(Q.picked===-1)+'"'+(Q.answered?" disabled":"")+'>🤷 我不知道</button></div>';
+  if(!Q.answered){
+    h+='<div class="qz-conf"><span>你有多確定？</span>'+[["sure","很確定"],["some","有點把握"],["guess","用猜的"]].map(function(x){ return '<button class="b2" data-c="'+x[0]+'" aria-pressed="'+(Q.conf===x[0])+'"'+(Q.picked===-1?" disabled":"")+'>'+x[1]+'</button>'; }).join("")+'</div>'+
+      '<div class="qz-act"><button class="b1" id="qzGo"'+(Q.picked===null||(Q.picked!==-1&&!Q.conf)?" disabled":"")+'>送出答案</button><span style="font-size:13px;color:var(--faint)">選一個答案，再選確定程度</span></div>';
+  } else {
+    var r=Q.resp[Q.resp.length-1], ok=r.ok, go=TYPE_GO[q.ty];
+    h+='<div class="qz-fb"><div class="msg '+(ok?"g":"r")+'"><b>'+(ok?"✅ 答對了！":(r.o===-1?"沒關係，這題的答案是：":"❌ 答錯了，正確答案是："))+'</b>'+(ok?"":"「"+q.o[0]+"」")+'<br>'+q.ex+
+      (ok?"":'<br><a href="'+go[0]+'">👉 '+go[1]+'</a>')+(ok?"":vidHtml(q.ty))+'</div>'+(Q.note?'<div class="qz-blk">'+Q.note+'</div>':'')+'</div>'+
+      '<div class="qz-act"><button class="b1" id="qzNext">'+(Q.resp.length>=QN?"看結果 →":"下一題 →")+'</button></div>';
+  }
+  box.innerHTML=h;
+}
+$("arQuiz").addEventListener("click",function(e){
+  if(!Q||!Q.cur) return;
+  var o=e.target.closest("button[data-o]"), c=e.target.closest("button[data-c]");
+  if(o&&!Q.answered){ Q.picked=+o.dataset.o; if(Q.picked===-1) Q.conf="idk"; else if(Q.conf==="idk") Q.conf=null; render(); return; }
+  if(c&&!Q.answered){ Q.conf=c.dataset.c; render(); return; }
+  if(e.target.id==="qzGo") submit();
+  if(e.target.id==="qzNext") next();
+});
+function submit(){
+  var q=Q.cur.q, ok=Q.picked===0, mis=(!ok&&Q.picked>=0)?q.m[Q.picked]:null;
+  Q.resp.push({id:q.id,lv:q.lv,ty:q.ty,o:Q.picked,ok:ok?1:0,conf:Q.conf,m:mis}); Q.answered=true; Q.note="";
+  ev("quiz_answer",{qid:q.id,lv:q.lv,ok:ok?1:0,conf:Q.conf,mis:mis||""});
+  if(Q.resp.length%BLK===0){ var last=Q.resp.slice(-BLK), k=last.filter(function(x){ return x.ok; }).length, old=Q.lv;
+    if(k>=3) Q.lv=Math.min(3,Q.lv+1); else if(k<=1) Q.lv=Math.max(1,Q.lv-1);
+    if(Q.resp.length<QN) Q.note="這一組 4 題答對 "+k+" 題 → "+(Q.lv>old?"下一組難度升級 ↑":(Q.lv<old?"下一組難度降一級 ↓":"下一組難度不變")); }
+  render();
+}
+function finish(){
+  var ok=Q.resp.filter(function(x){ return x.ok; }).length;
+  S.quiz={resp:Q.resp,lv:Q.lv,ok:ok,n:Q.resp.length,ts:new Date().toISOString()}; save();
+  ev("quiz_done",{ok:ok,n:Q.resp.length,lv:Q.lv});
+  Q=null; renderDone();
+}
+function levelName(res){ var a=res.ok/res.n; return res.lv>=3&&a>=.6?"精通":(res.lv>=2&&a>=.45?"熟悉":"入門"); }
+function renderDone(){
+  var r=S.quiz;
+  $("arQuiz").innerHTML='<div class="qz-done"><h3>測驗完成！</h3><div class="qz-big">'+r.ok+' / '+r.n+'</div>'+
+    '<p style="color:var(--soft);margin:6px 0 14px">結束時的難度：<span class="qz-lv">'+dotsLv(r.lv)+'</span>　目前程度：<b>'+levelName(r)+'</b></p>'+
+    '<div class="row"><a class="b1" href="#s9" style="padding:12px 22px">看我的學習診斷 →</a><button class="b2" id="qzAgain">重新測驗</button></div></div>';
+  $("qzAgain").onclick=function(){ newQuiz(); };
+}
+function startScreen(){
+  $("arQuiz").innerHTML='<h3>準備好了嗎？</h3><p style="color:var(--soft);margin:0 0 14px">共 '+QN+' 題、大約 10 分鐘。題目分五種類型：'+TYPES.join("、")+'。從中等難度開始。</p><button class="b1" id="qzStart" style="padding:12px 24px;font-size:15px">開始測驗 →</button>';
+  $("qzStart").onclick=function(){ newQuiz(); };
+}
+/* 補救影片：做上線版.py 會設定 window.AR_VIDS（有放進 影片\ 的才會列）；沒有影片就只給「回去複習」連結 */
+var VIDS=window.AR_VIDS||{};
+function vidHtml(ty){ var v=VIDS[ty]; if(!v) return "";
+  return '<details class="vbox" style="margin-top:8px"><summary style="cursor:pointer;font-weight:700">🎬 看補救影片：'+v.t+'</summary><video controls playsinline preload="none" poster="videos/'+v.f+'_poster.jpg" src="videos/'+v.f+'.mp4"></video></details>'; }
+if(S.quiz) renderDone(); else startScreen();
+
+/* ===================== 第 9 步：學習診斷 ===================== */
+var CZN={c1:"💣 塞入萬年爆款",c2:"🎯 冷門神準組合",c3:"🔀 打亂籃子邊界",c4:"📉 門檻設太死",c5:"🎭 混淆因果方向"};
+function renderDiag(){
+  var box=$("arDiag"), r=S.quiz, h="";
+  if(!r){ h+='<div class="toy"><div class="toy-b"><h3>還沒做測驗</h3><p style="color:var(--soft);margin:0 0 12px">做完第 8 步的 20 題，這裡會出現你的程度、各題型答對情形和可能的盲點。下面先列出你目前的直覺和實驗紀錄。</p><a class="b1" href="#s8" style="padding:11px 20px">去做測驗 →</a></div></div>'; }
+  else {
+    h+='<div class="toy"><div class="toy-h"><div><div class="tt">程度：'+levelName(r)+'　答對 '+r.ok+' / '+r.n+'</div><div class="ts">'+new Date(r.ts).toLocaleString("zh-TW")+' 完成</div></div></div><div class="toy-b"><div class="dgrid">';
+    TYPES.forEach(function(t,i){ var xs=r.resp.filter(function(x){ return x.ty===i; }); if(!xs.length) return;
+      var k=xs.filter(function(x){ return x.ok; }).length;
+      h+='<div class="drow"><b>'+t+'</b><div class="dots">'+xs.map(function(x){ return '<i class="'+(x.ok?"o":"x")+'" title="'+x.id+(x.ok?"：對":"：錯")+'"></i>'; }).join("")+'</div><span>'+k+' / '+xs.length+'</span></div>'; });
+    h+='</div><p style="font-size:12.5px;color:var(--faint);margin-top:8px">● 答對　○ 答錯</p></div></div>';
+    var mc={}; r.resp.forEach(function(x){ if(x.m){ mc[x.m]=mc[x.m]||{n:0,sure:0}; mc[x.m].n++; if(x.conf==="sure") mc[x.m].sure++; } });
+    var ms=Object.keys(mc).sort(function(a,b){ return mc[b].n-mc[a].n||mc[b].sure-mc[a].sure; });
+    h+='<div class="ttl">你可能卡在哪裡</div>';
+    if(!ms.length) h+='<div class="msg g">錯誤選項背後的迷思，你一個都沒踩到。'+(r.ok<r.n?"答錯的題目多半是「我不知道」或計算，回去看一下解析就好。":"太厲害了！")+'</div>';
+    ms.forEach(function(k,i){ var m=MIS[k], c=mc[k];
+      var why=c.n>=2?(c.sure?'，其中 <b>'+c.sure+' 次你選了「很確定」</b>。很確定卻答錯，代表這個想法已經根深柢固，最值得先補。':'。重複犯同一種錯，比較可能是真的有這個誤會。'):(c.sure?'，而且你當時<b>很確定</b>，值得回去看一下。':'，只錯一次，可能只是粗心，先留意就好。');
+      h+='<div class="dmis"><p class="h">'+(i+1)+'. '+m.n+'</p><p>錯 '+c.n+' 次'+why+'</p><p>'+m.d+'</p><p><a href="'+m.go+'">👉 回去親手驗證 →</a></p></div>'; });
+    var tw=TYPES.map(function(t,i){ var xs=r.resp.filter(function(x){ return x.ty===i; }); return {i:i,w:xs.filter(function(x){ return !x.ok; }).length,n:xs.length}; }).filter(function(x){ return x.w>0; })
+      .sort(function(a,b){ return b.w-a.w||b.w/b.n-a.w/a.n; });
+    if(tw.length){ h+='<div class="ttl">補救順序（依錯題數排序）</div>';
+      tw.forEach(function(x,k){ h+='<a class="rec" href="'+TYPE_GO[x.i][0]+'"><span class="n">'+(k+1)+'</span><div style="flex:1"><b>'+TYPES[x.i]+'</b><small>錯 '+x.w+' / '+x.n+' 題 · '+TYPE_GO[x.i][1]+'</small>'+vidHtml(x.i)+'</div><span>前往 →</span></a>'; }); }
+  }
+  h+='<div class="ttl">你的直覺 vs 真相</div><div class="chk">';
+  [["g1","猜題 1：常同框就代表買 A 會買 B？"],["g2","猜題 2：支持度門檻設很高會怎樣？"]].forEach(function(p){ var g=S.guess[p[0]];
+    h+='<div>'+p[1]+'<br>'+(g?(g===GUESS_OK[p[0]]?'<span class="y">✓ 猜對</span>':'<span style="color:var(--acc);font-weight:800">✗ 猜「'+GUESS_TXT[p[0]][g]+'」</span>'):'<span class="n">還沒猜</span>')+'</div>'; });
+  h+='</div><div class="ttl">你的實驗紀錄</div><div class="chk">';
+  h+='<div>⑤ 互動實驗<br>'+((S.lab.sel||0)+(S.lab.sl||0)?'<span class="y">調了門檻 '+(S.lab.sl||0)+' 次、看了 '+(S.lab.sel||0)+' 條規則</span>':'<span class="n">還沒玩</span>')+'</div>';
+  Object.keys(CZN).forEach(function(k){ var c=S.chaos[k]; h+='<div>'+CZN[k]+'<br>'+(c&&c.done?'<span class="y">✓ 玩過</span>'+(c.ok===1?"（猜對）":(c.ok===0?"（猜錯）":"")):'<span class="n">還沒玩</span>')+'</div>'; });
+  h+='</div>';
+  box.innerHTML=h;
+}
+
+/* ===================== 第 10 步：下一步建議（最多 3 個） ===================== */
+function renderNext(){
+  var r=S.quiz, acts=[];
+  if(!r) acts.push(["#s8","先完成 ⑧ 學習挑戰","20 題適性測驗，做完才知道自己卡在哪。"]);
+  var miss=Object.keys(CZN).filter(function(k){ return !(S.chaos[k]&&S.chaos[k].done); });
+  if(miss.length) acts.push(["#"+miss[0],"還沒玩過「"+CZN[miss[0]]+"」","⑥ 搞亂資料還有 "+miss.length+" 個實驗沒玩，先猜再按，最容易記住。"]);
+  if(r){
+    var tw=TYPES.map(function(t,i){ var xs=r.resp.filter(function(x){ return x.ty===i; }); return {i:i,w:xs.filter(function(x){ return !x.ok; }).length,n:xs.length}; })
+      .filter(function(x){ return x.n && x.w/x.n>=.5; }).sort(function(a,b){ return b.w/b.n-a.w/a.n; });
+    if(tw.length) acts.push([TYPE_GO[tw[0].i][0],"「"+TYPES[tw[0].i]+"」錯了 "+tw[0].w+" / "+tw[0].n+" 題",TYPE_GO[tw[0].i][1]+"，再回來重新測驗。"]);
+    var mc={}; r.resp.forEach(function(x){ if(x.m) mc[x.m]=(mc[x.m]||0)+1; });
+    var top=Object.keys(mc).sort(function(a,b){ return mc[b]-mc[a]; })[0];
+    if(top && mc[top]>=2) acts.push([MIS[top].go,"破解迷思：「"+MIS[top].n+"」",MIS[top].d]);
+  }
+  acts.push(["tree.html","去「決策樹」比較不同的分析方法","關聯法則找「誰跟誰一起出現」；決策樹則是一路問問題，預測一個人會不會去做某件事。"]);
+  acts.push(["road.html","去「資料視覺化」練習看穿誤導","提升度的「除以平常比例」，跟比率要先問分母是同一個道理。"]);
+  acts=acts.slice(0,3);
+  $("arNext").innerHTML=acts.map(function(a,i){ var ext=a[0].charAt(0)!=="#";
+    return '<a class="rec" href="'+a[0]+'"'+(ext?' data-nav="1" target="_top"':'')+'><span class="n">'+(i+1)+'</span><div style="flex:1"><b>'+a[1]+'</b><small>'+a[2]+'</small></div><span>前往 →</span></a>'; }).join("");
+}
+function refreshReports(){ try{ renderDiag(); renderNext(); }catch(e){ if(window.console) console.warn(e); } }
+refreshReports();
+window.addEventListener("stt-station",function(e){ if(e.detail==="diag"||e.detail==="next") refreshReports(); });
+})();
+</script>
+<script src="tutor.js" data-topic="assoc"></script>
+<script>window.PAGER_CFG={"brand": "🛒 關聯法則", "home": "index.html", "color": "#7B4BB7", "bg": "rgba(241,236,248,.94)", "steps": [{"id": "life", "sec": "s1", "label": "生活", "title": "生活問題"}, {"id": "guess", "sec": "s2", "label": "先猜", "title": "先猜答案"}, {"id": "story", "sec": "s3", "label": "故事", "title": "故事動畫"}, {"id": "principle", "sec": "s4", "label": "原理", "title": "核心原理"}, {"id": "lab", "sec": "s5", "label": "實驗", "title": "互動實驗"}, {"id": "chaos", "sec": "s6", "label": "搞亂", "title": "搞亂資料"}, {"id": "myth", "sec": "s7", "label": "迷思", "title": "迷思破解"}, {"id": "quiz", "sec": "s8", "label": "挑戰", "title": "學習挑戰"}, {"id": "diag", "sec": "s9", "label": "診斷", "title": "學習診斷"}, {"id": "next", "sec": "s10", "label": "下一步", "title": "下一步建議"}], "hide": [".rail", ".mast > a"], "firstOnly": [".mast"]};</script>
+<script>/* ============================================================
+   分頁導覽（把「整頁往下捲」的主題變成和 K-means 一樣的十步分頁）
+   用法：做上線版.py 會在頁面最後插入兩段 script：
+     先設定 window.PAGER_CFG={...}，再放這個檔的內容
+   原始檔不動；只有上線版／單一檔是分頁式。
+   ------------------------------------------------------------
+   PAGER_CFG：
+     brand     頂端左邊的名稱
+     home      「← 選主題」連到哪個檔
+     color     主題色（目前這一步的底色、下一步按鈕）
+     bg        導覽列底色
+     steps     十步：{id, sec, label, title, at?}
+               id＝統一代號（life guess story principle lab chaos myth quiz diag next）
+               sec＝要顯示的 <section> id；兩步可以共用同一個 sec（at＝進來後捲到哪個元素）
+     extra     十步以外的頁（例如附錄）：{id, sec, label}
+     hide      分頁模式要藏起來的元素（原本的導覽列、段落之間的分隔線）
+     firstOnly 只在第一步顯示的元素（頁首大標）
+   會發出事件：window 上的 "stt-station"（detail＝步驟 id），小助教用來換提示問題
+   ============================================================ */
+(function(){
+"use strict";
+var C=window.PAGER_CFG; if(!C) return;
+var ALL=C.steps.concat(C.extra||[]);
+var BY={}; ALL.forEach(function(s){ BY[s.id]=s; });
+var SECS=[]; ALL.forEach(function(s){ var el=document.getElementById(s.sec); if(el && SECS.indexOf(el)<0) SECS.push(el); });
+var CIRC="①②③④⑤⑥⑦⑧⑨⑩";
+var cur=null, VISITED={};
+try{ VISITED=JSON.parse(sessionStorage.getItem("pg_visited_"+C.brand)||"{}"); }catch(e){}
+
+/* ---------- 樣式（全部用 pg- 開頭，避免和頁面撞名） ---------- */
+var css=
+".pg-bar{position:sticky;top:0;z-index:60;background:"+(C.bg||"rgba(250,248,245,.94)")+";backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);border-bottom:1px solid rgba(0,0,0,.1);font-family:'Noto Sans TC','Microsoft JhengHei',system-ui,sans-serif}"+
+".pg-in{max-width:1080px;margin:0 auto;display:flex;align-items:center;gap:4px 6px;flex-wrap:wrap;padding:8px 16px}"+
+".pg-back{flex:none;font-size:13px;font-weight:700;color:#6c6c6c;text-decoration:none;white-space:nowrap;margin-right:8px}"+
+".pg-back:hover{color:"+C.color+"}"+
+".pg-brand{flex:none;font-weight:800;font-size:16px;color:#2b2b2b;margin-right:8px}"+
+".pg-nav{display:flex;gap:2px;align-items:center;flex:1 1 100%;order:5;overflow-x:auto;padding:2px 0 3px;scrollbar-width:none;-webkit-overflow-scrolling:touch}"+
+".pg-nav::-webkit-scrollbar{display:none}"+
+".pg-nav button{flex:none;display:flex;align-items:center;gap:5px;white-space:nowrap;border:0;background:transparent;font:inherit;font-size:13.5px;padding:6px 10px;border-radius:8px;cursor:pointer;color:#6c6c6c}"+
+".pg-nav button:hover{background:rgba(0,0,0,.05)}"+
+".pg-nav button .n{display:inline-flex;align-items:center;justify-content:center;width:20px;height:20px;border-radius:50%;background:#e6dfd5;color:#6c6c6c;font-size:11.5px;font-weight:800;flex:none}"+
+".pg-nav button.done .n{background:#cfeadd;color:#1baf7a}"+
+".pg-nav button.done .n b{display:none}.pg-nav button.done .n::before{content:'✓'}"+
+".pg-nav button.active{background:"+C.color+";color:#fff}"+
+".pg-nav button.active .n{background:#fff;color:"+C.color+"}"+
+".pg-nav button.ext{font-size:12.5px;opacity:.85}"+
+".pg-nav .sep{flex:none;width:1px;height:18px;background:rgba(0,0,0,.15);margin:0 4px}"+
+"@media(min-width:1000px){.pg-in{flex-wrap:nowrap}.pg-nav{flex:1 1 auto;order:0}}"+
+"@media(max-width:560px){.pg-in{padding:6px 10px}.pg-nav button .t{display:none}.pg-nav button.active .t{display:inline}.pg-nav button{padding:6px 8px}}"+
+"body.pg-on .pg-off{display:none!important}"+
+".pg-foot{display:flex;justify-content:space-between;gap:10px;max-width:1080px;margin:36px auto 30px;padding:18px 16px 0;border-top:1px dashed rgba(0,0,0,.18);box-sizing:border-box;font-family:'Noto Sans TC','Microsoft JhengHei',system-ui,sans-serif}"+
+".pg-foot button{border:0;border-radius:10px;padding:11px 18px;font:inherit;font-size:14.5px;font-weight:700;cursor:pointer;background:rgba(0,0,0,.07);color:#2b2b2b;max-width:48%;text-align:left}"+
+".pg-foot button.fwd{background:"+C.color+";color:#fff;margin-left:auto;text-align:right}"+
+".pg-foot button:disabled{visibility:hidden}"+
+"@media(max-width:560px){.pg-foot{margin-bottom:90px}.pg-foot button{font-size:13.5px;padding:10px 12px}}";
+var st=document.createElement("style"); st.textContent=css; document.head.appendChild(st);
+
+/* ---------- 頂端導覽列 ---------- */
+var bar=document.createElement("header"); bar.className="pg-bar";
+var h='<div class="pg-in"><a class="pg-back" href="'+C.home+'">← 選主題</a><span class="pg-brand">'+C.brand+'</span><nav class="pg-nav" aria-label="學習步驟">';
+C.steps.forEach(function(s,i){
+  h+='<button data-pg="'+s.id+'" title="'+CIRC[i]+' '+s.title+'"><span class="n"><b>'+(i+1)+'</b></span><span class="t">'+s.label+'</span></button>'; });
+if(C.extra && C.extra.length){ h+='<span class="sep"></span>';
+  C.extra.forEach(function(s){ h+='<button class="ext" data-pg="'+s.id+'" title="'+s.label+'"><span class="t">'+s.label+'</span></button>'; }); }
+h+='</nav></div>';
+bar.innerHTML=h;
+document.body.insertBefore(bar, document.body.firstChild);
+var nav=bar.querySelector(".pg-nav");
+nav.addEventListener("click",function(e){ var b=e.target.closest("button[data-pg]"); if(b) go(b.dataset.pg,{how:"nav"}); });
+
+/* 原本的導覽列、分隔線 → 分頁模式下藏起來；頁首大標只在第一步出現 */
+(C.hide||[]).forEach(function(sel){ document.querySelectorAll(sel).forEach(function(el){ el.classList.add("pg-off"); }); });
+var FIRST=[]; (C.firstOnly||[]).forEach(function(sel){ document.querySelectorAll(sel).forEach(function(el){ FIRST.push(el); }); });
+document.body.classList.add("pg-on");
+
+/* ---------- 頁尾 上一步／下一步 ---------- */
+var foot=document.createElement("nav"); foot.className="pg-foot"; foot.setAttribute("aria-label","上一步與下一步");
+foot.addEventListener("click",function(e){ var b=e.target.closest("button[data-pg]"); if(b && b.dataset.pg) go(b.dataset.pg,{how:"foot"}); });
+function label(id){ var i=-1; C.steps.forEach(function(s,k){ if(s.id===id) i=k; }); return i<0 ? BY[id].label : CIRC[i]+" "+C.steps[i].title; }
+
+/* ---------- 切換 ---------- */
+function secOf(el){ for(var i=0;i<SECS.length;i++){ if(SECS[i]===el || SECS[i].contains(el)) return SECS[i]; } return null; }
+function stepOfSec(sec, prefer){
+  if(prefer && BY[prefer] && BY[prefer].sec===sec.id) return prefer;
+  for(var i=0;i<ALL.length;i++){ if(ALL[i].sec===sec.id) return ALL[i].id; } return null; }
+function paint(id){
+  var s=BY[id], sec=document.getElementById(s.sec);
+  SECS.forEach(function(x){ x.style.display = (x===sec) ? "" : "none"; });
+  var i=C.steps.indexOf(s);
+  FIRST.forEach(function(el){ el.style.display = (i===0) ? "" : "none"; });
+  var prev=i>0?C.steps[i-1].id:(i<0?C.steps[C.steps.length-1].id:null), next=(i>=0&&i<C.steps.length-1)?C.steps[i+1].id:null;
+  foot.innerHTML='<button '+(prev?'data-pg="'+prev+'"':'disabled')+'>← '+(prev?label(prev):"")+'</button>'+
+                 '<button class="fwd" '+(next?'data-pg="'+next+'"':'disabled')+'>'+(next?label(next)+" →":"")+'</button>';
+  sec.appendChild(foot);
+  nav.querySelectorAll("button[data-pg]").forEach(function(b){
+    var on=b.dataset.pg===id; b.classList.toggle("active",on); b.classList.toggle("done",!on && !!VISITED[b.dataset.pg]);
+    if(on){ try{ nav.scrollLeft=b.offsetLeft-nav.clientWidth/2+b.clientWidth/2; }catch(e){} } });
+}
+function go(id, o){
+  o=o||{}; if(!BY[id]) return;
+  if(cur && cur!==id){ VISITED[cur]=1; try{ sessionStorage.setItem("pg_visited_"+C.brand, JSON.stringify(VISITED)); }catch(e){} }
+  var same=(cur===id); cur=id; paint(id);
+  if(!o.keepHash){ try{ history.replaceState(null,"",location.pathname+location.search+"#"+id); }catch(e){} }
+  var target=o.el || (BY[id].at && document.querySelector(BY[id].at));
+  if(target){ setTimeout(function(){ scrollToEl(target, !o.how); }, 30); }
+  else if(!same || o.how) window.scrollTo(0,0);
+  window.STT_STATION=id;
+  try{ window.dispatchEvent(new CustomEvent("stt-station",{detail:id})); }catch(e){}
+}
+var origSIV=Element.prototype.scrollIntoView;
+function scrollToEl(el, instant){   // instant：剛打開網頁就帶 #chaos 這類網址時，直接跳過去不要慢慢捲
+  if(window.FIT) FIT.reveal(el);   // 整屏分頁：先翻到它所在的那一頁
+  var y=el.getBoundingClientRect().top+window.pageYOffset-bar.offsetHeight-12;
+  window.scrollTo({top:Math.max(0,y),behavior:instant?"instant":"smooth"});   // 頁面 CSS 有 scroll-behavior:smooth，"auto" 還是會慢慢捲
+}
+/* 頁面自己的程式要捲到別一頁的元素時，先切到那一頁 */
+Element.prototype.scrollIntoView=function(){
+  var sec=secOf(this);
+  if(sec && sec.style.display==="none"){ var id=stepOfSec(sec); if(id){ go(id,{}); } }
+  return origSIV.apply(this, arguments);
+};
+/* 頁內連結（#s3、#m2、#t5…）→ 切到那一頁再捲過去 */
+document.addEventListener("click",function(e){
+  if(e.defaultPrevented) return;
+  var a=e.target.closest && e.target.closest('a[href^="#"]'); if(!a || bar.contains(a)) return;
+  var hid=decodeURIComponent(a.getAttribute("href").slice(1)); if(!hid) return;
+  if(route(hid,false,"link")) e.preventDefault();
+});
+function route(hid, keepHash, how){   // how 留空＝剛開網頁（直接跳到位置，不慢慢捲）
+  if(BY[hid]){ go(hid,{how:how,keepHash:keepHash}); return true; }
+  var el=document.getElementById(hid); if(!el) return false;
+  var sec=secOf(el); if(!sec) return false;
+  var id=stepOfSec(sec, cur);
+  if(sec===el){ go(id,{how:how,keepHash:keepHash}); return true; }
+  go(id,{how:how,el:el,keepHash:keepHash}); return true;
+}
+window.addEventListener("hashchange",function(){ var hid=decodeURIComponent(location.hash.slice(1)); if(hid && hid!==cur) route(hid,true,"hash"); });
+window.PAGER={go:go, current:function(){ return cur; }};
+
+/* ---------- 開始 ---------- */
+var start=decodeURIComponent(location.hash.slice(1));
+if(!(start && route(start,true))) go(C.steps[0].id,{keepHash:true});
+})();
+</script>
+<script>window.ULAB_TOPIC="ar";</script>
+<script>/* ============================================================
+   共用追蹤（四個主題用同一套「走到哪一步」＋「學習紀錄」）
+   用法：做上線版.py 會在各主題頁最後插入：先設定 window.ULAB_TOPIC="reg|km|dt|vz"，再放這個檔的內容
+   原始檔不動；各主題原本自己的紀錄（K-means 的 km_log、迴歸測驗送試算表…）照舊保留，這個是另外加的一份統一格式。
+   ------------------------------------------------------------
+   1. 進度：localStorage "ulab_progress" ＝ {reg:{life:1,guess:1,…}, km:{…}, …}
+      選主題首頁讀它，在每張主題卡上顯示「已走 6 / 10 步」
+   2. 紀錄：localStorage "ulab_log"（最多 3000 筆），每筆
+      {ts, sid, topic, step, type, dwell_s, …}；type＝step_view／step_leave，測驗之後可以用 ULAB.ev() 加
+   3. ENDPOINT 填上 Apps Script 網址才會真的送出去（目前空白＝完全不連外）
+   ============================================================ */
+(function(){
+"use strict";
+var ENDPOINT = "";   // ← 之後四個主題共用一個 Apps Script 網址，只要改這裡
+var TOPIC = window.ULAB_TOPIC || "";
+var STEPS = ["life","guess","story","principle","lab","chaos","myth","quiz","diag","next"];
+// 存不進瀏覽器（空間滿／被擋）時先記在記憶體，這一頁內進度、成就、完成提示照樣能用
+var MEMO={};
+function get(k, d){ if(k in MEMO) return JSON.parse(MEMO[k]); try{ return JSON.parse(localStorage.getItem(k)) || d; }catch(e){ return d; } }
+function put(k, v){ var j=JSON.stringify(v); try{ localStorage.setItem(k, j); delete MEMO[k]; return; }catch(e){} MEMO[k]=j; }
+
+var sid; try{ sid=localStorage.getItem("ulab_sid"); }catch(e){}
+if(!sid){ sid="U"+Date.now().toString(36)+Math.random().toString(36).slice(2,6); try{ localStorage.setItem("ulab_sid",sid); }catch(e){} }
+var QS=new URLSearchParams(location.search);
+var queue=[], timer=null;
+function flush(){
+  timer=null; if(!ENDPOINT || !queue.length){ queue=[]; return; }
+  var body=JSON.stringify(queue); queue=[];
+  try{ if(navigator.sendBeacon) navigator.sendBeacon(ENDPOINT, new Blob([body],{type:"text/plain"}));
+       else fetch(ENDPOINT,{method:"POST",mode:"no-cors",body:body}); }catch(e){}
+}
+function ev(type, data){
+  var r={ts:new Date().toISOString(), sid:sid, uid:QS.get("uid")||"", src:QS.get("src")||"", topic:TOPIC, step:cur||"", type:type};
+  if(data) for(var k in data) r[k]=data[k];
+  var all=get("ulab_log",[]); all.push(r); put("ulab_log", all.slice(-3000));
+  queue.push(r); if(!timer) timer=setTimeout(flush, 4000);
+  return r;
+}
+
+var cur=null, t0=Date.now();
+function visit(step){
+  if(!step || step===cur) return;
+  if(cur) ev("step_leave",{dwell_s:Math.round((Date.now()-t0)/1000)});
+  cur=step; t0=Date.now();
+  if(STEPS.indexOf(step)>=0){ var p=get("ulab_progress",{}); p[TOPIC]=p[TOPIC]||{}; p[TOPIC][step]=1; put("ulab_progress",p); }
+  ev("step_view");
+}
+window.addEventListener("stt-station",function(e){ visit(e.detail); });
+if(window.STT_STATION) visit(window.STT_STATION);              // 頁面比這支程式早切好第一步
+var me=document.currentScript, fixed=me && me.dataset.step;    // 迴歸測驗頁：整頁就是 ⑧
+if(fixed) visit(fixed);
+window.addEventListener("pagehide",function(){ if(cur) ev("step_leave",{dwell_s:Math.round((Date.now()-t0)/1000)}); flush(); });
+
+window.ULAB={ev:ev, visit:visit, sid:sid,
+  progress:function(){ return get("ulab_progress",{}); },
+  log:function(){ return get("ulab_log",[]); }};
+})();
+</script>
+<script>/* ============================================================
+   成就系統（輕量版，2026-11-10）
+   - 做上線版.py 插進各主題頁（ULAB_TOPIC＝reg|km|dt|vz|ar）與選主題頁（ULAB_TOPIC＝home）；原始檔不動
+   - 只存在這台瀏覽器：localStorage "ulab_ach"（換電腦／清瀏覽資料就歸零）
+   - 主題頁：偵測到就跳一個小提示；選主題頁：畫「我的成就」徽章牆
+   - 隱藏彩蛋：牆上不列出，只在頁尾用很淡的一行字顯示找到幾個
+   ============================================================ */
+(function(){
+"use strict";
+var TOPIC = window.ULAB_TOPIC || "";
+var KEY = "ulab_ach";
+var STEPS = ["life","guess","story","principle","lab","chaos","myth","quiz","diag","next"];
+var T = {reg:"迴歸分析", km:"K-means 分群", dt:"決策樹", vz:"資料視覺化", ar:"關聯法則"};
+var COLOR = {reg:"#17798E", km:"#2A78D6", dt:"#C7391F", vz:"#B26A00", ar:"#7B4BB7"};
+var TOPICS = ["reg","km","dt","vz","ar"];   // 2026-12-10 加第 5 單元 ar＝關聯法則
+
+// 徽章清單：每主題 3 個＋跨主題 4 個（顯示在牆上）；hidden＝彩蛋
+// name＝成就名（諧音梗）、desc＝怎麼拿、quip＝解鎖時的吐槽（要跟該主題內容有關）
+var LIST = [
+ {id:"reg_steps", t:"reg", icon:"🧭", name:"浪子迴歸", desc:"把「迴歸分析」十步都走過一遍", quip:"十步走完，殘差越來越小。媽媽說你終於回到那條線上了。"},
+ {id:"reg_chaos", t:"reg", icon:"🧨", name:"離群索居", desc:"在「迴歸分析」的搞亂資料按 3 次以上", quip:"你親手丟了離群值。迴歸線被拉到懷疑人生，r 已經在角落哭了。"},
+ {id:"reg_quiz",  t:"reg", icon:"🍦", name:"迴歸正傳", desc:"做完「迴歸分析」的測驗", quip:"玩夠了，迴歸正傳。順帶一提：冰淇淋到現在還是沒有害任何人溺水。"},
+ {id:"km_steps",  t:"km",  icon:"🫂", name:"終於合群", desc:"把「K-means 分群」十步都走過一遍", quip:"十步走完，你終於被分進一群了：「認真學習」那群。質心就是你本人。"},
+ {id:"km_chaos",  t:"km",  icon:"👹", name:"群魔亂舞", desc:"在「K-means 分群」的搞亂資料按 3 次以上", quip:"資料都被你搞成這樣了，K-means 還是乖乖切出 K 群。它不會拒絕你，這就是問題所在。"},
+ {id:"km_quiz",   t:"km",  icon:"💘", name:"質心不改", desc:"做完「K-means 分群」的測驗", quip:"質心搬了好幾次家，你的心一次都沒動。測驗完成。"},
+ {id:"dt_steps",  t:"dt",  icon:"🍂", name:"葉落歸根", desc:"把「決策樹」十步都走過一遍", quip:"從根節點一路問到葉節點，最後的預測是：今晚去夜市。"},
+ {id:"dt_chaos",  t:"dt",  icon:"🫣", name:"我很不純", desc:"在「決策樹」的搞亂資料按 3 次以上", quip:"Gini 不純度最高 0.5，你的不純度已經超出量表。"},
+ {id:"dt_quiz",   t:"dt",  icon:"✂️", name:"該剪就剪", desc:"做完「決策樹」的測驗", quip:"測驗完成。那些過度配適的念頭都被你剪掉了，樹形很漂亮。"},
+ {id:"vz_steps",  t:"vz",  icon:"🗡️", name:"圖窮匕見", desc:"把「資料視覺化」十步都走過一遍", quip:"十步走完，每一張圖藏的那把刀，你都看到了。"},
+ {id:"vz_chaos",  t:"vz",  icon:"📺", name:"圖不驚人死不休", desc:"在「資料視覺化」的搞亂資料按 3 次以上", quip:"y 軸偷偷從 200 開始？某些新聞台已經在打聽你的聯絡方式。"},
+ {id:"vz_quiz",   t:"vz",  icon:"➗", name:"分母控", desc:"做完「資料視覺化」的測驗", quip:"測驗完成。從今以後看到排行榜，你的第一句話都是：「分母是什麼？」"},
+ {id:"ar_steps",  t:"ar",  icon:"🛒", name:"一拍即合", desc:"把「關聯法則」十步都走過一遍", quip:"十步走完。你和關聯法則的提升度，遠遠大於 1。"},
+ {id:"ar_chaos",  t:"ar",  icon:"🛍️", name:"搭便車大師", desc:"在「關聯法則」的搞亂資料按 3 次以上", quip:"你塞了萬年爆款，信賴度衝上 95%。提升度冷冷地說：我還是 1。"},
+ {id:"ar_quiz",   t:"ar",  icon:"🍺", name:"尿布配啤酒", desc:"做完「關聯法則」的測驗", quip:"測驗完成。順帶一提，尿布配啤酒這個故事，到現在都還查不到原始出處。"},
+ {id:"all_open",  icon:"🗺️", name:"四處留情", desc:"五個主題都打開過", quip:"五個主題都點開過了。渣，但是很好學。"},
+ {id:"two_day",   icon:"🔥", name:"一日雙修", desc:"同一天學了兩個不同主題", quip:"一天學兩個主題，你的大腦今天加班，而且沒有加班費。"},
+ {id:"all_quiz",  icon:"🧠", name:"刷題狂魔", desc:"五個主題的測驗都做完", quip:"五個測驗都做完了。適性測驗表示：不知道還能出什麼給你。"},
+ {id:"all_steps", icon:"🏆", name:"數據之神（自封）", desc:"五個主題的十步全部走完", quip:"五十步全部走完。名片可以印「全民數據科學家」了，雖然沒有人會認證。"},
+ {id:"egg_owl",   hidden:1, icon:"🦉", name:"深夜食統", desc:"半夜 0 點到 5 點之間還在學", quip:"半夜還在學統計。晚睡和成績的相關係數，我們今天先不要算。"},
+ {id:"egg_back",  hidden:1, icon:"🔁", name:"迴頭客", desc:"在兩個不同的日子回來學", quip:"你又回來了。這就是傳說中的「迴歸平均」嗎？"},
+ {id:"egg_tutor", hidden:1, icon:"🙋", name:"問題兒童", desc:"問小助教 5 個問題", quip:"問了小助教 5 題。它很開心，但它的薪水沒有變多。"},
+ {id:"egg_chaos", hidden:1, icon:"💣", name:"資料恐怖分子", desc:"各主題的搞亂資料加起來按了 30 次", quip:"累計搞亂資料 30 次。資料保護官已經在路上了。"}
+];
+var BYID = {}; LIST.forEach(function(b){ BYID[b.id]=b; });
+
+// 存不進瀏覽器時（空間滿、無痕、本機開單一檔被擋）改記在記憶體裡：
+// 2026-11-11 修 bug：原本存失敗 → 每次換頁都以為還沒拿過 → 同一個成就一直跳
+var MEM=null, SEEN={};
+function load(){ try{ var v=localStorage.getItem(KEY); if(v!=null && !MEM) return JSON.parse(v)||{}; }catch(e){} return MEM?JSON.parse(MEM):{}; }
+function save(s){ var j=JSON.stringify(s); try{ localStorage.setItem(KEY, j); if(localStorage.getItem(KEY)===j){ MEM=null; return; } }catch(e){} MEM=j; }
+function prog(){ try{ if(window.ULAB && ULAB.progress) return ULAB.progress()||{}; }catch(e){}
+  try{ return JSON.parse(localStorage.getItem("ulab_progress")) || {}; }catch(e){ return {}; } }
+var S = load(); S.got=S.got||{}; S.days=S.days||{}; S.chaos=S.chaos||{}; S.tutor=S.tutor||0;
+function today(){ var d=new Date(); return d.getFullYear()+"-"+(d.getMonth()+1)+"-"+d.getDate(); }
+
+/* ---------- 解鎖＋提示 ---------- */
+var queue=[], showing=false;
+function unlock(id){
+  if(SEEN[id] || !BYID[id]) return;          // 這一頁已經跳過就不再跳（就算存檔失敗也一樣）
+  S=load(); S.got=S.got||{};
+  if(S.got[id]){ SEEN[id]=1; return; }
+  SEEN[id]=1;
+  S.got[id]=new Date().toISOString(); save(S);
+  try{ if(window.ULAB) ULAB.ev("achievement",{ach:id}); }catch(e){}
+  queue.push(BYID[id]); if(!showing) next();
+  setTimeout(check, 0);   // 可能連帶解鎖跨主題成就（不要直接遞迴呼叫）
+}
+/* ---------- 解鎖音效：兩個小小的「叮～叮」（不吵，0.4 秒） ---------- */
+var AC=null;
+function ding(egg){
+  try{
+    var C=window.AudioContext||window.webkitAudioContext; if(!C) return;
+    AC=AC||new C(); if(AC.state==="suspended") AC.resume();
+    var t=AC.currentTime+0.02, notes=egg?[784,1175,1568]:[988,1319];   // 彩蛋多一個音
+    notes.forEach(function(f,i){
+      var o=AC.createOscillator(), g=AC.createGain(), s=t+i*0.11;
+      o.type="triangle"; o.frequency.value=f;
+      g.gain.setValueAtTime(0.0001,s); g.gain.exponentialRampToValueAtTime(0.13,s+0.015); g.gain.exponentialRampToValueAtTime(0.0001,s+0.32);
+      o.connect(g); g.connect(AC.destination); o.start(s); o.stop(s+0.35);
+    });
+  }catch(e){}
+}
+// 瀏覽器規定要先有點擊才能出聲 → 第一次點擊時先把音效準備好
+document.addEventListener("pointerdown",function(){ try{ var C=window.AudioContext||window.webkitAudioContext; if(C){ AC=AC||new C(); if(AC.state==="suspended") AC.resume(); } }catch(e){} },{once:true,capture:true});
+var css=document.createElement("style");
+// Steam 風：右下角深色小框，從下面滑上來；放在小助教按鈕的上方，不會疊在一起
+css.textContent=".ach-toast{position:fixed;right:18px;bottom:var(--ach-b,22px);z-index:2147483000;width:min(330px,calc(100vw - 36px));display:flex;gap:12px;align-items:flex-start;"+
+  "padding:12px 14px;border-radius:6px;background:linear-gradient(135deg,#2a475e 0%,#1b2838 70%);color:#c7d5e0;border:1px solid #3d6c8d;"+
+  "box-shadow:0 14px 34px -10px rgba(0,0,0,.65);font:400 13px/1.5 'Noto Sans TC','Microsoft JhengHei',system-ui,sans-serif;"+
+  "transform:translateY(calc(100% + 30px));opacity:0;transition:transform .45s cubic-bezier(.2,.9,.3,1.15),opacity .3s;pointer-events:none;text-align:left;overflow:hidden}"+
+  ".ach-toast.on{transform:none;opacity:1}"+
+  ".ach-toast .i{flex:none;width:52px;height:52px;border-radius:4px;display:grid;place-items:center;font-size:30px;line-height:1;"+
+  "background:radial-gradient(circle at 35% 30%,#4a7ba0,#16222e);box-shadow:inset 0 0 0 1px rgba(255,255,255,.12)}"+
+  ".ach-toast .tx{min-width:0}.ach-toast small{display:block;font-size:11px;letter-spacing:.06em;color:#8f98a0}"+
+  ".ach-toast b{display:block;color:#fff;font-size:15px;font-weight:800;margin:1px 0 3px}.ach-toast .q{color:#acb8c2;font-size:12.5px}"+
+  ".ach-toast .bar{position:absolute;left:0;bottom:0;height:2px;background:#66c0f4;width:100%;transform-origin:left;animation:ach-bar var(--ach-t,6s) linear forwards}"+
+  "@keyframes ach-bar{to{transform:scaleX(0)}}"+
+  ".ach-toast.egg{background:linear-gradient(135deg,#3b3348 0%,#1f1b27 70%);border-color:#6b5a86}.ach-toast.egg .i{background:radial-gradient(circle at 35% 30%,#7a62a0,#221a2e)}.ach-toast.egg .bar{background:#b48cf2}"+
+  "@media (prefers-reduced-motion:reduce){.ach-toast{transition:none}.ach-toast .bar{animation:none}}";
+document.head.appendChild(css);
+function next(){
+  var b=queue.shift(); if(!b){ showing=false; return; } showing=true;
+  var el=document.createElement("div"), ms=6000;
+  el.className="ach-toast"+(b.hidden?" egg":""); el.setAttribute("role","status");
+  // 用小助教按鈕「最後停的位置」（CSS bottom＋高度），不要用當下位置：按鈕有滑入動畫
+  var fab=document.querySelector(".stt-fab"), fb=fab?parseFloat(getComputedStyle(fab).bottom):NaN;
+  el.style.setProperty("--ach-b", (fab && isFinite(fb) && fab.offsetHeight ? Math.round(fb+fab.offsetHeight+12) : 22)+"px");
+  el.style.setProperty("--ach-t", ms+"ms");
+  el.innerHTML='<span class="i">'+b.icon+'</span><span class="tx"><small>'+(b.hidden?"🥚 隱藏成就已解鎖":"成就已解鎖")+(b.t?"　·　"+T[b.t]:"")+
+    '</small><b>'+b.name+'</b><span class="q">'+b.quip+'</span></span><i class="bar"></i>';
+  document.body.appendChild(el);
+  requestAnimationFrame(function(){ requestAnimationFrame(function(){ el.classList.add("on"); }); });
+  ding(b.hidden);
+  setTimeout(function(){ el.classList.remove("on"); setTimeout(function(){ el.remove(); next(); }, 450); }, ms);
+}
+
+/* ---------- 判斷 ---------- */
+function check(){
+  S=load(); S.got=S.got||{};
+  var p=prog(), g=S.got;
+  TOPICS.forEach(function(t){
+    var q=p[t]||{};
+    if(STEPS.every(function(s){ return q[s]; })) unlock(t+"_steps");
+  });
+  if(TOPICS.every(function(t){ var q=p[t]; return q && Object.keys(q).length; })) unlock("all_open");
+  if(TOPICS.every(function(t){ return g[t+"_quiz"]; })) unlock("all_quiz");
+  if(TOPICS.every(function(t){ return g[t+"_steps"]; })) unlock("all_steps");
+  var d=S.days||{}, td=today();
+  if(TOPICS.filter(function(t){ return (d[t]||[]).indexOf(td)>=0; }).length>=2) unlock("two_day");
+  var all={}; Object.keys(d).forEach(function(k){ (d[k]||[]).forEach(function(x){ all[x]=1; }); });
+  if(Object.keys(all).length>=2) unlock("egg_back");
+  var c=0; Object.keys(S.chaos||{}).forEach(function(k){ c+=S.chaos[k]; }); if(c>=30) unlock("egg_chaos");
+  if((S.tutor||0)>=5) unlock("egg_tutor");
+}
+function touchDay(){
+  S=load(); S.days=S.days||{};
+  var k=TOPICS.indexOf(TOPIC)>=0?TOPIC:"home", d=S.days[k]=S.days[k]||[], td=today();
+  if(d.indexOf(td)<0){ d.push(td); S.days[k]=d.slice(-30); save(S); }
+  var h=new Date().getHours(); if(h>=0 && h<5) unlock("egg_owl");
+}
+
+/* ---------- 走到 ⑩ 時：大大的「完成了！」框，選回選主題或下一個主題 ---------- */
+var FILE={reg:"regression.html", km:"kmeans.html", dt:"tree.html", vz:"road.html", ar:"association.html"};
+var ICON={reg:"📈", km:"🎯", dt:"🌳", vz:"📊", ar:"🛒"};
+var doneShown=false;
+function finishCard(){
+  if(doneShown || document.querySelector(".fin-wrap")) return;
+  var p=prog(), q=p[TOPIC]||{};
+  if(!STEPS.every(function(s){ return q[s]; })) return;
+  doneShown=true;
+  var left=TOPICS.filter(function(t){ var x=p[t]||{}; return t!==TOPIC && !STEPS.every(function(s){ return x[s]; }); });
+  var st=document.createElement("style");
+  // 舊 iPhone（iOS 14.4 以前不支援 inset、Safari 18 以前 backdrop-filter 要加 -webkit-）→ 都寫兩份
+  st.textContent=".fin-wrap{position:fixed;top:0;right:0;bottom:0;left:0;z-index:2147482000;display:grid;place-items:center;padding:16px;background:rgba(20,24,30,.55);"+
+    "-webkit-backdrop-filter:blur(3px);backdrop-filter:blur(3px);-webkit-overflow-scrolling:touch;opacity:0;transition:opacity .3s;font:400 15px/1.6 'Noto Sans TC','Microsoft JhengHei',system-ui,sans-serif}"+
+    ".fin-wrap.on{opacity:1}.fin{position:relative;width:min(460px,100%);background:#fffdf8;color:#1f2328;border-radius:22px;padding:30px 26px 22px;text-align:center;"+
+    "box-shadow:0 30px 70px -20px rgba(0,0,0,.55);border-top:8px solid var(--fc);transform:scale(.9) translateY(20px);transition:transform .45s cubic-bezier(.2,.9,.3,1.3)}"+
+    ".fin-wrap.on .fin{transform:none}.fin .big{font-size:54px;line-height:1;margin-bottom:8px}.fin h2{margin:0 0 6px;font-size:24px;font-weight:800;color:var(--fc)}"+
+    ".fin-prog{margin:4px 0 14px}.fin-icons{display:flex;justify-content:center;gap:10px}"+
+    ".fin-icons span{width:40px;height:40px;border-radius:50%;display:grid;place-items:center;font-size:20px;background:#eee;filter:grayscale(1);opacity:.45}"+
+    ".fin-icons span.ok{filter:none;opacity:1;background:#fff;background:color-mix(in srgb,var(--tc) 16%,#fff);box-shadow:0 0 0 2px var(--tc)}"+   // 舊 iOS 不懂 color-mix → 退回白底
+    ".fin-cnt{margin-top:8px;font-size:14px;color:#5b6168}.fin-cnt b{color:var(--fc);font-size:17px}"+
+    ".fin p{margin:0 0 20px;color:#5b6168}.fin .btns{display:grid;gap:10px}"+
+    ".fin a{display:block;padding:14px 16px;border-radius:14px;font-weight:700;font-size:16px;text-decoration:none;transition:transform .15s,filter .15s}"+
+    ".fin a:hover{transform:translateY(-2px);filter:brightness(1.05)}.fin a.go{background:var(--nc);color:#fff;box-shadow:0 8px 18px -8px var(--nc)}"+
+    ".fin a.home{background:#efe9dc;color:#1f2328}.fin .x{position:absolute;top:10px;right:12px;border:0;background:none;font-size:22px;color:#9aa0a6;cursor:pointer;padding:4px 8px}"+
+    ".fin .stay{display:inline-block;margin-top:12px;border:0;background:none;color:#8a9097;font-size:13.5px;cursor:pointer;text-decoration:underline}"+
+    "@media (prefers-reduced-motion:reduce){.fin-wrap,.fin{transition:none}}";
+  document.head.appendChild(st);
+  var w=document.createElement("div"); w.className="fin-wrap"; w.setAttribute("role","dialog"); w.setAttribute("aria-modal","true");
+  var nx=left[0], nDone=TOPICS.length-left.length;
+  // 總進度：四個主題圖示，學完的亮、沒學完的灰（2026-11-11）
+  var dots='<div class="fin-prog"><div class="fin-icons">'+TOPICS.map(function(t){ var ok=left.indexOf(t)<0;
+      return '<span class="'+(ok?'ok':'')+'" title="'+T[t]+(ok?'：完成':'：還沒走完')+'" style="--tc:'+COLOR[t]+'">'+ICON[t]+'</span>'; }).join("")+
+    '</div><div class="fin-cnt">已完成 <b>'+nDone+'</b> / '+TOPICS.length+' 個主題</div></div>';
+  w.innerHTML='<div class="fin" style="--fc:'+COLOR[TOPIC]+';--nc:'+(nx?COLOR[nx]:COLOR[TOPIC])+'">'+
+    '<button class="x" aria-label="關閉">×</button><div class="big">🎉</div>'+
+    '<h2>「'+T[TOPIC]+'」完成了！</h2>'+
+    dots+
+    '<p>'+(nx?'十步全部走完，還有 '+left.length+' 個主題等你。接下來想做什麼？':'十步全部走完，'+TOPICS.length+' 個主題你都學完了，太強了！')+'</p>'+
+    '<div class="btns">'+
+    (nx?'<a class="go" href="'+FILE[nx]+'">'+ICON[nx]+' 繼續學下一個：'+T[nx]+' →</a>':'')+
+    '<a class="home" href="index.html">← 回到選主題頁'+(nx?'':'，看看我的成就 🏅')+'</a></div>'+
+    '<button class="stay">先留在這頁，看看下一步建議</button></div>';
+  document.body.appendChild(w);
+  requestAnimationFrame(function(){ requestAnimationFrame(function(){ w.classList.add("on"); }); });
+  function close(){ w.classList.remove("on"); setTimeout(function(){ w.remove(); },300); document.removeEventListener("keydown",esc); }
+  function esc(e){ if(e.key==="Escape") close(); }
+  w.querySelector(".x").onclick=close; w.querySelector(".stay").onclick=close;
+  w.addEventListener("click",function(e){ if(e.target===w) close(); });
+  document.addEventListener("keydown",esc);
+  try{ if(window.ULAB) ULAB.ev("topic_finish_card",{next:nx||""}); }catch(e){}
+}
+
+/* ---------- 主題頁：偵測搞亂資料、測驗完成、小助教 ---------- */
+if(TOPICS.indexOf(TOPIC)>=0){
+  var cur=window.STT_STATION||"";
+  window.addEventListener("stt-station",function(e){ cur=e.detail; setTimeout(check,50); if(cur==="next") setTimeout(finishCard,700); });
+  if(cur==="next") setTimeout(finishCard,1200);
+  // 搞亂資料：在 ⑥ 那一站按頁面裡的按鈕（導覽、小助教不算）；資料視覺化 ⑤⑥ 同一段 → 看是不是點在紅框 .chaosbar 裡
+  document.addEventListener("click",function(e){
+    var b=e.target.closest && e.target.closest("button,input[type=range],input[type=checkbox],select,[role=button]");
+    // 注意：分頁導覽.js 會在 <body> 加 class="pg-on"，pg- 開頭的規則不能算到 body，不然整頁都被略過（2026-11-11 修：迴歸、視覺化搞亂成就拿不到）
+    if(!b || b.closest("nav,header,footer,.stt,.stt-fab,#stationnav,:not(body):not(html)[class^='pg-'],:not(body):not(html)[class*=' pg-'],.ach-toast,.fin-wrap")) return;
+    var inChaos = TOPIC==="vz" ? !!b.closest(".chaosbar") : cur==="chaos";
+    if(!inChaos) return;
+    S=load(); S.chaos=S.chaos||{}; S.chaos[TOPIC]=(S.chaos[TOPIC]||0)+1; save(S);
+    if(S.chaos[TOPIC]>=3) unlock(TOPIC+"_chaos");
+    check();
+  },true);
+  // 測驗完成：各主題結果畫面出現的樣子不同，每 2 秒看一次（很省）
+  var DONE={
+    reg:function(){ var v=document.getElementById("vResult"); return v && !v.hidden && v.children.length; },
+    km:function(){ return document.querySelector("#cat-app h2.cat-h"); },
+    dt:function(){ return document.querySelector("#cat-root #to-diag"); },
+    vz:function(){ var a=document.getElementById("qDone"), b=document.getElementById("pDone");
+      return (a && a.style.display==="block") || (b && b.style.display==="block"); },
+    ar:function(){ return document.querySelector("#arQuiz .qz-done"); }
+  };
+  setInterval(function(){ if(!(load().got||{})[TOPIC+"_quiz"] && DONE[TOPIC]()) unlock(TOPIC+"_quiz"); }, 2000);
+}
+// 小助教：數「我問的」訊息（每一頁都有小助教，包含選主題頁）
+(function watchTutor(n){
+  var logEl=document.querySelector(".stt .stt-log");
+  if(!logEl){ if(n<20) setTimeout(function(){ watchTutor(n+1); }, 1000); return; }
+  new MutationObserver(function(ms){
+    var k=0; ms.forEach(function(m){ m.addedNodes.forEach(function(x){ if(x.classList && x.classList.contains("me")) k++; }); });
+    if(!k) return; S=load(); S.tutor=(S.tutor||0)+k; save(S); check();
+  }).observe(logEl,{childList:true});
+})(0);
+
+/* ---------- 選主題頁：徽章牆 ---------- */
+function wall(){
+  var host=document.querySelector(".flow"); if(!host) return;
+  var g=load().got||{}, shown=LIST.filter(function(b){ return !b.hidden; }), eggs=LIST.filter(function(b){ return b.hidden; });
+  var n=shown.filter(function(b){ return g[b.id]; }).length, ne=eggs.filter(function(b){ return g[b.id]; }).length;
+  var st=document.createElement("style");
+  st.textContent=".ach-wall{margin:34px 0 0;border:1.5px solid var(--line);border-radius:18px;background:var(--card);padding:6px 20px}"+
+    ".ach-wall summary{cursor:pointer;list-style:none;display:flex;align-items:center;gap:14px;padding:12px 0;font-weight:700}"+
+    ".ach-wall summary::-webkit-details-marker{display:none}.ach-wall summary .mini{display:flex;gap:3px;margin-left:auto;flex-wrap:wrap;justify-content:flex-end}"+
+    ".ach-wall summary .mini i{width:9px;height:9px;border-radius:50%;background:var(--line)}.ach-wall summary .mini i.on{background:var(--gold)}"+
+    ".ach-wall summary .cnt{color:var(--soft);font-weight:500;font-size:14px}.ach-wall summary .cnt b{color:var(--gold)}"+
+    ".ach-wall summary .arr{color:var(--faint);font-size:13px;font-weight:500}.ach-wall[open] summary .arr::after{content:'收起'}.ach-wall:not([open]) summary .arr::after{content:'展開'}"+
+    ".ach-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:10px;padding:4px 0 18px}"+
+    ".ach-b{display:flex;gap:10px;align-items:center;padding:10px 12px;border-radius:12px;border:1px solid var(--line);font-size:13.5px;line-height:1.4}"+
+    ".ach-b .i{font-size:24px;width:30px;text-align:center}.ach-b b{display:block;font-size:14px}.ach-b span{color:var(--soft)}"+
+    ".ach-b.off .i{filter:grayscale(1);opacity:.35}.ach-b.off b{color:var(--faint)}.ach-b.on{border-color:var(--c,var(--gold));background:rgba(255,200,0,.06);background:color-mix(in srgb,var(--c,var(--gold)) 7%,transparent)}"+
+    ".ach-b em{display:block;font-style:normal;font-size:12px;color:var(--faint);margin-top:4px}"+
+    ".ach-grp{grid-column:1/-1;font-size:12.5px;font-weight:700;letter-spacing:.08em;color:var(--faint);margin:8px 0 -2px}"+
+    ".ach-egg{display:inline;cursor:default;opacity:.55}.ach-egg:hover{opacity:.9}";
+  document.head.appendChild(st);
+  var d=document.createElement("details"); d.className="ach-wall";
+  var h='<summary>🏅 我的成就 <span class="cnt"><b>'+n+'</b> / '+shown.length+'</span><span class="mini" aria-hidden="true">'+
+    shown.map(function(b){ return '<i class="'+(g[b.id]?"on":"")+'"></i>'; }).join("")+'</span><span class="arr"></span></summary><div class="ach-grid">';
+  TOPICS.concat(["all"]).forEach(function(t){
+    h+='<div class="ach-grp">'+(t==="all"?"跨主題":T[t])+'</div>';
+    shown.filter(function(b){ return (b.t||"all")===t; }).forEach(function(b){
+      h+='<div class="ach-b '+(g[b.id]?"on":"off")+'"'+(b.t?' style="--c:var(--'+b.t+')"':'')+' title="'+(g[b.id]?b.quip:"")+'"><span class="i">'+b.icon+'</span><span><b>'+b.name+'</b><span>'+b.desc+'</span>'+
+        (g[b.id]?'<em>「'+b.quip+'」</em>':'')+'</span></div>';
+    });
+  });
+  h+='</div><p style="margin:-6px 0 14px;font-size:12.5px;color:var(--faint)">成就只記在這台電腦的瀏覽器裡，換電腦或清除瀏覽紀錄會重新開始。</p>';
+  d.innerHTML=h;
+  host.parentNode.insertBefore(d, host.nextSibling);
+  if(n && sessionStorageGet("ach_open")) d.open=true;
+  d.addEventListener("toggle",function(){ try{ sessionStorage.setItem("ach_open", d.open?"1":""); }catch(e){} });
+  // 彩蛋：頁尾一行很淡的字
+  var f=document.querySelector("footer");
+  if(f){ var s=document.createElement("span"); s.className="ach-egg";
+    var found=eggs.filter(function(b){ return g[b.id]; });
+    s.textContent="　·　"+(ne?"🥚 "+found.map(function(b){ return b.icon; }).join(" ")+"　彩蛋 "+ne+" / "+eggs.length:"這裡藏著 "+eggs.length+" 顆小彩蛋");
+    s.title=ne?found.map(function(b){ return b.name+"："+b.desc; }).join("\n"):"到處逛逛、多回來幾次，也許就會遇到";
+    f.appendChild(s); }
+}
+function sessionStorageGet(k){ try{ return sessionStorage.getItem(k); }catch(e){ return null; } }
+
+touchDay();
+check();
+if(TOPIC==="home") wall();
+window.ULAB_ACH={list:LIST, state:load, unlock:unlock, check:check};
+})();
+</script>
+<script>window.UANIM_SEL="section.seg";</script>
+<script>/* 換頁動畫（2026-11-15，做上線版.py 注入四個主題頁＋選主題頁）
+   ① 同一個主題裡換步驟：往後一步 → 內容從右邊滑進來；往前一步 → 從左邊滑進來（聽各頁本來就會發的 stt-station 事件）
+   ② 剛打開頁面：內容輕輕往上浮出來
+   ③ 頁面之間（選主題 ⇄ 主題）：瀏覽器內建的跨頁轉場（Chrome／Edge／Safari 18.2+；Firefox 不支援就是一般換頁）
+   只動 transform／opacity（顯示卡處理，幾乎不吃效能），動畫結束就把 transform 拿掉，不影響固定在畫面上的按鈕；
+   使用者系統有開「減少動態效果」就全部不做。
+   window.UANIM_SEL＝這一頁「內容區」的 CSS 選擇器（做上線版.py 依主題設定） */
+(function(){
+  var reduce=false; try{ reduce=matchMedia("(prefers-reduced-motion: reduce)").matches; }catch(e){}
+  var ORDER=["life","guess","story","principle","lab","chaos","myth","quiz","diag","next"];
+  var SEL=window.UANIM_SEL||"main";
+  var EASE="cubic-bezier(.22,.7,.2,1)";
+
+  // ---- ③ 跨頁轉場：新頁是選主題頁＝「回去」（往右滑），其他＝「往前」（往左滑）
+  var css="@view-transition{navigation:auto}"+
+    "::view-transition-old(root){animation:uvt-out .32s "+EASE+" both}"+
+    "::view-transition-new(root){animation:uvt-in .32s "+EASE+" both}"+
+    "html[data-uvt=back]::view-transition-old(root){animation-name:uvt-out-b}"+
+    "html[data-uvt=back]::view-transition-new(root){animation-name:uvt-in-b}"+
+    "@keyframes uvt-out{to{opacity:0;transform:translateX(-56px)}}@keyframes uvt-in{from{opacity:0;transform:translateX(56px)}}"+
+    "@keyframes uvt-out-b{to{opacity:0;transform:translateX(56px)}}@keyframes uvt-in-b{from{opacity:0;transform:translateX(-56px)}}"+
+    "@media (prefers-reduced-motion:reduce){::view-transition-old(root),::view-transition-new(root){animation:none}}";
+  var st=document.createElement("style"); st.textContent=css; document.head.appendChild(st);
+  if(window.ULAB_TOPIC==="home") document.documentElement.setAttribute("data-uvt","back");
+  window.addEventListener("pagereveal",function(e){ window.__uvtCross=!!e.viewTransition; });
+
+  if(reduce || !Element.prototype.animate) return;
+
+  function targets(){
+    var out=[]; document.querySelectorAll(SEL).forEach(function(el){
+      if(el.offsetParent!==null || getComputedStyle(el).position==="fixed") out.push(el); });
+    return out;
+  }
+  function play(els, from, ms){
+    els.forEach(function(el){
+      try{ if(el.__uanim) el.__uanim.cancel(); }catch(e){}
+      try{ el.__uanim=el.animate([from,{opacity:1,transform:"none"}],{duration:ms,easing:EASE}); }catch(e){}
+    });
+  }
+  function idx(k){ if(k==null) return -1; var i=ORDER.indexOf(k); return i<0?99:i; }   // 地圖／首頁＝-1，附錄類＝最後面
+
+  // ---- ② 剛打開：輕輕浮上來（有跨頁轉場時就交給它，不重複）
+  var cur=window.STT_STATION, t0=Date.now();
+  function enter(){
+    if(window.__uvtCross) return;
+    play(targets(),{opacity:0,transform:"translateY(14px)"},420);
+  }
+
+  // ---- ① 換步驟：依前後方向左右滑
+  window.addEventListener("stt-station",function(e){
+    var k=e.detail;
+    if(Date.now()-t0<600){ cur=k; return; }   // 頁面初始化（深連結 #s3 等）發的那一次不滑，交給「剛打開」的浮出
+    if(k===cur) return;
+    var d=idx(k)>idx(cur)?1:-1; cur=k;
+    // 等這一頁真的換好內容（K-means 有 0.18 秒淡出、其他是同步切換）
+    requestAnimationFrame(function(){ play(targets(),{opacity:0,transform:"translateX("+(d*44)+"px)"},340); });
+  });
+  if(window.ULAB_TOPIC==="home" && document.getElementById("u-cover")){}   // 有封面時：封面淡出時才浮出（見封面程式）
+  else if(document.readyState==="complete") enter(); else window.addEventListener("load",enter);
+  window.UANIM={play:play,targets:targets};
+})();
+</script>
+</body>
+</html>
