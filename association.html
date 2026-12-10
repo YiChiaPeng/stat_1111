@@ -170,9 +170,10 @@ svg.net{display:block;width:100%;height:auto;background:#FDFCFF;border-radius:11
 .stx .v{font:700 20px/1.3 var(--mono);color:var(--ar-dk);margin-top:3px}
 .stx .v.pos{color:var(--pos)}.stx .v.zero{color:var(--zero)}.stx .v.neg{color:var(--neg)}
 .cbar{margin:6px 0 10px}
-.cbar .l{display:flex;justify-content:space-between;font-size:12.5px;color:var(--soft)}
+.cbar .l{display:flex;gap:10px;justify-content:space-between;font-size:12.5px;color:var(--soft)}
 .cbar .t{height:12px;border-radius:99px;background:#E9E3F2;overflow:hidden}
 .cbar .t i{display:block;height:100%;border-radius:99px;transition:width .35s ease}
+.cbar .l b{white-space:nowrap}
 .why{font-size:13.5px;line-height:1.75;color:var(--soft)}
 .why b{color:var(--ink)}
 .rt-wrap{max-height:280px;overflow:auto;border:1px solid var(--line);border-radius:11px;margin-top:14px;background:var(--card)}
@@ -196,7 +197,7 @@ svg.net{display:block;width:100%;height:auto;background:#FDFCFF;border-radius:11
 .cz.done{border-color:var(--ar)}
 .cz h3{font-size:18px}
 .cz .p{font-size:14.5px;color:var(--soft);margin-bottom:10px}
-.cz .lbl{font:700 12px/1 var(--sans);letter-spacing:.1em;color:var(--faint);margin:14px 0 8px}
+.cz .lbl{font:700 14px/1.4 var(--sans);color:var(--ar-dk);margin:16px 0 8px;display:flex;align-items:center}
 .cz .row .b2{padding:11px 14px;font-size:14px}
 .mini{width:100%;border-collapse:collapse;font-size:13.5px;margin-top:10px}
 .mini th,.mini td{padding:7px 9px;border-bottom:1px solid var(--line);text-align:right;white-space:nowrap}
@@ -205,6 +206,41 @@ svg.net{display:block;width:100%;height:auto;background:#FDFCFF;border-radius:11
 .mini td{font-family:var(--mono)}.mini td:first-child{font-family:var(--sans)}
 .mini .pos{color:var(--pos);font-weight:700}.mini .zero{color:var(--zero);font-weight:700}.mini .neg{color:var(--neg);font-weight:700}
 .tw{overflow-x:auto}
+/* 2026-12-11 任務卡、搞亂前後對照、手機版修正 */
+.mis{background:var(--paper);border:1.5px dashed var(--ar);border-radius:12px;padding:12px 14px;margin:0 0 14px}
+.mis-h{display:flex;justify-content:space-between;align-items:center;gap:8px;font-weight:800;color:var(--ar-dk);font-size:14.5px;margin-bottom:8px}
+.mis-h b{font-family:var(--mono);background:var(--ar);color:#fff;border-radius:99px;padding:2px 10px;font-size:12.5px;white-space:nowrap}
+.mis ol{list-style:none;margin:0;padding:0;display:grid;gap:7px}
+.mis li{display:grid;grid-template-columns:26px 1fr;gap:8px;align-items:start;font-size:14px;line-height:1.6;color:var(--soft)}
+.mis li>i{width:22px;height:22px;border-radius:50%;border:2px solid var(--line);display:grid;place-items:center;font-style:normal;font-size:12px;font-weight:800;color:var(--faint);background:#fff;margin-top:1px}
+.mis li.now{color:var(--ink);font-weight:700}.mis li.now>i{border-color:var(--ar);color:var(--ar)}
+.mis li.ok{color:var(--ink)}.mis li.ok>i{background:var(--pos);border-color:var(--pos);color:#fff}
+.mis li .tk{display:none;font-size:13px;color:var(--pos);font-weight:600}
+.mis li.ok .tk{display:block}
+.mis .fin2{margin-top:8px;font-size:13.5px;font-weight:700;color:var(--pos)}
+.ctl .hint{font-size:12px;color:var(--faint);margin-top:1px;line-height:1.4}
+.bigcmp{display:flex;flex-wrap:wrap;gap:8px;margin:4px 0 10px}
+.bigcmp .bx{flex:1 1 120px;background:var(--paper);border-radius:11px;padding:10px 12px;text-align:center}
+.bigcmp .k{font-size:12px;color:var(--faint);font-weight:600;line-height:1.4}
+.bigcmp .v{font:800 24px/1.3 var(--mono);color:var(--ar-dk)}
+.bigcmp .v small{font-size:13px;color:var(--faint);font-weight:600}
+.bigcmp .v.pos{color:var(--pos)}.bigcmp .v.zero{color:var(--zero)}.bigcmp .v.neg{color:var(--neg)}
+.bigcmp .ar{flex:0 0 auto;align-self:center;font-size:22px;color:var(--faint);text-align:center}
+.cz .lbl .sn{display:inline-grid;place-items:center;width:21px;height:21px;border-radius:50%;background:var(--ar);color:#fff;font-size:11.5px;margin-right:7px;flex:none}
+.czhome{font-size:14px;color:var(--soft);background:var(--paper);border-radius:11px;padding:12px 14px}
+#czToy{scroll-margin-top:72px}
+.cz #czToy{margin-top:14px;border-color:var(--ar)}
+@media(max-width:560px){
+  .quick{flex-wrap:nowrap;overflow-x:auto;padding-bottom:6px;-webkit-overflow-scrolling:touch}
+  .quick .b2{flex:0 0 auto}
+  .rtab{font-size:12.5px}
+  .rtab th,.rtab td{padding:7px 6px}
+  .rtab td:first-child{white-space:normal;min-width:8.5em}
+  .rtab th:nth-child(2),.rtab td:nth-child(2){display:none}
+  .net .nd .nm{font-size:16px}
+  .net .tag{font-size:16px}
+  .net .lk path.hit{stroke-width:30}
+}
 .judge{display:grid;gap:12px;margin-top:6px}
 .jc{border:1.5px solid var(--line);border-radius:12px;padding:12px 14px;background:var(--paper)}
 .jc .q{font-weight:700;margin-bottom:8px;font-size:14.5px}
@@ -378,6 +414,9 @@ details.myth>summary{color:var(--ink);line-height:1.6}
   <div class="u-row"><span class="u-step" style="--u:#7B4BB7"><b>STEP 3</b>故事動畫</span></div><div style="display:none" class="sh"><span class="no">STEP 3</span><span class="lb">故事動畫</span></div>
   <h2>深夜 11 點的超商，12 張發票</h2>
   <p class="lede">店員小林一直覺得「泡麵＋茶葉蛋」是本店最強組合。我們把今晚的 12 張發票攤開，一幕一幕看。</p>
+  <details class="more" id="arVid" style="margin:0 0 16px"><summary>🎬 想用看的？打開教學影片（約 4 分鐘，有字幕）</summary>
+    <video controls playsinline preload="none" poster="videos/ar_main_poster.jpg" src="videos/ar_main.mp4" style="display:block;width:100%;border-radius:10px;margin:2px 0 14px;background:#000" onerror="var v=document.getElementById('arVid');if(v)v.hidden=true"></video>
+  </details>
   <div class="stage" id="story">
     <div class="scene-h"><span class="tag" id="scTag">第 1 幕</span><b id="scTitle"></b></div>
     <div class="receipts" id="rcGrid"></div>
@@ -448,10 +487,11 @@ details.myth>summary{color:var(--ink);line-height:1.6}
 <section class="seg" id="s5">
   <div class="u-row"><span class="u-step" style="--u:#7B4BB7"><b>STEP 5</b>互動實驗</span></div><div style="display:none" class="sh"><span class="no">STEP 5</span><span class="lb">互動實驗</span></div>
   <h2>自己調門檻，看規則怎麼被篩出來</h2>
-  <p class="lede">這是一家超商深夜 200 張發票（模擬資料）。每個圓圈是一種商品，越大代表越多人買；每支箭頭是一條規則 A → B，越粗代表信賴度越高。拖動兩個滑桿，看箭頭一條條消失；點任何一支箭頭或表格裡的一列，右邊會拆解給你看。</p>
+  <p class="lede">這是一家超商深夜 200 張發票（模擬資料）。<b>圓圈</b>是商品（越大＝越多人買），<b>箭頭</b>是一條規則 A → B（越粗＝信賴度越高）。點一支箭頭或表格裡的一列，旁邊（手機在圖的下方）會拆解那條規則怎麼算。不知道從哪開始？照著實驗台上的<b>四個任務</b>做，每完成一個都會告訴你學到什麼。</p>
   <div class="toy" id="lab">
     <div class="toy-h"><div><div class="tt">實驗台 ｜ 深夜超商 200 張發票</div><div class="ts">打開「顯示提升度」，箭頭會依提升度上色</div></div></div>
     <div class="toy-b">
+      <div class="mis" id="labMis"></div>
       <div class="quick" id="labQuick"><span>直接看：</span></div>
       <div id="labBoard"></div>
       <div class="msg p" id="labReveal" hidden></div>
@@ -463,8 +503,9 @@ details.myth>summary{color:var(--ink);line-height:1.6}
 <section class="seg" id="s6">
   <div class="u-row"><span class="u-step" style="--u:#7B4BB7"><b>STEP 6</b>搞亂資料</span></div><div style="display:none" class="sh"><span class="no">STEP 6</span><span class="lb">搞亂資料</span></div>
   <h2>關聯法則什麼時候會騙人？</h2>
-  <p class="lede">五個反直覺按鈕。每一個都照「<b>先猜 → 按下 → 再解釋</b>」：先選你覺得會發生什麼，再按下去看實驗台怎麼變。</p>
-  <div class="toy">
+  <p class="lede">五個反直覺按鈕。每一個都照「<b>先猜 → 按下 → 再解釋</b>」：先選你覺得會發生什麼，再按下去。<b>按下後，實驗台會直接搬到那張卡片裡</b>，上面是變化前後的關鍵數字，下面可以繼續點箭頭、拉滑桿自己驗證。</p>
+  <div class="czhome" id="czHome" hidden></div>
+  <div class="toy" id="czToy">
     <div class="toy-b">
       <div class="chaos-now">目前的資料：<span class="pill" id="czNow">原始 200 張發票</span><button class="b2" id="czReset">↺ 還原資料</button></div>
       <div id="czBoard"></div>
@@ -474,13 +515,13 @@ details.myth>summary{color:var(--ink);line-height:1.6}
   <div class="cz" id="c1">
     <h3>💣 1. 塞入萬年爆款</h3>
     <p class="p">我們在 95% 的發票裡都塞進「🛍️ 塑膠袋」。幾乎每個人都買，當然也會跟每樣東西同框。</p>
-    <div class="lbl">先猜：「泡麵 → 塑膠袋」這條規則會變成？</div>
+    <div class="lbl"><span class="sn">1</span>先猜：「泡麵 → 塑膠袋」這條規則會變成？</div>
     <div class="row" data-guess="c1">
       <button class="b2" data-v="a">信賴度很高，提升度也很高：超強關聯</button>
       <button class="b2" data-v="b">信賴度很高，但提升度 ≈ 1：只是搭便車</button>
       <button class="b2" data-v="c">信賴度和提升度都很低</button>
     </div>
-    <div class="lbl">再按下去</div>
+    <div class="lbl"><span class="sn">2</span>按下去，看實驗台怎麼變</div>
     <button class="bh" data-apply="c1">💣 塞入萬年爆款</button>
     <div class="cz-out" id="c1out"></div>
   </div>
@@ -488,13 +529,13 @@ details.myth>summary{color:var(--ink);line-height:1.6}
   <div class="cz" id="c2">
     <h3>🎯 2. 製造超冷門神準組合</h3>
     <p class="p">加進 2 張發票，兩張都只買了「🍍 鳳梨酥」和「🎁 烏龍茶禮盒」，其他 200 張完全沒人買這兩樣。</p>
-    <div class="lbl">先猜：「鳳梨酥 → 烏龍茶禮盒」的提升度會是？</div>
+    <div class="lbl"><span class="sn">1</span>先猜：「鳳梨酥 → 烏龍茶禮盒」的提升度會是？</div>
     <div class="row" data-guess="c2">
       <button class="b2" data-v="a">很普通，大約 1</button>
       <button class="b2" data-v="b">超高，破 100</button>
       <button class="b2" data-v="c">算不出來，資料太少</button>
     </div>
-    <div class="lbl">再按下去</div>
+    <div class="lbl"><span class="sn">2</span>按下去，看實驗台怎麼變</div>
     <button class="bh" data-apply="c2">🎯 加入冷門神準組合</button>
     <div class="cz-out" id="c2out"></div>
   </div>
@@ -502,13 +543,13 @@ details.myth>summary{color:var(--ink);line-height:1.6}
   <div class="cz" id="c3">
     <h3>🔀 3. 打亂籃子邊界</h3>
     <p class="p">原本一張發票＝一個籃子。改成「同一天、同一位客人的所有消費」＝一個籃子。有 30 位客人晚餐來買泡麵，宵夜又回來一次。</p>
-    <div class="lbl">先猜：改成「一人一天一籃」後，「泡麵 → 啤酒」會？</div>
+    <div class="lbl"><span class="sn">1</span>先猜：改成「一人一天一籃」後，「泡麵 → 啤酒」會？</div>
     <div class="row" data-guess="c3">
       <button class="b2" data-v="a">變強</button>
       <button class="b2" data-v="b">變弱</button>
       <button class="b2" data-v="c">完全不變，資料是同一份</button>
     </div>
-    <div class="lbl">再按下去</div>
+    <div class="lbl"><span class="sn">2</span>按下去，看實驗台怎麼變</div>
     <button class="bh" data-apply="c3">🔀 改成「一人一天一籃」</button>
     <div class="cz-out" id="c3out"></div>
   </div>
@@ -516,12 +557,12 @@ details.myth>summary{color:var(--ink);line-height:1.6}
   <div class="cz" id="c4">
     <h3>📉 4. 門檻設太死</h3>
     <p class="p">把最低支持度一口氣拉到 25%：只有超過四分之一發票都出現的組合才能留下來。</p>
-    <div class="lbl">先猜：最有特色的「洋芋片 → 綠茶」（提升度約 3）會？</div>
+    <div class="lbl"><span class="sn">1</span>先猜：最有特色的「洋芋片 → 綠茶」（提升度約 3）會？</div>
     <div class="row" data-guess="c4">
       <button class="b2" data-v="a">還在，好規則不怕門檻</button>
       <button class="b2" data-v="b">消失了</button>
     </div>
-    <div class="lbl">再按下去</div>
+    <div class="lbl"><span class="sn">2</span>按下去，看實驗台怎麼變</div>
     <button class="bh" data-apply="c4">📉 支持度拉到 25%</button>
     <div class="cz-out" id="c4out"></div>
   </div>
@@ -658,8 +699,8 @@ function Board(root,opt){
   var self=this, uid="b"+Math.random().toString(36).slice(2,7);
   this.sup=opt.sup||0.05; this.conf=opt.conf||0.4; this.showLift=false; this.sel=null; this.onSel=opt.onSel||function(){}; this.onCtl=opt.onCtl||function(){};
   root.innerHTML='<div class="ctlrow">'+
-    '<div class="ctl"><label>最低支持度 <b class="vs"></b></label><input type="range" class="rs" min="0.5" max="40" step="0.5" aria-label="最低支持度"></div>'+
-    '<div class="ctl"><label>最低信賴度 <b class="vc"></b></label><input type="range" class="rc2" min="10" max="100" step="5" aria-label="最低信賴度"></div>'+
+    '<div class="ctl"><label>最低支持度 <b class="vs"></b></label><input type="range" class="rs" min="0.5" max="40" step="0.5" aria-label="最低支持度"><div class="hint">往右拉＝只留下比較常見的組合</div></div>'+
+    '<div class="ctl"><label>最低信賴度 <b class="vc"></b></label><input type="range" class="rc2" min="10" max="100" step="5" aria-label="最低信賴度"><div class="hint">往右拉＝只留下「買了 A 很常帶 B」的規則</div></div>'+
     '<button class="b2 lt" aria-pressed="false">🚀 顯示提升度</button></div>'+
     '<div class="split"><div><svg class="net" viewBox="0 0 560 460" role="img" aria-label="商品關聯網路圖：圓圈是商品，箭頭是規則"></svg>'+
     '<div class="legend"></div></div><div class="detail" aria-live="polite"></div></div>'+
@@ -729,6 +770,7 @@ Board.prototype.paint=function(){
 Board.prototype.select=function(a,b,user){
   var k=a+">"+b; if(!this.links[k]) return; this.sel=k; this.paint();
   var r=this.links[k].r; if(user) this.onSel(r);
+  if(user && window.innerWidth<820){ var box=this.q(".detail"), bb=box.getBoundingClientRect(); if(bb.top>window.innerHeight-120||bb.bottom<60) box.scrollIntoView({behavior:"smooth",block:"center"}); }
 };
 Board.prototype.detail=function(){
   var box=this.q(".detail"), t=this.tag;
@@ -803,14 +845,36 @@ function show(i){
 
 /* ===================== 第 5 步：互動實驗 ===================== */
 var lab=new Board($("labBoard"),{sup:.05,conf:.4,
-  onCtl:function(k){ S.lab[k==="lift"?"lift":"sl"]=(S.lab[k==="lift"?"lift":"sl"]||0)+1; saveSoon(); },
-  onSel:function(r){ S.lab.sel=(S.lab.sel||0)+1; saveSoon(); reveal(r); ev("ar_rule",{rule:ITEMS[r.a].n+">"+ITEMS[r.b].n}); }});
+  onCtl:function(k){ S.lab[k==="lift"?"lift":"sl"]=(S.lab[k==="lift"?"lift":"sl"]||0)+1; saveSoon(); misCheck(null); },
+  onSel:function(r){ S.lab.sel=(S.lab.sel||0)+1; saveSoon(); reveal(r); misCheck(r); ev("ar_rule",{rule:ITEMS[r.a].n+">"+ITEMS[r.b].n}); }});
 lab.setData(BASE);
 var st=null; function saveSoon(){ clearTimeout(st); st=setTimeout(save,400); }
 [[NOODLE,EGG],[CHIPS,TEA],[BEER,SQUID],[ONIGIRI,NOODLE]].forEach(function(p){
   var b=document.createElement("button"); b.className="b2"; b.textContent=ITEMS[p[0]].e+" "+ITEMS[p[0]].n+" → "+ITEMS[p[1]].e+" "+ITEMS[p[1]].n;
   b.onclick=function(){ lab.select(p[0],p[1],true); }; $("labQuick").appendChild(b);
 });
+/* 2026-12-11 任務卡：照著做、自動打勾 */
+var MISSION=[
+  {t:"點上面的「🍜 泡麵 → 🥚 茶葉蛋」，看它的拆解",tk:"信賴度 67%（三個裡有兩個）看起來不低，提升度卻不到 1：茶葉蛋本來就 75% 的人都買，泡麵沒有拉抬它。"},
+  {t:"按「🚀 顯示提升度」，再點一支<b style=\"color:#16A085\">綠色</b>箭頭",tk:"綠色＝提升度大於 1.2：買了 A 的人，真的比平常更常買 B。"},
+  {t:"把「最低信賴度」拉到 80% 以上，看規則剩幾條",tk:"門檻越高，留下的規則越少、越穩；但也可能漏掉有用的規則。"},
+  {t:"把「最低支持度」拉到 15% 以上，「洋芋片 → 綠茶」還在嗎？",tk:"不見了！它的支持度只有 11%。門檻太高，會把冷門但精準的搭配一起濾掉。"}
+];
+S.lab.mis=S.lab.mis||[0,0,0,0];
+function misDraw(){
+  var m=S.lab.mis, n=m.filter(Boolean).length, now=m.indexOf(0);
+  $("labMis").innerHTML='<div class="mis-h"><span>🧭 跟著做：四個小任務</span><b>'+n+' / 4</b></div><ol>'+MISSION.map(function(x,i){
+    return '<li class="'+(m[i]?"ok":(i===now?"now":""))+'"><i>'+(m[i]?"✓":(i+1))+'</i><div>'+x.t+'<span class="tk">'+x.tk+'</span></div></li>'; }).join("")+'</ol>'+
+    (n===4?'<div class="fin2">🎉 四個任務都完成了！接下來到 <a href="#s6">⑥ 搞亂資料</a>，看看關聯法則怎麼被騙。</div>':'');
+}
+function misDone(i){ if(S.lab.mis[i]) return; S.lab.mis[i]=1; misDraw(); saveSoon(); ev("ar_mission",{i:i+1}); }
+function misCheck(r){
+  if(r && r.a===NOODLE && r.b===EGG) misDone(0);
+  if(lab.showLift && lab.sel && lab.links[lab.sel] && lab.links[lab.sel].r.lift>=1.2) misDone(1);
+  if(lab.conf>=0.8-1e-9) misDone(2);
+  if(lab.sup>=0.15-1e-9) misDone(3);
+}
+misDraw();
 function reveal(r){
   var m=$("labReveal");
   if(r.a===NOODLE&&r.b===EGG){ var g=S.guess.g1;
@@ -830,20 +894,21 @@ function apply(k){
   return mine(d);
 }
 $("czReset").onclick=function(){ apply(""); };
+function big(list){ return '<div class="bigcmp">'+list.map(function(x){ return x==="→"?'<div class="ar">→</div>':'<div class="bx"><div class="k">'+x[0]+'</div><div class="v '+(x[2]||"")+'">'+x[1]+'</div></div>'; }).join("")+'</div>'; }
 function mrow(r,lab){ if(!r) return '<tr><td>'+lab+'</td><td colspan="4" style="text-align:center;color:var(--faint)">沒有同框過</td></tr>';
   return '<tr><td>'+(lab||rname(r))+'</td><td>'+r.n+' / '+r.N+'</td><td>'+pct(r.sup)+'</td><td>'+pct(r.conf)+'</td><td class="'+liftCls(r.lift)+'">'+f2(r.lift)+'</td></tr>'; }
 function mtab(rows){ return '<div class="tw"><table class="mini"><thead><tr><th>規則</th><th>同框</th><th>支持度</th><th>信賴度</th><th>提升度</th></tr></thead><tbody>'+rows+'</tbody></table></div>'; }
 var MB=mine(BASE);
 var CZ={
   c1:{ok:"b",run:function(M){ var a=findRule(M,NOODLE,BAG), b=findRule(M,BEER,BAG), c=findRule(M,CHIPS,BAG); cz.select(NOODLE,BAG);
-    return mtab(mrow(a)+mrow(b)+mrow(c))+'<div class="msg">塑膠袋的信賴度全都 '+pct(a.conf)+' 上下，乍看「買什麼都會買塑膠袋」是超強規則；但提升度都 ≈ 1，因為 <b>塑膠袋本來就 '+pct(a.pb)+' 的人都買</b>。這就是「高信賴假象」：看似很準，其實只是搭了熱門商品的便車。打開實驗台的「🚀 顯示提升度」，指向塑膠袋的箭頭全是灰的。</div>'; }},
+    return big([["泡麵 → 塑膠袋<br>🎯 信賴度",pct(a.conf)],["🚀 提升度",f2(a.lift),liftCls(a.lift)],["塑膠袋本來就有",pct(a.pb)]])+mtab(mrow(a)+mrow(b)+mrow(c))+'<div class="msg">塑膠袋的信賴度全都 '+pct(a.conf)+' 上下，乍看「買什麼都會買塑膠袋」是超強規則；但提升度都 ≈ 1，因為 <b>塑膠袋本來就 '+pct(a.pb)+' 的人都買</b>。這就是「高信賴假象」：看似很準，其實只是搭了熱門商品的便車。打開實驗台的「🚀 顯示提升度」，指向塑膠袋的箭頭全是灰的。</div>'; }},
   c2:{ok:"b",run:function(M){ var a=findRule(M,PINE,GIFT); cz.select(PINE,GIFT);
-    return mtab(mrow(a))+'<div class="msg">只有 2 張單，提升度就衝到 <b>'+f2(a.lift)+'</b>。因為這兩樣平常幾乎沒人買，分母很小，只要剛好一起出現，比例就被放到極大。支持度只有 '+pct(a.sup)+'，可能只是同一個人買兩次伴手禮的巧合。實驗台的支持度門檻已經調到 0.5%，你才看得到它；門檻回到 5%，它就消失了。</div>'; }},
+    return big([["鳳梨酥 → 禮盒<br>同框",a.n+' <small>張</small>'],["📣 支持度",pct(a.sup),"neg"],["🚀 提升度",f2(a.lift),"pos"]])+mtab(mrow(a))+'<div class="msg">只有 2 張單，提升度就衝到 <b>'+f2(a.lift)+'</b>。因為這兩樣平常幾乎沒人買，分母很小，只要剛好一起出現，比例就被放到極大。支持度只有 '+pct(a.sup)+'，可能只是同一個人買兩次伴手禮的巧合。實驗台的支持度門檻已經調到 0.5%，你才看得到它；門檻回到 5%，它就消失了。</div>'; }},
   c3:{ok:"a",run:function(M){ var a=findRule(MB,NOODLE,BEER), b=findRule(M,NOODLE,BEER); cz.select(NOODLE,BEER);
-    return mtab(mrow(a,"一張發票一籃："+rname(a))+mrow(b,"一人一天一籃："+rname(b)))+'<div class="msg">同一份消費紀錄，只是「籃子」的定義不同，提升度就從 '+f2(a.lift)+'（看起來互斥）變成 '+f2(b.lift)+'（互相拉抬）。因為這些客人晚餐買泡麵、宵夜才回來買啤酒，<b>從來不在同一張發票上</b>。分析前要先想清楚：你想推薦的是「同一次結帳的加購」，還是「同一個人的下一次購買」？</div>'; }},
-  c4:{ok:"b",run:function(M){ var a=findRule(M,CHIPS,TEA), left=M.rules.filter(function(r){ return r.sup>=.25&&r.conf>=.4; });
-    var g=S.guess.g2;
-    return mtab(left.map(function(r){ return mrow(r); }).join("")+mrow(a,"（被濾掉）"+rname(a)))+'<div class="msg">門檻拉到 25% 後，只剩 <b>'+left.length+' 條</b>規則，全都指向人人都買的茶葉蛋，提升度都 ≈ 1，最沒有資訊量。真正有特色的洋芋片 → 綠茶（提升度 '+f2(a.lift)+'）因為支持度只有 '+pct(a.sup)+'，被整條濾掉了。'+
+    return big([["一張發票一籃<br>泡麵 → 啤酒 提升度",f2(a.lift),liftCls(a.lift)],"→",["一人一天一籃<br>泡麵 → 啤酒 提升度",f2(b.lift),liftCls(b.lift)]])+mtab(mrow(a,"一張發票一籃："+rname(a))+mrow(b,"一人一天一籃："+rname(b)))+'<div class="msg">同一份消費紀錄，只是「籃子」的定義不同，提升度就從 '+f2(a.lift)+'（看起來互斥）變成 '+f2(b.lift)+'（互相拉抬）。因為這些客人晚餐買泡麵、宵夜才回來買啤酒，<b>從來不在同一張發票上</b>。分析前要先想清楚：你想推薦的是「同一次結帳的加購」，還是「同一個人的下一次購買」？</div>'; }},
+  c4:{ok:"b",run:function(M){ cz.select(CHIPS,TEA); var a=findRule(M,CHIPS,TEA), left=M.rules.filter(function(r){ return r.sup>=.25&&r.conf>=.4; });
+    var g=S.guess.g2, before=MB.rules.filter(function(r){ return r.sup>=.05&&r.conf>=.4; }).length;
+    return big([["支持度門檻 5%<br>留下的規則",before+' <small>條</small>'],"→",["支持度門檻 25%<br>留下的規則",left.length+' <small>條</small>'],["洋芋片 → 綠茶","被擋掉","neg"]])+mtab(left.map(function(r){ return mrow(r); }).join("")+mrow(a,"（被濾掉）"+rname(a)))+'<div class="msg">門檻拉到 25% 後，只剩 <b>'+left.length+' 條</b>規則，全都指向人人都買的茶葉蛋，提升度都 ≈ 1，最沒有資訊量。真正有特色的洋芋片 → 綠茶（提升度 '+f2(a.lift)+'）因為支持度只有 '+pct(a.sup)+'，被整條濾掉了。'+
       (g?'<br><b>揭曉 ② 猜題 2：</b>'+(g===GUESS_OK.g2?"✅ 你猜對了！":"你當時猜「"+GUESS_TXT.g2[g]+"」。")+"門檻太高，熱門商品會吃掉長尾組合。":"")+'</div>'; }}
 };
 document.querySelectorAll("[data-guess]").forEach(function(row){
@@ -858,7 +923,10 @@ document.querySelectorAll("[data-apply]").forEach(function(btn){
   btn.addEventListener("click",function(){
     var M=apply(k), c=S.chaos[k]=S.chaos[k]||{}, html=CZ[k].run(M);
     var head=c.g?(c.g===CZ[k].ok?'<div class="msg g" style="margin-bottom:8px"><b>✅ 你猜對了！</b></div>':'<div class="msg r" style="margin-bottom:8px"><b>跟你猜的不一樣</b>，看看為什麼：</div>'):'<div class="msg p" style="margin-bottom:8px">你沒有先猜也沒關係，看看結果：</div>';
-    $(k+"out").innerHTML='<div class="lbl">再解釋</div>'+head+html;
+    $(k+"out").innerHTML='<div class="lbl"><span class="sn">3</span>看結果、再解釋</div>'+head+html;
+    var toy=$("czToy"); $(k).appendChild(toy); $("czHome").hidden=false;
+    $("czHome").innerHTML='🧪 實驗台已經搬到你剛按的「'+$(k).querySelector("h3").textContent.replace(/^\S+\s*/,"")+'」卡片裡。<a href="#'+k+'out">跳過去看 ↓</a>';
+    setTimeout(function(){ $(k+"out").scrollIntoView({behavior:"smooth",block:"start"}); },60);
     c.done=1; c.ok=c.g?(c.g===CZ[k].ok?1:0):null; $(k).classList.add("done"); save();
     ev("ar_chaos",{k:k,guess:c.g||"",ok:c.ok});
   });
