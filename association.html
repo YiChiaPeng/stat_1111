@@ -230,6 +230,19 @@ svg.net{display:block;width:100%;height:auto;background:#FDFCFF;border-radius:11
 .czhome{font-size:14px;color:var(--soft);background:var(--paper);border-radius:11px;padding:12px 14px}
 #czToy{scroll-margin-top:72px}
 .cz #czToy{margin-top:14px;border-color:var(--ar)}
+/* 2026-12-14 台股大戶真實資料卡 */
+.lhstrip{position:relative;height:150px;margin:8px 4px 4px;border-bottom:1.5px solid var(--line)}
+.lhstrip .one{position:absolute;top:0;bottom:0;border-left:2px dashed var(--faint)}
+.lhstrip .one span{position:absolute;top:-2px;left:5px;font-size:11.5px;color:var(--faint);white-space:nowrap}
+.lhstrip button{position:absolute;width:13px;height:13px;margin-left:-6.5px;border-radius:50%;border:0;padding:0;cursor:pointer;background:var(--ar);opacity:.55;transition:transform .15s,opacity .15s}
+.lhstrip button:hover{opacity:1;transform:scale(1.3)}
+.lhstrip button.small{background:var(--faint)}
+.lhstrip button.on{opacity:1;background:var(--acc);transform:scale(1.6)}
+.lhaxis{position:relative;height:18px;margin:0 4px 10px;font:11.5px var(--mono);color:var(--faint)}
+.lhaxis span{position:absolute;transform:translateX(-50%)}
+.lhpick{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:6px 0 8px;font-size:14px}
+.lhpick select{font:inherit;padding:8px 10px;border:1.5px solid var(--line);border-radius:10px;background:#fff;max-width:100%}
+.lhsrc{font-size:12px;color:var(--faint);line-height:1.6;margin-top:10px}
 @media(max-width:560px){
   .quick{flex-wrap:nowrap;overflow-x:auto;padding-bottom:6px;-webkit-overflow-scrolling:touch}
   .quick .b2{flex:0 0 auto}
@@ -503,7 +516,7 @@ details.myth>summary{color:var(--ink);line-height:1.6}
 <section class="seg" id="s6">
   <div class="u-row"><span class="u-step" style="--u:#7B4BB7"><b>STEP 6</b>搞亂資料</span></div><div style="display:none" class="sh"><span class="no">STEP 6</span><span class="lb">搞亂資料</span></div>
   <h2>關聯法則什麼時候會騙人？</h2>
-  <p class="lede">五個反直覺按鈕。每一個都照「<b>先猜 → 按下 → 再解釋</b>」：先選你覺得會發生什麼，再按下去。<b>按下後，實驗台會直接搬到那張卡片裡</b>，上面是變化前後的關鍵數字，下面可以繼續點箭頭、拉滑桿自己驗證。</p>
+  <p class="lede">五個反直覺實驗，最後再加一題台股真實資料。每一個都照「<b>先猜 → 按下 → 再解釋</b>」：先選你覺得會發生什麼，再按下去。<b>按下後，實驗台會直接搬到那張卡片裡</b>，上面是變化前後的關鍵數字，下面可以繼續點箭頭、拉滑桿自己驗證。</p>
   <div class="czhome" id="czHome" hidden></div>
   <div class="toy" id="czToy">
     <div class="toy-b">
@@ -571,6 +584,20 @@ details.myth>summary{color:var(--ink);line-height:1.6}
     <h3>🎭 5. 混淆因果方向</h3>
     <p class="p">規則算出來了，但「該不該照著推」是另一回事。下面四個情境，你覺得值得照做嗎？</p>
     <div class="judge" id="judge"></div>
+  </div>
+  <div class="cz" id="c6">
+    <h3>📈 6. 真實資料：跟著大戶買會贏嗎？</h3>
+    <p class="p">換成台股的<b>真實公開資料</b>。集保結算所每週公布每檔股票「大戶（持有超過 400 張）」的持股比例。坊間常說：<b>大戶連續加碼，股價就會漲</b>。我們把「一檔股票的一週」當成一個籃子，檢查這條規則：</p>
+    <div class="msg p" style="margin:0 0 4px"><b>大戶持股比例連續 2 週增加 → 下一週股價上漲</b><br><span style="font-size:13px;color:var(--soft)">60 檔大型股 × 2025 年 8 月～2026 年 12 月，共 <span id="lhN"></span> 個「股票週」</span></div>
+    <div class="lbl"><span class="sn">1</span>先猜：60 檔一起算，這條規則的提升度大約是？</div>
+    <div class="row" data-guess="c6">
+      <button class="b2" data-v="a">明顯大於 1：跟著大戶買真的比較會漲</button>
+      <button class="b2" data-v="b">大約等於 1：跟上漲沒什麼關係</button>
+      <button class="b2" data-v="c">明顯小於 1：大戶加碼反而會跌</button>
+    </div>
+    <div class="lbl"><span class="sn">2</span>按下去，用真實資料算一次</div>
+    <button class="bh" id="c6go">📈 用 60 檔股票算算看</button>
+    <div class="cz-out" id="c6out"></div>
   </div>
 </section>
 
@@ -952,6 +979,53 @@ var JUDGE=[
   ["c1","c2","c3","c4","c5"].forEach(function(k){ if(S.chaos[k]&&S.chaos[k].done) $(k).classList.add("done"); });
 })();
 
+/* 2026-12-14 台股大戶真實資料（c6）：資料於 2026-12-14 由集保股權分散表＋證交所收盤價預先算好 */
+var LH=[["1101","台泥",61,21,8,28],["1216","統一",61,17,7,29],["1301","台塑",61,8,4,32],["1303","南亞",61,15,8,35],["1326","台化",59,9,5,34],["1402","遠東新",61,11,5,26],["2002","中鋼",61,13,2,26],["2105","正新",59,10,2,24],["2207","和泰車",61,18,10,31],["2301","光寶科",61,12,7,28],["2303","聯電",61,22,13,30],["2308","台達電",61,4,1,32],["2317","鴻海",61,20,11,30],["2324","仁寶",61,16,6,28],["2327","國巨",61,10,4,35],["2330","台積電",61,6,5,37],["2344","華邦電",61,16,8,36],["2345","智邦",61,7,4,32],["2352","佳世達",61,16,8,27],["2353","宏碁",60,17,9,23],["2356","英業達",61,17,8,30],["2357","華碩",61,21,11,31],["2379","瑞昱",61,22,10,28],["2382","廣達",61,23,7,25],["2395","研華",60,7,3,33],["2408","南亞科",61,16,11,38],["2409","友達",61,6,2,36],["2412","中華電",61,22,11,31],["2454","聯發科",61,12,10,32],["2474","可成",61,14,5,25],["2603","長榮",61,25,11,33],["2609","陽明",61,15,6,25],["2610","華航",60,23,12,34],["2615","萬海",61,13,7,25],["2618","長榮航",61,28,20,37],["2801","彰銀",61,17,7,35],["2880","華南金",60,34,19,34],["2881","富邦金",61,26,14,32],["2882","國泰金",61,25,14,34],["2883","凱基金",61,35,19,34],["2884","玉山金",61,29,11,31],["2885","元大金",60,18,11,36],["2886","兆豐金",61,21,10,33],["2887","台新新光金",61,32,19,33],["2890","永豐金",61,26,15,34],["2891","中信金",61,23,14,35],["2892","第一金",61,22,8,33],["2912","統一超",61,12,3,20],["3008","大立光",61,17,7,27],["3034","聯詠",61,18,9,30],["3037","欣興",61,19,11,36],["3045","台灣大",61,18,11,31],["3231","緯創",61,15,5,31],["3481","群創",62,18,11,34],["3711","日月光投控",62,8,4,40],["4904","遠傳",62,22,9,32],["4938","和碩",62,14,5,31],["5871","中租-KY",62,17,5,26],["5880","合庫金",62,25,10,29],["6505","台塑化",62,20,12,31]]; /* [代號,名稱,股票週數,大戶連2週增加次數,其中下週上漲次數,下週上漲總次數] */
+(function(){
+  var T=LH.reduce(function(a,r){ a.N+=r[2]; a.A+=r[3]; a.AB+=r[4]; a.B+=r[5]; return a; },{N:0,A:0,AB:0,B:0});
+  function st(r){ var conf=r.A?r.AB/r.A:0, pb=r.B/r.N; return {N:r.N,A:r.A,AB:r.AB,sup:r.AB/r.N,conf:conf,pb:pb,lift:r.A?conf/pb:0}; }
+  function one(x){ return st({N:x[2],A:x[3],AB:x[4],B:x[5]}); }
+  var ALL=st(T), SMALL=15; $("lhN").textContent=ALL.N.toLocaleString();
+  var LO=.3, HI=1.7; function xp(v){ return Math.max(0,Math.min(100,(v-LO)/(HI-LO)*100)); }
+  function lc(v){ return v>=1.1?"pos":(v<=.9?"neg":"zero"); }
+  function verdict(x,s){ if(s.A<SMALL) return '只出現 <b>'+s.A+' 次</b>，樣本太少。提升度 '+f2(s.lift)+' 很可能只是運氣，換一段時間就會變。';
+    if(s.lift>=1.2) return '有 '+s.A+' 次，看起來不錯，但 60 檔裡本來就會有幾檔「剛好很準」。挑最準的那一檔來說故事，就是在騙人。';
+    if(s.lift<=.8) return '有 '+s.A+' 次，大戶加碼後反而比較常跌。同樣是運氣的另一邊，不代表大戶在出貨。';
+    return '有 '+s.A+' 次，提升度接近 1：大戶加不加碼，下週漲跌的機率都差不多。'; }
+  function show(t){ var x=LH.filter(function(r){ return r[0]===t; })[0]; if(!x) return; var s=one(x);
+    $("lhSel").value=t;
+    $("lhStrip").querySelectorAll("button").forEach(function(b){ b.classList.toggle("on",b.dataset.t===t); });
+    $("lhOne").innerHTML=big([[x[1]+'<br>規則成立',s.A+' <small>次</small>',s.A<SMALL?"neg":""],["🎯 信賴度",pct(s.conf)],["本來就上漲",pct(s.pb)],["🚀 提升度",f2(s.lift),lc(s.lift)]])+'<div class="msg '+(s.A<SMALL?"r":"p")+'" style="margin-top:4px">'+verdict(x,s)+'</div>'; }
+  $("c6go").addEventListener("click",function(){
+    var c=S.chaos.c6=S.chaos.c6||{}, ok="b";
+    var head=c.g?(c.g===ok?'<div class="msg g" style="margin-bottom:8px"><b>✅ 你猜對了！</b></div>':'<div class="msg r" style="margin-bottom:8px"><b>跟你猜的不一樣</b>，看看為什麼：</div>'):'<div class="msg p" style="margin-bottom:8px">你沒有先猜也沒關係，看看結果：</div>';
+    var sorted=LH.map(function(x){ return [x,one(x)]; }).sort(function(a,b){ return a[1].lift-b[1].lift; }), lanes={}, dots="", top=0;
+    var W=Math.max(200,$("c6").clientWidth-48), D=W<500?11:13, step=(HI-LO)*(D+2)/W;
+    sorted.forEach(function(p){ var k=Math.round(p[1].lift/step), n=lanes[k]=(lanes[k]||0)+1; top=Math.max(top,n);
+      dots+='<button type="button" data-t="'+p[0][0]+'" class="'+(p[1].A<SMALL?"small":"")+'" style="width:'+D+'px;height:'+D+'px;margin-left:'+(-D/2)+'px;left:'+xp(k*step)+'%;bottom:'+(4+(n-1)*(D+2))+'px" title="'+p[0][1]+'：提升度 '+f2(p[1].lift)+'" aria-label="'+p[0][1]+' 提升度 '+f2(p[1].lift)+'"></button>'; });
+    var ax=""; [.4,.6,.8,1,1.2,1.4,1.6].forEach(function(v){ ax+='<span style="left:'+xp(v)+'%">'+v.toFixed(1)+'</span>'; });
+    var opts=LH.slice().sort(function(a,b){ return a[0]<b[0]?-1:1; }).map(function(x){ return '<option value="'+x[0]+'">'+x[0]+' '+x[1]+'</option>'; }).join("");
+    $("c6out").innerHTML='<div class="lbl"><span class="sn">3</span>看結果、再解釋</div>'+head+
+      big([["60 檔合起來<br>規則成立",ALL.A.toLocaleString()+' <small>次</small>'],["📣 支持度",pct(ALL.sup)],["🎯 信賴度",pct(ALL.conf)],["本來就上漲",pct(ALL.pb)],["🚀 提升度",f2(ALL.lift),lc(ALL.lift)]])+
+      '<div class="msg">大戶連續 2 週加碼之後，下週上漲的比例是 <b>'+pct(ALL.conf)+'</b>；但任何一週本來就有 <b>'+pct(ALL.pb)+'</b> 會漲。兩個數字幾乎一樣，提升度 <b>'+f2(ALL.lift)+'</b> ≈ 1：<b>這條規則沒有比亂猜好</b>。（換成連續 1 週或 3 週，提升度也都是 0.99～1.00。）</div>'+
+      '<div class="lbl"><span class="sn">4</span>那如果只看一檔呢？每個點是一檔股票的提升度</div>'+
+      '<div class="lhstrip" id="lhStrip" style="height:'+(top*(D+2)+30)+'px"><div class="one" style="left:'+xp(1)+'%"><span>提升度 = 1（沒關係）</span></div>'+dots+'</div><div class="lhaxis">'+ax+'</div>'+
+      '<p style="font-size:13px;color:var(--soft);margin:0 0 6px"><span style="color:var(--ar)">●</span> 紫點：規則成立 15 次以上　<span style="color:var(--faint)">●</span> 灰點：不到 15 次（樣本太少）。點任何一個點，或從下面選：</p>'+
+      '<div class="lhpick"><select id="lhSel" aria-label="選一檔股票">'+opts+'</select><button class="b2" data-q="2454">最「準」的</button><button class="b2" data-q="2002">最「不準」的</button><button class="b2" data-q="2330">台積電</button></div>'+
+      '<div id="lhOne"></div>'+
+      '<div class="msg">60 個點從 0.4 散到 1.6，平均卻剛好落在 1 附近。這就是<b>小樣本陷阱</b>：每檔股票只有 60 週左右，規則成立常常不到 20 次，純靠運氣就能讓提升度忽高忽低。<b>如果有人只拿「最準的那一檔」給你看，說「跟著大戶買，勝率 83%」，你就知道要問：其他 59 檔呢？規則成立了幾次？</b></div>'+
+      '<p class="lhsrc">資料來源：臺灣集中保管結算所「集保戶股權分散表」（每週）、臺灣證券交易所每日收盤價，2025-07～2026-12。大戶＝持有超過 400 張；「下週上漲」＝下一次公布日的收盤價高於這次公布日。股價未還原除權息，期間僅一年半。<b>本頁只用來說明關聯法則，不是投資建議。</b></p>';
+    $("lhStrip").addEventListener("click",function(e){ var b=e.target.closest("button[data-t]"); if(b) show(b.dataset.t); });
+    $("lhSel").addEventListener("change",function(){ show(this.value); });
+    $("c6out").querySelectorAll("[data-q]").forEach(function(b){ b.addEventListener("click",function(){ show(b.dataset.q); }); });
+    show("2454");
+    setTimeout(function(){ $("c6out").scrollIntoView({behavior:"smooth",block:"start"}); },60);
+    c.done=1; c.ok=c.g?(c.g===ok?1:0):null; $("c6").classList.add("done"); save();
+    ev("ar_chaos",{k:"c6",guess:c.g||"",ok:c.ok});
+  });
+  if(S.chaos.c6&&S.chaos.c6.done) $("c6").classList.add("done");
+})();
+
 /* ===================== 第 8 步：適性測驗 ===================== */
 var TYPES=["概念定義","指標計算","指標解讀","門檻與陷阱","因果與應用"];
 var TYPE_GO=[["#s4","回 ④ 核心原理，複習四個名詞"],["#s4","回 ④ 核心原理，跟著例子算一次"],["#s5","回 ⑤ 互動實驗，點幾條規則看拆解"],["#s6","回 ⑥ 搞亂資料，把五個按鈕都按一次"],["#s7","回 ⑦ 迷思破解，看共現和因果的差別"]];
@@ -1093,7 +1167,7 @@ function vidHtml(ty){ var v=VIDS[ty]; if(!v) return "";
 if(S.quiz) renderDone(); else startScreen();
 
 /* ===================== 第 9 步：學習診斷 ===================== */
-var CZN={c1:"💣 塞入萬年爆款",c2:"🎯 冷門神準組合",c3:"🔀 打亂籃子邊界",c4:"📉 門檻設太死",c5:"🎭 混淆因果方向"};
+var CZN={c1:"💣 塞入萬年爆款",c2:"🎯 冷門神準組合",c3:"🔀 打亂籃子邊界",c4:"📉 門檻設太死",c5:"🎭 混淆因果方向",c6:"📈 跟著大戶買"};
 function renderDiag(){
   var box=$("arDiag"), r=S.quiz, h="";
   if(!r){ h+='<div class="toy"><div class="toy-b"><h3>還沒做測驗</h3><p style="color:var(--soft);margin:0 0 12px">做完第 8 步的 20 題，這裡會出現你的程度、各題型答對情形和可能的盲點。下面先列出你目前的直覺和實驗紀錄。</p><a class="b1" href="#s8" style="padding:11px 20px">去做測驗 →</a></div></div>'; }
