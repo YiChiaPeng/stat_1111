@@ -275,6 +275,13 @@ svg.net{display:block;width:100%;height:auto;background:#FDFCFF;border-radius:11
 .shend{text-align:center;padding:8px 0}.shend .stars{font-size:34px;letter-spacing:4px;color:#E0A800}.shend .big{font:800 30px/1.3 var(--mono);color:var(--ar-dk)}
 @media(max-width:560px){.shtab{font-size:13px}.shtab th,.shtab td{padding:8px 5px}.shtab .hn{display:none}}
 @media(prefers-reduced-motion:reduce){.shcard{animation:none}}
+/* 2026-12-16 ③ 股市故事 */
+.stk{display:grid;gap:10px;margin:0 0 14px}
+.stk-c{display:grid;grid-template-columns:38px 1fr;gap:12px;background:var(--card);border:1.5px solid var(--line);border-radius:var(--r);padding:14px 16px;margin-bottom:12px}
+.stk .stk-c{margin-bottom:0}
+.stk-c .k{width:34px;height:34px;border-radius:50%;background:var(--ar);color:#fff;display:grid;place-items:center;font-weight:800;font-size:16px}
+.stk-c b{font-size:16px}.stk-c p{margin:4px 0 0;font-size:15px;line-height:1.75;color:var(--soft)}.stk-c p b{font-size:inherit;color:var(--ink)}
+.stk-c .q{font-weight:700;color:var(--ar-dk)}
 @media(max-width:560px){
   .quick{flex-wrap:nowrap;overflow-x:auto;padding-bottom:6px;-webkit-overflow-scrolling:touch}
   .quick .b2{flex:0 0 auto}
@@ -405,7 +412,7 @@ details.myth>summary{color:var(--ink);line-height:1.6}
 </div>
 
 <nav class="rail"><div class="rail-in">
-  <a href="#s1">1 · 生活問題</a><a href="#s2">2 · 先猜答案</a><a href="#s3">3 · 故事動畫</a><a href="#s4">4 · 核心原理</a><a href="#s5">5 · 互動實驗</a>
+  <a href="#s1">1 · 生活問題</a><a href="#s2">2 · 先猜答案</a><a href="#s3">3 · 真實故事</a><a href="#s4">4 · 核心原理</a><a href="#s5">5 · 互動實驗</a>
   <a href="#s6">6 · 搞亂資料</a><a href="#s7">7 · 迷思破解</a><a href="#s8">8 · 學習挑戰</a><a href="#s9">9 · 學習診斷</a><a href="#s10">10 · 下一步</a>
 </div></nav>
 
@@ -415,11 +422,12 @@ details.myth>summary{color:var(--ink);line-height:1.6}
 <section class="seg" id="s1">
   <div class="u-row"><span class="u-step" style="--u:#7B4BB7"><b>STEP 1</b>生活問題</span></div><div style="display:none" class="sh"><span class="no">STEP 1</span><span class="lb">生活問題</span></div>
   <h2>系統怎麼知道，要把什麼東西湊在一起？</h2>
-  <p class="lede">你每天都被「搭配推薦」包圍。它們背後常常用的是同一招：翻遍過去的購物紀錄，找出哪些東西總是一起出現。</p>
+  <p class="lede">你每天都被「搭配推薦」和「A 出現，B 就會跟著來」的說法包圍。它們背後常常用的是同一招：翻遍過去的紀錄，找出哪些事情總是一起出現。</p>
   <div class="daily">
     <div class="dl"><span class="em">🏪</span><b>超商貨架</b>為什麼洋芋片旁邊常常就是飲料冰櫃？</div>
     <div class="dl"><span class="em">🛵</span><b>外送加購</b>點了炸雞，結帳前跳出「加 30 元配可樂？」</div>
     <div class="dl"><span class="em">🎬</span><b>串流片單</b>「看完這部的人，也看了……」</div>
+    <div class="dl"><span class="em">📈</span><b>股票群組</b>「大戶連續加碼，跟著買就會漲」？這也是一條「A 出現 → B 跟著出現」的規則。</div>
   </div>
   <div class="toy" style="margin-top:20px"><div class="toy-b">
     <div style="font-weight:700;font-size:16px;color:var(--ar-dk);margin-bottom:8px">換你當店長</div>
@@ -433,7 +441,7 @@ details.myth>summary{color:var(--ink);line-height:1.6}
 <section class="seg" id="s2">
   <div class="u-row"><span class="u-step" style="--u:#7B4BB7"><b>STEP 2</b>先猜答案</span></div><div style="display:none" class="sh"><span class="no">STEP 2</span><span class="lb">先猜答案</span></div>
   <h2>先憑直覺猜兩題</h2>
-  <p class="lede">猜錯沒關係，這兩題會留下來，第 9 步「學習診斷」會拿你的直覺和實驗結果對照。</p>
+  <p class="lede">猜錯沒關係，這兩題會留下來，第 9 步「學習診斷」會拿你的直覺和實驗結果對照。<br><span style="font-size:14.5px">📈 下一步會先用<b>台股真實資料</b>考考你的直覺：群組裡說「大戶連續加碼，股票就會漲」，你信幾分？</span></p>
   <div class="toy"><div class="toy-b">
     <div style="font-weight:700;margin-bottom:10px">猜題 1：A 商品和 B 商品常常出現在同一張訂單，就代表「買 A 的人很可能會買 B」嗎？</div>
     <div class="opt-col" id="g1">
@@ -456,9 +464,39 @@ details.myth>summary{color:var(--ink);line-height:1.6}
 
 <!-- ==================== STEP 3 故事動畫 ==================== -->
 <section class="seg" id="s3">
-  <div class="u-row"><span class="u-step" style="--u:#7B4BB7"><b>STEP 3</b>故事動畫</span></div><div style="display:none" class="sh"><span class="no">STEP 3</span><span class="lb">故事動畫</span></div>
-  <h2>深夜 11 點的超商，12 張發票</h2>
-  <p class="lede">店員小林一直覺得「泡麵＋茶葉蛋」是本店最強組合。我們把今晚的 12 張發票攤開，一幕一幕看。看完再用<b>台股的真實資料</b>，檢查一句坊間常聽到的說法。</p>
+  <div class="u-row"><span class="u-step" style="--u:#7B4BB7"><b>STEP 3</b>真實故事</span></div><div style="display:none" class="sh"><span class="no">STEP 3</span><span class="lb">真實故事</span></div>
+  <h2>群組裡的明牌：「大戶連續加碼，股票就會漲」？</h2>
+  <p class="lede">這是一個用<b>台股真實公開資料</b>說的故事。你會看到：一條「看起來超準」的規則，怎麼在資料攤開之後露出原形。</p>
+  <div class="stk">
+    <div class="stk-c"><div class="k">起</div><div><b>群組裡的明牌</b><p>阿姨在家族 LINE 群組轉貼：「集保每週都會公布大戶持股，<b>大戶連續兩週加碼的股票，下週一定漲！</b>不信你看台積電。」</p></div></div>
+    <div class="stk-c"><div class="k">承</div><div><b>看起來真的很準</b><p>小陳去翻集保結算所的資料：過去一年，台積電的大戶連續兩週加碼，一共發生 <b id="stkN">3</b> 次，下一週<b>上漲了 <span id="stkK">3</span> 次</b>，準確率 <b id="stkP">100%</b>！</p><p class="q">這樣就能說「大戶加碼會讓股票漲」嗎？還是只是剛好？</p></div></div>
+  </div>
+  <div class="cz" id="c6">
+    <h3>🔍 轉：把 60 檔股票一起看</h3>
+    <p class="p">只看一檔準不準，太容易被運氣騙。我們把 60 檔大型股的<b>每一週</b>都當成一個「籃子」，籃子裡記下兩件事：這週之前大戶有沒有連續加碼？下一週有沒有漲？然後檢查這條規則：</p>
+    <div class="msg p" style="margin:0 0 4px"><b>大戶持股比例連續 2 週增加 → 下一週股價上漲</b><br><span style="font-size:13px;color:var(--soft)">60 檔大型股 × 2025 年 12 月～2026 年 12 月（51 週），共 <span id="lhN"></span> 個「股票週」</span></div>
+    <p class="p" style="margin:10px 0 0">先認識兩個數字（④ 會詳細教）：<b>信賴度</b>＝大戶加碼後，下週真的上漲的比例；<b>提升度</b>＝信賴度 ÷「任何一週本來就上漲的比例」。提升度<b>大於 1</b> 才代表大戶加碼真的讓上漲變多，<b>大約等於 1</b> 就是沒關係。</p>
+    <div class="lbl"><span class="sn">1</span>先猜：60 檔一起算，這條規則的提升度大約是？</div>
+    <div class="row" data-guess="c6">
+      <button class="b2" data-v="a">明顯大於 1：跟著大戶買真的比較會漲</button>
+      <button class="b2" data-v="b">大約等於 1：跟上漲沒什麼關係</button>
+      <button class="b2" data-v="c">明顯小於 1：大戶加碼反而會跌</button>
+    </div>
+    <div class="lbl"><span class="sn">2</span>按下去，用真實資料算一次</div>
+    <button class="bh" id="c6go">📈 用 60 檔股票算算看</button>
+    <div class="cz-out" id="c6out"></div>
+  </div>
+  <div class="stk-c" style="margin-top:4px"><div class="k">合</div><div><b>這就是關聯法則要算的東西</b><p>「常一起出現」不等於「真的有關」。要看 B（上漲）<b>本來</b>就有多常發生，再比較 A 出現之後有沒有<b>變得更常</b>發生。下一步，我們用超商的 12 張發票，把這三個數字（支持度、信賴度、提升度）一個一個算給你看。</p></div></div>
+</section>
+
+<!-- ==================== STEP 4 核心原理 ==================== -->
+<section class="seg" id="s4">
+  <div class="u-row"><span class="u-step" style="--u:#7B4BB7"><b>STEP 4</b>核心原理</span></div><div style="display:none" class="sh"><span class="no">STEP 4</span><span class="lb">核心原理</span></div>
+  <h2>三個數字，看穿一組搭配</h2>
+  <p class="lede">關聯法則就是：<b>從很多張購物籃裡，找出「買了 A 的人，也常買 B」這種規則，並用三個數字檢查它值不值得相信。</b>規則寫成 <b>A → B</b>，A 叫「前項」，B 叫「後項」。</p>
+
+  <div class="sh" style="margin:6px 0 10px"><span class="lb">先看一個小例子：深夜 11 點的超商，12 張發票</span></div>
+  <p style="color:var(--soft);font-size:15px;margin:0 0 12px">店員小林一直覺得「泡麵＋茶葉蛋」是本店最強組合。把今晚的 12 張發票攤開，一幕一幕看；下面三個數字都用這 12 張來算。</p>
   <details class="more" id="arVid" style="margin:0 0 16px"><summary>🎬 想用看的？打開教學影片（約 4 分鐘，有字幕）</summary>
     <video controls playsinline preload="none" poster="videos/ar_main_poster.jpg" src="videos/ar_main.mp4" style="display:block;width:100%;border-radius:10px;margin:2px 0 14px;background:#000" onerror="var v=document.getElementById('arVid');if(v)v.hidden=true"></video>
   </details>
@@ -480,34 +518,11 @@ details.myth>summary{color:var(--ink);line-height:1.6}
     <div class="st"><div class="k">轉</div><div class="t">真正的搭檔</div><div class="d">海苔洋芋片很少見，但只要出現，幾乎都帶著無糖綠茶。</div></div>
     <div class="st"><div class="k">合</div><div class="t">用數字說話</div><div class="d">同框次數一樣多，「提升度」卻差很多。這就是關聯法則要算的東西。</div></div>
   </div>
-  <div class="sh" style="margin-top:26px"><span class="lb">換個場景：股市也有「泡麵＋茶葉蛋」</span></div>
-  <div class="cz" id="c6">
-    <h3>📈 真實世界版：跟著大戶買，股票會漲嗎？</h3>
-    <p class="p">換成台股的<b>真實公開資料</b>。集保結算所每週公布每檔股票「大戶（持有超過 400 張）」的持股比例。坊間常說：<b>大戶連續加碼，股價就會漲</b>。我們把「一檔股票的一週」當成一個籃子，檢查這條規則：</p>
-    <div class="msg p" style="margin:0 0 4px"><b>大戶持股比例連續 2 週增加 → 下一週股價上漲</b><br><span style="font-size:13px;color:var(--soft)">60 檔大型股 × 2025 年 12 月～2026 年 12 月（51 週），共 <span id="lhN"></span> 個「股票週」</span></div>
-    <p class="p" style="margin:10px 0 0">先認識兩個數字（④ 會詳細教）：<b>信賴度</b>＝大戶加碼後，下週真的上漲的比例；<b>提升度</b>＝信賴度 ÷「任何一週本來就上漲的比例」。提升度<b>大於 1</b> 才代表大戶加碼真的讓上漲變多，<b>大約等於 1</b> 就是沒關係。</p>
-    <div class="lbl"><span class="sn">1</span>先猜：60 檔一起算，這條規則的提升度大約是？</div>
-    <div class="row" data-guess="c6">
-      <button class="b2" data-v="a">明顯大於 1：跟著大戶買真的比較會漲</button>
-      <button class="b2" data-v="b">大約等於 1：跟上漲沒什麼關係</button>
-      <button class="b2" data-v="c">明顯小於 1：大戶加碼反而會跌</button>
-    </div>
-    <div class="lbl"><span class="sn">2</span>按下去，用真實資料算一次</div>
-    <button class="bh" id="c6go">📈 用 60 檔股票算算看</button>
-    <div class="cz-out" id="c6out"></div>
-  </div>
-</section>
-
-<!-- ==================== STEP 4 核心原理 ==================== -->
-<section class="seg" id="s4">
-  <div class="u-row"><span class="u-step" style="--u:#7B4BB7"><b>STEP 4</b>核心原理</span></div><div style="display:none" class="sh"><span class="no">STEP 4</span><span class="lb">核心原理</span></div>
-  <h2>三個數字，看穿一組搭配</h2>
-  <p class="lede">關聯法則就是：<b>從很多張購物籃裡，找出「買了 A 的人，也常買 B」這種規則，並用三個數字檢查它值不值得相信。</b>規則寫成 <b>A → B</b>，A 叫「前項」，B 叫「後項」。</p>
 
   <div class="core">
     <div class="cc"><div class="q">🧺 項目集</div><div class="t">購物籃裡的一組商品</div>
       <p>例如 {洋芋片, 綠茶}。一張發票就是一個購物籃，裡面的商品組合就是項目集。</p>
-      <p class="ex">故事裡第 5 張發票：{茶葉蛋, 洋芋片, 綠茶}</p></div>
+      <p class="ex">上面第 5 張發票：{茶葉蛋, 洋芋片, 綠茶}</p></div>
     <div class="cc"><div class="q">📣 支持度 Support</div><div class="t">整間店有多常出現這組組合？</div>
       <p class="f">A、B 同框的單數 ÷ 全部單數</p>
       <p>太少見的組合，怕只是偶發，不值得大張旗鼓。</p>
@@ -657,7 +672,7 @@ details.myth>summary{color:var(--ink);line-height:1.6}
     <details class="myth" id="m4"><summary><span class="mq">迷思 4</span>「門檻越低，找到的規則越多越好。」</summary>
       <div class="mb"><b>真相：</b>門檻太低，規則會爆炸，大量只出現一兩次的雜訊會淹沒重點；門檻太高，又會把小眾但精準的搭配濾掉。門檻是要調的，沒有越低越好或越高越好。 <a href="#c4">到 📉 門檻設太死驗證 →</a></div></details>
     <details class="myth" id="m5"><summary><span class="mq">迷思 5</span>「兩組商品同框次數一樣多，關聯就一樣強。」</summary>
-      <div class="mb"><b>真相：</b>故事裡「泡麵＋茶葉蛋」和「洋芋片＋綠茶」都同框 3 張（支持度一樣），提升度卻是 1.0 和 2.4。同框多，可能只是兩樣都熱門。 <a href="#s3">回故事動畫看一次 →</a></div></details>
+      <div class="mb"><b>真相：</b>超商例子裡「泡麵＋茶葉蛋」和「洋芋片＋綠茶」都同框 3 張（支持度一樣），提升度卻是 1.0 和 2.4。同框多，可能只是兩樣都熱門。 <a href="#s4">回 ④ 的超商例子看一次 →</a></div></details>
   </div>
 </section>
 
@@ -871,7 +886,7 @@ var GUESS_OK={g1:"depends",g2:"lose"};
   if(S.guess[g]) show(S.guess[g]);
 });
 
-/* ===================== 第 3 步：故事（12 張發票） ===================== */
+/* ===================== 超商 12 張發票故事（2026-12-16 從第 3 步移到第 4 步開頭） ===================== */
 var RC=[[EGG,NOODLE],[EGG,NOODLE,BEER],[EGG,NOODLE],[NOODLE,ONIGIRI],[EGG,CHIPS,TEA],[EGG,CHIPS,TEA],[CHIPS,TEA],[EGG,TEA],[EGG,TEA,ONIGIRI],[EGG,BEER,SQUID],[EGG,ONIGIRI],[TISSUE,ONIGIRI]];
 function has(r,i){ return r.indexOf(i)>=0; }
 var SCENES=[
@@ -1144,7 +1159,7 @@ var LH=[["1101","台泥",48,27,13,26],["1216","統一",48,16,7,24],["1301","台�
   var T=LH.reduce(function(a,r){ a.N+=r[2]; a.A+=r[3]; a.AB+=r[4]; a.B+=r[5]; return a; },{N:0,A:0,AB:0,B:0});
   function st(r){ var conf=r.A?r.AB/r.A:0, pb=r.B/r.N; return {N:r.N,A:r.A,AB:r.AB,sup:r.AB/r.N,conf:conf,pb:pb,lift:r.A?conf/pb:0}; }
   function one(x){ return st({N:x[2],A:x[3],AB:x[4],B:x[5]}); }
-  var ALL=st(T), SMALL=15; $("lhN").textContent=ALL.N.toLocaleString();
+  var ALL=st(T), SMALL=15; (function(){ var x=LH.filter(function(r){ return r[0]==="2330"; })[0]; if(x){ $("stkN").textContent=x[3]; $("stkK").textContent=x[4]; $("stkP").textContent=pct(x[4]/x[3]); } })(); $("lhN").textContent=ALL.N.toLocaleString();
   var LO=.3, HI=1.9; function xp(v){ return Math.max(0,Math.min(100,(v-LO)/(HI-LO)*100)); }
   function lc(v){ return v>=1.1?"pos":(v<=.9?"neg":"zero"); }
   function verdict(x,s){ if(s.A<SMALL) return '只出現 <b>'+s.A+' 次</b>，樣本太少。提升度 '+f2(s.lift)+' 很可能只是運氣，換一段時間就會變。';
@@ -1230,7 +1245,7 @@ var BANK=[
  {id:"AR-211",lv:2,ty:1,q:"500 張單：A 有 100 張、B 有 50 張、A 和 B 同框 10 張。「A → B」的提升度是？",o:["1.0","0.1","2.0","0.02"],m:[null,"M5","M6","M6"],ex:"信賴度＝10÷100＝10%；B 平常比例＝50÷500＝10%；提升度＝10%÷10%＝1.0，A 對 B 沒有拉抬。"},
  {id:"AR-212",lv:2,ty:4,q:"資料發現「買嬰兒尿布 → 買啤酒」提升度 1.3。下列哪個推論最恰當？",o:["兩者常一起出現，可能跟誰去買、什麼時候買有關，要再查","喝啤酒會讓人想買尿布","買尿布的人都會買啤酒","應該停賣啤酒"],m:[null,"M3","M1",null],ex:"共現不等於因果。可能是「下班順路採買的人」兩樣都買，要再看時間、客群等情境。"},
  {id:"AR-213",lv:2,ty:0,q:"「頻繁項目集」指的是？",o:["支持度達到門檻的商品組合","信賴度很高的規則","店裡最貴的商品組合","只有一個商品的組合"],m:[null,"M6",null,null],ex:"先找出支持度夠高的組合（頻繁項目集），再從裡面寫成 A → B 規則、檢查信賴度和提升度。"},
- {id:"AR-214",lv:2,ty:2,q:"支持度很高的組合，提升度也一定很高嗎？",o:["不一定，兩樣熱門商品各自常被買，同框也多，但提升度可能 ≈ 1","一定，常見就代表關聯強","剛好相反，支持度高提升度一定低","兩個是同一個指標"],m:[null,"M5",null,"M6"],ex:"故事裡泡麵＋茶葉蛋就是例子：同框不少，但茶葉蛋本來就人人買，提升度只有 1.0。"},
+ {id:"AR-214",lv:2,ty:2,q:"支持度很高的組合，提升度也一定很高嗎？",o:["不一定，兩樣熱門商品各自常被買，同框也多，但提升度可能 ≈ 1","一定，常見就代表關聯強","剛好相反，支持度高提升度一定低","兩個是同一個指標"],m:[null,"M5",null,"M6"],ex:"超商例子裡泡麵＋茶葉蛋就是例子：同框不少，但茶葉蛋本來就人人買，提升度只有 1.0。"},
  {id:"AR-215",lv:2,ty:3,q:"在 95% 的發票都塞入「塑膠袋」後，「泡麵 → 塑膠袋」最可能是？",o:["信賴度約 95%，提升度約 1","信賴度約 95%，提升度遠大於 1","信賴度很低，提升度很高","兩個都很低"],m:[null,"M5",null,null],ex:"塑膠袋本來就 95% 的人買，所以任何商品 → 塑膠袋的信賴度都約 95%，但提升度 ≈ 1，只是搭便車。"},
  {id:"AR-216",lv:2,ty:4,q:"推薦系統要決定「推 B 給買 A 的人」，最該優先看什麼？",o:["提升度大於 1，而且支持度夠多","只看信賴度","只看提升度","只看 B 有多熱門"],m:[null,"M5","M2",null],ex:"提升度確認真的有拉抬，支持度確認不是少數特例。只看信賴度會被熱門商品騙，只看提升度會被冷門巧合騙。"},
 
@@ -1387,7 +1402,7 @@ window.addEventListener("stt-station",function(e){ if(e.detail==="diag"||e.detai
 })();
 </script>
 <script src="tutor.js" data-topic="assoc"></script>
-<script>window.PAGER_CFG={"brand": "🛒 關聯法則", "home": "index.html", "color": "#7B4BB7", "bg": "rgba(241,236,248,.94)", "steps": [{"id": "life", "sec": "s1", "label": "生活", "title": "生活問題"}, {"id": "guess", "sec": "s2", "label": "先猜", "title": "先猜答案"}, {"id": "story", "sec": "s3", "label": "故事", "title": "故事動畫"}, {"id": "principle", "sec": "s4", "label": "原理", "title": "核心原理"}, {"id": "lab", "sec": "s5", "label": "實驗", "title": "互動實驗"}, {"id": "chaos", "sec": "s6", "label": "搞亂", "title": "搞亂資料"}, {"id": "myth", "sec": "s7", "label": "迷思", "title": "迷思破解"}, {"id": "quiz", "sec": "s8", "label": "挑戰", "title": "學習挑戰"}, {"id": "diag", "sec": "s9", "label": "診斷", "title": "學習診斷"}, {"id": "next", "sec": "s10", "label": "下一步", "title": "下一步建議"}], "hide": [".rail", ".mast > a"], "firstOnly": [".mast"]};</script>
+<script>window.PAGER_CFG={"brand": "🛒 關聯法則", "home": "index.html", "color": "#7B4BB7", "bg": "rgba(241,236,248,.94)", "steps": [{"id": "life", "sec": "s1", "label": "生活", "title": "生活問題"}, {"id": "guess", "sec": "s2", "label": "先猜", "title": "先猜答案"}, {"id": "story", "sec": "s3", "label": "故事", "title": "真實故事"}, {"id": "principle", "sec": "s4", "label": "原理", "title": "核心原理"}, {"id": "lab", "sec": "s5", "label": "實驗", "title": "互動實驗"}, {"id": "chaos", "sec": "s6", "label": "搞亂", "title": "搞亂資料"}, {"id": "myth", "sec": "s7", "label": "迷思", "title": "迷思破解"}, {"id": "quiz", "sec": "s8", "label": "挑戰", "title": "學習挑戰"}, {"id": "diag", "sec": "s9", "label": "診斷", "title": "學習診斷"}, {"id": "next", "sec": "s10", "label": "下一步", "title": "下一步建議"}], "hide": [".rail", ".mast > a"], "firstOnly": [".mast"]};</script>
 <script>/* ============================================================
    分頁導覽（把「整頁往下捲」的主題變成和 K-means 一樣的十步分頁）
    用法：做上線版.py 會在頁面最後插入兩段 script：
