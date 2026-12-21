@@ -417,6 +417,8 @@ svg.net{display:block;width:100%;height:auto;background:#FDFCFF;border-radius:11
 #nt-intro{scroll-margin-top:70px}
 @container ntg (min-width:860px){#nt .layout{grid-template-columns:minmax(0,1fr) 300px}#nt .side{position:sticky;top:70px}}
 #nt .coach.away{display:none!important}
+#nt .rulebook b{flex:none}  /* 口訣左邊的標籤不要被右邊文字擠扁 */
+#nt .nt-rc.m1{font-size:13px}#nt .nt-rc.m2{font-size:11px}  /* 商品多的發票字小一點，才不會超出卡片 */
 #nt .coach{bottom:84px}  /* 讓出右下角「問問小助教」按鈕 */
 
 /* 2026-12-16 ③ 股市故事 */
@@ -760,9 +762,9 @@ details.myth>summary{color:var(--ink);line-height:1.6}
     <div class="cls">
       <h2>✍️ 判斷口訣</h2>
       <ul class="rulebook">
-        <li><b class="pos">提升度 ＞ 1.5</b><span>真的有關係，可以簽</span></li>
+        <li><b class="pos">提升度 ＞ 1.5</b><span>明顯有關係，可以簽（1～1.5 之間太弱，簽了不一定賺）</span></li>
         <li><b class="zero">提升度 ≈ 1</b><span>沒關係，只是 B 本來就很多人買</span></li>
-        <li><b class="neg">提升度 ＜ 0.7</b><span>互相排斥，買了 A 反而少買 B</span></li>
+        <li><b class="neg">提升度 ＜ 0.7</b><span>明顯互相排斥，買了 A 反而少買 B</span></li>
         <li><b class="neg">支持度太低</b><span>只有一兩張發票，可能是巧合</span></li>
       </ul>
     </div>
@@ -843,7 +845,7 @@ details.myth>summary{color:var(--ink);line-height:1.6}
   <div class="cz" id="c4">
     <h3>📉 4. 門檻設太死</h3>
     <p class="p">把最低支持度一口氣拉到 25%：只有超過四分之一發票都出現的組合才能留下來。</p>
-    <div class="lbl"><span class="sn">1</span>先猜：最有特色的「洋芋片 → 綠茶」（提升度約 3）會？</div>
+    <div class="lbl"><span class="sn">1</span>先猜：最有特色的「洋芋片 → 綠茶」（提升度約 3.5）會？</div>
     <div class="row" data-guess="c4">
       <button class="b2" data-v="a">還在，好規則不怕門檻</button>
       <button class="b2" data-v="b">消失了</button>
@@ -1265,7 +1267,7 @@ function chips(){ const ks=NIGHT.items.concat(R.some(r=>r.fake)?[NIGHT.G[gi].a,N
   $("ca").innerHTML=ks.map(k=>one(k,"",A)).join(""); $("cb").innerHTML=ks.map(k=>one(k," bsel",B)).join(""); }
 $("ca").onclick=e=>{ const c=e.target.closest(".chip"); if(!c) return; A=A===c.dataset.k?null:c.dataset.k; if(B===A) B=null; upd(); };
 $("cb").onclick=e=>{ const c=e.target.closest(".chip"); if(!c) return; B=B===c.dataset.k?null:c.dataset.k; if(A===B) A=null; upd(); };
-function build(){ $("wall").innerHTML='<div class="zone" id="nt-zl"></div>'+R.map(r=>'<div class="nt-rc'+(r.fake?" fake":"")+'" data-id="'+r.id+'">'+r.it.map(k=>'<i data-k="'+k+'">'+P[k][0]+'</i>').join("")+'</div>').join(""); }
+function build(){ $("wall").innerHTML='<div class="zone" id="nt-zl"></div>'+R.map(r=>'<div class="nt-rc'+(r.fake?" fake":"")+(r.it.length>=6?" m2":(r.it.length>=4?" m1":""))+'" data-id="'+r.id+'">'+r.it.map(k=>'<i data-k="'+k+'">'+P[k][0]+'</i>').join("")+'</div>').join(""); }
 const stats=()=>(A&&B)?statsOf(R,A,B):null;
 function layout(){
   const el=$("wall"), W=el.clientWidth; if(!W) return;
@@ -1380,10 +1382,10 @@ function end(){
   const id=ending(), E=ENDS.find(e=>e.id===id), ok=res.filter(Boolean).length, isNew=!gotEnds.includes(id);
   if(isNew){ gotEnds.push(id); saveEnds(gotEnds); }
   try{ const NS=S.lab.night=S.lab.night||{n:0,best:0}; NS.n++; NS.best=Math.max(NS.best,ok); NS.ends=gotEnds.length; NS.last=E.t; save(); logEv("ar_night",{end:id,ok:ok,checks:checks,money:money}); }catch(e){}
-  $("ct").innerHTML=queue()+'<div class="end ending"><div class="art">'+E.art+'</div><span class="tag">結局 '+(ENDS.indexOf(E)+1)+' / '+ENDS.length+(isNew?'・新解鎖！':'')+'</span><h2>'+E.t+'</h2>'+
-    '<div>看穿 '+ok+' / 6 位客人　查了 '+checks+' 次發票　賺了 <b style="color:var(--lamp)">'+(money<0?"-$":"$")+Math.abs(money)+'</b></div><p class="story">'+E.s+'</p>'+
+  $("ct").innerHTML=queue()+'<div class="end ending"><div class="art">'+E.art+'</div><span class="tag">第 '+(ENDS.indexOf(E)+1)+' 號結局（共 '+ENDS.length+' 種）'+(isNew?'・新解鎖！':'')+'</span><h2>'+E.t+'</h2>'+
+    '<div>看穿 '+ok+' / 6 位客人　查了 '+checks+' 次發票　'+(money<0?"虧了":"賺了")+' <b style="color:var(--lamp)">$'+Math.abs(money)+'</b></div><p class="story">'+E.s+(money<0&&id!=="broke"?'<br>不過今晚還是虧錢：簽錯一次賠的比簽對一次賺的多，沒把握時寧可拒絕。':'')+'</p>'+
     '<div class="learn"><b>📚 結局收集 '+gotEnds.length+' / '+ENDS.length+'</b><div class="album">'+ENDS.map(e=>gotEnds.includes(e.id)?'<div><b>'+e.art+'</b>'+e.t+'</div>':'<div class="lk"><b>❔</b>還沒解鎖</div>').join("")+'</div></div>'+
-    '<div class="learn"><b>🌅 天亮了，關聯法則三個數字</b><ol><li><b>提升度</b>：買了 A 的人買 B 的比例，是一般人的幾倍。<b>大於 1 才是真的有關係</b>。</li><li><b>信賴度</b>：買了 A 的人有幾成也買 B。<b>聽起來很高也可能是假的</b>，因為 B 本來就人人買。</li><li><b>支持度</b>：這組合在全部發票裡有多常見。<b>只有一兩張就不能信</b>。</li></ol></div>'+
+    '<div class="learn"><b>🌅 天亮了，關聯法則三個數字</b><ol><li><b>提升度</b>：買了 A 的人買 B 的比例，是一般人的幾倍。<b>明顯大於 1（這個遊戲用 1.5）才是真的有關係</b>。</li><li><b>信賴度</b>：買了 A 的人有幾成也買 B。<b>聽起來很高也可能是假的</b>，因為 B 本來就人人買。</li><li><b>支持度</b>：這組合在全部發票裡有多常見。<b>只有一兩張就不能信</b>。</li></ol></div>'+
     '<div class="btns"><button class="b1" id="nt-ag">🌙 再開一晚（新的發票和客人）</button><button class="b3" id="nt-home">回到開場</button></div></div>';
   $("ag").onclick=newNight; $("home").onclick=()=>{ $("game").classList.remove("on"); $("intro").style.display=""; $("intro").scrollIntoView({block:"start"}); };
   $("coach").classList.remove("on");
