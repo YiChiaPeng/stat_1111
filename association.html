@@ -243,38 +243,182 @@ svg.net{display:block;width:100%;height:auto;background:#FDFCFF;border-radius:11
 .lhpick{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:6px 0 8px;font-size:14px}
 .lhpick select{font:inherit;padding:8px 10px;border:1.5px solid var(--line);border-radius:10px;background:#fff;max-width:100%}
 .lhsrc{font-size:12px;color:var(--faint);line-height:1.6;margin-top:10px}
-/* 2026-12-15 ⑤ 超商店長 7 天挑戰 */
-.shscore{text-align:right;font-size:12px;color:var(--faint)}.shscore b{display:block;font:800 22px/1.2 var(--mono);color:var(--ar-dk)}
-.shdays{display:flex;gap:5px;margin:0 0 14px}.shdays i{flex:1;height:7px;border-radius:99px;background:var(--line)}.shdays i.ok{background:var(--pos)}.shdays i.bad{background:var(--neg)}.shdays i.mid{background:#E0A800}.shdays i.now{background:var(--ar)}
-.shnews{display:flex;gap:10px;align-items:flex-start;background:var(--paper);border-radius:12px;padding:11px 14px;margin-bottom:12px;font-size:14px;line-height:1.6}.shnews .ic{font-size:26px;line-height:1}
-.shsort{display:flex;gap:6px;flex-wrap:wrap;align-items:center;margin:0 0 8px;font-size:13px;color:var(--faint)}
-.shsort .b2{padding:6px 11px;font-size:13px}
-.shtab{width:100%;border-collapse:collapse;font-size:14px}
-.shtab th{font-size:11.5px;color:var(--faint);font-weight:700;text-align:right;padding:6px 8px;border-bottom:1.5px solid var(--line);white-space:nowrap}
-.shtab th:first-child,.shtab td:first-child{text-align:left}
-.shtab td{padding:9px 8px;border-bottom:1px solid var(--line);text-align:right;font-family:var(--mono);white-space:nowrap;cursor:pointer}
-.shtab td:first-child{font-family:var(--sans);white-space:normal}
-.shtab tr:hover td{background:var(--paper)}
-.shtab tr.on td{background:var(--ar-lt);font-weight:700}
-.shtab tr.on td:first-child:before{content:"✅ "}
-.shtab .pos{color:var(--pos);font-weight:700}.shtab .zero{color:var(--zero)}.shtab .neg{color:var(--neg);font-weight:700}
-.shpick{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:12px 0 0;font-size:14px}
-.shslot{flex:1 1 150px;border:2px dashed var(--line);border-radius:11px;padding:9px 12px;color:var(--faint);min-height:44px;display:flex;align-items:center;gap:6px}
-.shslot.f{border-style:solid;border-color:var(--ar);color:var(--ink);background:var(--ar-lt);font-weight:700}
-.shslot button{margin-left:auto;border:0;background:none;font-size:16px;cursor:pointer;color:var(--faint)}
-.shgo{width:100%;margin-top:12px;font-size:16px;padding:13px}
-.shres{display:grid;gap:10px;margin-top:4px}
-.shcard{border:1.5px solid var(--line);border-radius:12px;padding:12px 14px;animation:shin .45s both}
-.shcard:nth-child(2){animation-delay:.15s}
-@keyframes shin{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
-.shcard h4{font-size:15px;margin:0 0 6px;display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap}
-.shcard h4 b{font-family:var(--mono)}.shcard h4 b.pos{color:var(--pos)}.shcard h4 b.neg{color:var(--neg)}.shcard h4 b.zero{color:var(--zero)}
-.shflow{display:flex;gap:6px;align-items:center;flex-wrap:wrap;font-size:13px;color:var(--soft);margin-bottom:6px}
-.shflow span{background:var(--paper);border-radius:8px;padding:3px 8px}.shflow span b{font-family:var(--mono);color:var(--ink)}
-.shnote{font-size:14px;line-height:1.7;color:var(--soft)}
-.shend{text-align:center;padding:8px 0}.shend .stars{font-size:34px;letter-spacing:4px;color:#E0A800}.shend .big{font:800 30px/1.3 var(--mono);color:var(--ar-dk)}
-@media(max-width:560px){.shtab{font-size:13px}.shtab th,.shtab td{padding:8px 5px}.shtab .hn{display:none}}
-@media(prefers-reduced-motion:reduce){.shcard{animation:none}}
+/* 2026-12-21 ⑤ 深夜櫃台（由 文件/深夜櫃台_嵌入/轉成嵌入版.py 產生，全部加 #nt 前綴） */
+#nt{--ar:#7B4BB7;--ar-dk:#4E2C85;--ar-lt:#EFE8F9;--night:#17122E;--night2:#2A2152;--lamp:#FFD66B;--bg:#F5F2FA;--ink:#1F2328;--soft:#5B6168;--faint:#8A9097;--line:#E3DCEC;
+  --pos:#12946F;--zero:#7C828A;--neg:#C0392B;--hl:#FFE08A;--gold:#E0A100;
+  --sans:"Noto Sans TC","Microsoft JhengHei",system-ui,sans-serif;--mono:ui-monospace,Consolas,monospace}
+#nt *{box-sizing:border-box;min-width:0}
+#nt{color:var(--ink);font:400 16px/1.65 var(--sans)}
+#nt button{font:inherit;cursor:pointer}
+#nt button:focus-visible{outline:3px solid var(--lamp);outline-offset:2px}
+@keyframes ntFade{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+@keyframes ntWalk{from{transform:translateX(-30px);opacity:0}to{transform:none;opacity:1}}
+@keyframes ntStamp{from{transform:rotate(-12deg) scale(2.2);opacity:0}to{transform:rotate(-12deg) scale(1);opacity:1}}
+#nt #nt-intro{border-radius:22px;background:radial-gradient(ellipse at 50% 0%,#3A2C70 0%,var(--night) 65%);color:#fff;display:flex;align-items:center;justify-content:center;padding:30px 18px}
+#nt #nt-intro .box{max-width:620px;width:100%;text-align:center}
+#nt #nt-intro svg{width:100%;max-width:440px;height:auto;display:block;margin:0 auto 10px}
+#nt #nt-intro .kick{color:var(--lamp);font-weight:900;letter-spacing:.08em;font-size:14px}
+#nt #nt-intro .nt-h1{font-size:38px;line-height:1.15;margin:4px 0 18px}
+#nt .lines p{margin:0 0 12px;font-size:17.5px;opacity:0;animation:ntFade .6s forwards}
+#nt .note{background:#FFF8E1;color:#4A3A10;border-radius:4px 4px 14px 14px;padding:14px 18px;text-align:left;font-size:16px;transform:rotate(-1deg);box-shadow:0 6px 18px rgba(0,0,0,.3);margin:6px auto 16px;max-width:460px}
+#nt .note b{color:#8A5A00}
+#nt .term{display:inline-block;background:var(--lamp);color:var(--night);font-weight:900;border-radius:6px;padding:0 6px}
+#nt .bell{border:0;background:var(--lamp);color:var(--night);font-weight:900;font-size:19px;border-radius:99px;padding:13px 34px;margin-top:6px;box-shadow:0 0 0 6px rgba(255,214,107,.18)}
+#nt .bell:hover{transform:translateY(-2px)}
+#nt #nt-game{display:none}
+#nt #nt-game.on{display:block}
+#nt .nt-hd{background:var(--night);color:#fff;border-radius:14px}
+#nt .nt-hd .in{padding:10px 18px;display:flex;align-items:center;gap:14px}
+#nt .nt-hd .nt-h1{font-size:18px;margin:0}
+#nt .money{margin-left:auto;font:800 19px var(--mono);color:var(--lamp)}
+#nt .layout{padding:16px 0 0;display:grid;grid-template-columns:minmax(0,1fr);gap:18px;align-items:start}
+#nt .counter{background:linear-gradient(160deg,var(--night),var(--night2));color:#fff;border-radius:20px;padding:16px 20px 20px;box-shadow:0 10px 30px rgba(23,18,46,.25)}
+#nt .queue{display:flex;gap:8px;align-items:center;margin-bottom:14px;font-size:13.5px;color:#B9B2D6}
+#nt .queue i{width:28px;height:28px;border-radius:50%;display:grid;place-items:center;font-style:normal;font-size:14px;font-weight:800;background:rgba(255,255,255,.12)}
+#nt .queue i.now{background:var(--lamp);color:var(--night)}
+#nt .queue i.ok{background:var(--pos)}
+#nt .queue i.bad{background:var(--neg)}
+#nt .queue span{margin-left:auto}
+#nt .ding{font-size:13px;color:var(--lamp);margin-bottom:6px;animation:ntFade .4s}
+#nt .guest{display:flex;gap:16px;align-items:flex-start}
+#nt .av{font-size:64px;line-height:1;flex:none;animation:ntWalk .5s ease-out}
+#nt .bub{background:#fff;color:var(--ink);border-radius:18px;padding:14px 18px;position:relative;flex:1;animation:ntFade .4s .15s both}
+#nt .bub::before{content:"";position:absolute;left:-9px;top:24px;border:9px solid transparent;border-right-color:#fff;border-left:0}
+#nt .bub .nm{font-size:13.5px;color:var(--soft);font-weight:700}
+#nt .bub .say{font-size:19px;font-weight:900;line-height:1.45;margin:3px 0 8px}
+#nt .rule{display:inline-flex;align-items:center;gap:8px;background:var(--ar-lt);color:var(--ar-dk);border-radius:10px;padding:4px 12px;font-weight:800;font-size:15px}
+#nt .rule small{font-weight:400;color:var(--soft)}
+#nt .deal{font-size:14px;color:var(--soft);margin-top:8px}
+#nt .deal b{color:var(--ink)}
+#nt .acts{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px;align-items:center}
+#nt .chk{border:0;background:var(--lamp);color:var(--night);border-radius:12px;padding:10px 18px;font-weight:900;min-height:48px}
+#nt .st{border:3px solid;border-radius:12px;padding:8px 22px;font-size:18px;font-weight:900;background:transparent;min-height:48px}
+#nt .st.y{border-color:#3DDC97;color:#3DDC97}
+#nt .st.n{border-color:#FF7A6B;color:#FF7A6B}
+#nt .st:hover:not(:disabled){background:rgba(255,255,255,.08)}
+#nt .st:disabled,#nt .chk:disabled{opacity:.35;cursor:default}
+#nt .mark{position:absolute;right:14px;top:10px;font-size:28px;font-weight:900;border:4px solid;border-radius:10px;padding:0 10px;transform:rotate(-12deg);animation:ntStamp .35s ease-out;background:rgba(255,255,255,.85)}
+#nt .mark.y{color:var(--pos)}
+#nt .mark.n{color:var(--neg)}
+#nt .next{margin-top:14px;border-radius:16px;padding:14px 18px;animation:ntFade .4s;color:var(--ink)}
+#nt .next.g{background:#DDF5EB}
+#nt .next.r{background:#FDE5E0}
+#nt .next .t{font-size:18px;font-weight:900}
+#nt .next .m{font:800 24px var(--mono)}
+#nt .next p{margin:4px 0 0}
+#nt .b1{border:0;background:var(--lamp);color:var(--night);font-weight:900;border-radius:12px;padding:11px 24px;font-size:16px;min-height:48px}
+#nt .go{display:flex;justify-content:center;margin-top:12px}
+#nt .sec{background:#fff;border:1px solid var(--line);border-radius:20px;padding:16px 18px;margin-top:18px}
+#nt .sech{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;margin-bottom:10px}
+#nt .sech h2{font-size:19px;margin:0;color:var(--ar-dk)}
+#nt .sech small{color:var(--soft);font-size:14px}
+#nt .pr{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+#nt .pr+.pr{margin-top:8px;padding-top:8px;border-top:1px dashed var(--line)}
+#nt .pr .lb{font-weight:800;width:118px;font-size:14.5px}
+#nt .chips{display:flex;gap:6px;flex-wrap:wrap;flex:1}
+#nt .chip{border:2px solid var(--line);background:#fff;border-radius:12px;padding:3px 7px;font-size:22px;line-height:1.2;min-width:48px;min-height:48px}
+#nt .chip span{display:block;font-size:11px;color:var(--soft)}
+#nt .chip:hover{border-color:var(--ar)}
+#nt .chip[aria-pressed="true"]{border-color:var(--ar);background:var(--ar-lt);box-shadow:0 0 0 2px var(--ar)}
+#nt .chip.bsel[aria-pressed="true"]{border-color:#C99A00;background:#FFF5D1;box-shadow:0 0 0 2px var(--gold)}
+@media(max-width:600px){#nt .pr .lb{width:100%}}
+#nt .res{margin-top:14px}
+#nt .empty{text-align:center;color:var(--faint);padding:8px;border:2px dashed var(--line);border-radius:14px}
+#nt .cmp{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:16px;align-items:center}
+@media(max-width:600px){#nt .cmp{grid-template-columns:minmax(0,1fr)}}
+#nt .bar{margin:6px 0}
+#nt .bar .h{display:flex;justify-content:space-between;gap:8px;font-size:14.5px}
+#nt .bar .h b{font-family:var(--mono);white-space:nowrap}
+#nt .bar .tr{height:14px;background:#EEE9F3;border-radius:99px;overflow:hidden;margin-top:3px}
+#nt .bar .tr i{display:block;height:100%;border-radius:99px;transform-origin:left;transition:transform .6s}
+#nt .bar.l .tr i{background:var(--ar)}
+#nt .bar.a .tr i{background:#B8B0C4}
+#nt .x{text-align:center;padding:8px 18px;border-radius:14px;background:var(--bg)}
+#nt .x .v{font:800 40px/1.1 var(--mono)}
+#nt .x .w{font-weight:900}
+#nt .warn{margin-top:8px;background:#FDE5E0;border-radius:10px;padding:7px 12px;font-weight:700;font-size:14.5px}
+#nt .pos{color:var(--pos)}
+#nt .zero{color:var(--zero)}
+#nt .neg{color:var(--neg)}
+#nt .zh{display:flex;gap:12px;font-weight:800;font-size:14.5px;margin:16px 0 8px}
+#nt .zh div{text-align:center;border-radius:10px;padding:4px 0}
+#nt .zh .l{background:var(--ar-lt);color:var(--ar-dk)}
+#nt .zh .r{background:#F1F0F4;color:var(--soft)}
+#nt .wall{position:relative;transition:height .5s}
+#nt .zone{position:absolute;top:0;left:0;bottom:0;border-radius:12px;background:var(--ar-lt);transition:opacity .4s,width .5s}
+#nt .nt-rc{position:absolute;left:0;top:0;width:var(--cw);height:var(--chh);background:#fff;border:1px solid #DCD5E6;border-top:3px solid #CFC6DD;border-radius:4px 4px 8px 8px;box-shadow:0 1px 3px rgba(40,20,80,.08);
+  display:flex;flex-wrap:wrap;align-content:center;justify-content:center;gap:0 1px;font-size:16px;line-height:1.25;padding:2px;
+  transition:transform .6s cubic-bezier(.2,.8,.2,1),border-color .3s,box-shadow .3s}
+#nt .nt-rc i{font-style:normal;border-radius:4px;padding:0 1px;transition:background .3s}
+#nt .nt-rc i.hb{background:var(--hl)}
+#nt .nt-rc.hasb{border-color:var(--gold);box-shadow:0 0 0 1.5px var(--gold)}
+#nt .nt-rc.fake{background:#FFF0EC;border-style:dashed;border-color:var(--neg)}
+#nt .side{display:grid;gap:14px}
+#nt .cls{background:#fff;border:1px solid var(--line);border-radius:20px;padding:16px 18px}
+#nt .cls h2{font-size:18px;margin:0 0 8px;color:var(--ar-dk);display:flex;gap:8px;align-items:center}
+#nt .cls p{margin:0 0 8px;font-size:15px}
+#nt .ex{display:flex;flex-wrap:wrap;gap:6px;margin-top:4px}
+#nt .ex span{background:var(--bg);border-radius:99px;padding:2px 10px;font-size:13px;color:var(--soft)}
+#nt .now-rule{text-align:center;font-size:22px;font-weight:900;background:var(--ar-lt);border-radius:14px;padding:8px;margin-bottom:10px}
+#nt .now-rule small{display:block;font-size:12.5px;font-weight:400;color:var(--soft)}
+#nt .mt{border:2px solid var(--line);border-radius:14px;padding:9px 12px;margin-top:8px;transition:border-color .3s,background .3s}
+#nt .mt .top{display:flex;justify-content:space-between;align-items:baseline;gap:8px}
+#nt .mt .k{font-weight:900}
+#nt .mt .k small{font-weight:400;color:var(--soft);font-size:13px;margin-left:4px}
+#nt .mt .v{font:800 22px var(--mono);color:var(--ar-dk)}
+#nt .mt .f{font-size:13px;color:var(--soft);font-family:var(--mono)}
+#nt .mt .q{font-size:13.5px;color:var(--soft)}
+#nt .mt.trick{border-color:var(--neg);background:#FFF6F4}
+#nt .mt.key{border-color:var(--pos);background:#F1FBF7}
+#nt .tip{margin-top:10px;border-radius:12px;padding:8px 12px;font-size:14.5px;font-weight:700;background:#FFF6DA}
+#nt .rulebook{list-style:none;margin:0;padding:0;font-size:14.5px}
+#nt .rulebook li{display:flex;gap:8px;padding:5px 0;border-bottom:1px dashed var(--line)}
+#nt .rulebook li:last-child{border:0}
+#nt .rulebook b{white-space:nowrap}
+#nt .wait{color:var(--faint);font-size:14.5px;text-align:center;padding:10px;border:2px dashed var(--line);border-radius:14px}
+#nt .end{text-align:center;padding:6px 0}
+#nt .end .r{font-size:42px;color:var(--lamp);letter-spacing:4px}
+#nt .end h2{margin:2px 0 4px;font-size:26px}
+#nt .learn{background:#fff;color:var(--ink);border-radius:16px;padding:14px 18px;text-align:left;margin-top:14px}
+#nt .learn ol{margin:6px 0 0;padding-left:22px}
+#nt .learn li{margin:5px 0}
+#nt .spot{outline:4px solid var(--lamp)!important;outline-offset:4px;position:relative;z-index:5;border-radius:14px}
+#nt .coach{position:fixed;left:50%;bottom:18px;transform:translateX(-50%);z-index:50;width:min(560px,calc(100vw - 24px));background:var(--night);color:#fff;border:2px solid var(--lamp);border-radius:18px;padding:14px 18px;box-shadow:0 12px 30px rgba(0,0,0,.35);display:none}
+#nt .coach.on{display:block;animation:ntFade .35s}
+#nt .coach .s{font-size:13px;color:var(--lamp);font-weight:900}
+#nt .coach .t{font-size:17px;font-weight:700;margin:2px 0 10px}
+#nt .coach .r{display:flex;gap:10px;justify-content:flex-end;align-items:center}
+#nt .coach .skip{border:0;background:none;color:#B9B2D6;text-decoration:underline;margin-right:auto;padding:8px 0}
+#nt .coach .ok{border:0;background:var(--lamp);color:var(--night);font-weight:900;border-radius:10px;padding:8px 18px;min-height:44px}
+#nt .coach .hand{display:inline-block;animation:ntPoke .9s ease-in-out infinite}
+@keyframes ntPoke{50%{transform:translateY(4px)}}
+#nt .ev{display:flex;gap:12px;align-items:center;background:rgba(255,214,107,.14);border:1.5px solid var(--lamp);border-radius:14px;padding:8px 14px;margin-bottom:12px;animation:ntFade .4s}
+#nt .ev .i{font-size:30px}
+#nt .ev b{color:var(--lamp)}
+#nt .ev div{font-size:14.5px;line-height:1.5}
+#nt .dark{position:relative}
+#nt .dark::after{content:"🔦 停電中，看不到發票";position:absolute;inset:0;background:rgba(23,18,46,.92);color:var(--lamp);display:grid;place-items:center;font-weight:900;font-size:20px;border-radius:20px;z-index:6}
+#nt .day{font-size:13px;color:#B9B2D6}
+#nt .ending .art{font-size:70px;line-height:1.1}
+#nt .ending .tag{display:inline-block;background:var(--lamp);color:var(--night);font-weight:900;border-radius:99px;padding:2px 12px;font-size:13px}
+#nt .ending p.story{max-width:520px;margin:8px auto 0;color:#E4DFF5}
+#nt .album{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-top:10px}
+@media(max-width:520px){#nt .album{grid-template-columns:repeat(2,minmax(0,1fr))}}
+#nt .album div{background:var(--bg);border-radius:12px;padding:8px 4px;text-align:center;font-size:12.5px;color:var(--soft)}
+#nt .album div b{display:block;font-size:26px}
+#nt .album div.lk{opacity:.4}
+#nt .btns{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:14px}
+#nt .b3{border:2px solid var(--lamp);background:none;color:var(--lamp);font-weight:900;border-radius:12px;padding:9px 20px;min-height:48px}
+@media(prefers-reduced-motion:reduce){#nt *{transition:none!important;animation:none!important}#nt .lines p{opacity:1}}
+#nt{margin-top:4px}
+#nt .nt-h1,#nt h2{font-family:var(--sans);letter-spacing:0;color:inherit}
+#nt .nt-h1{font-weight:900}
+#nt-game{container:ntg/inline-size;scroll-margin-top:70px}
+#nt-intro{scroll-margin-top:70px}
+@container ntg (min-width:860px){#nt .layout{grid-template-columns:minmax(0,1fr) 300px}#nt .side{position:sticky;top:70px}}
+#nt .coach.away{display:none!important}
+#nt .coach{bottom:84px}  /* 讓出右下角「問問小助教」按鈕 */
+
 /* 2026-12-16 ③ 股市故事 */
 .stk{display:grid;gap:10px;margin:0 0 14px}
 .stk-c{display:grid;grid-template-columns:38px 1fr;gap:12px;background:var(--card);border:1.5px solid var(--line);border-radius:var(--r);padding:14px 16px;margin-bottom:12px}
@@ -562,11 +706,70 @@ details.myth>summary{color:var(--ink);line-height:1.6}
 <!-- ==================== STEP 5 互動實驗 ==================== -->
 <section class="seg" id="s5">
   <div class="u-row"><span class="u-step" style="--u:#7B4BB7"><b>STEP 5</b>互動實驗</span></div><div style="display:none" class="sh"><span class="no">STEP 5</span><span class="lb">互動實驗</span></div>
-  <h2>當 7 天超商店長：用規則決定今天推薦什麼</h2>
-  <p class="lede">你接手一家深夜超商。結帳螢幕有 <b>2 個「加購推薦」版位</b>：客人買了 A，螢幕就跳出「要不要順便帶 B？」。每天開店前，看<b>昨天的發票規則</b>和<b>今天的新聞</b>，挑 2 條規則上架，再按「開門營業」看賺了多少。7 天後看你是幾星店長。</p>
-  <div class="toy" id="shop">
-    <div class="toy-h"><div><div class="tt" id="shDay">第 1 天</div><div class="ts" id="shNews"></div></div><div class="shscore"><span>累積加購毛利</span><b id="shTotal">$0</b></div></div>
-    <div class="toy-b" id="shBody"></div>
+  <h2>深夜櫃台：先查發票，再決定要不要簽約</h2>
+  <p class="lede">你是深夜超商的大夜班店長。半夜一個個廠商來推銷「<b>買了 A 的人，一定也會買 B</b>」，有真有假。用<b>發票牆</b>把發票分兩堆，看旁邊算出的<b>支持度、信賴度、提升度</b>，再蓋章簽約或拒絕。每晚的發票和客人都不一樣，還有隨機事件和 8 種結局可以收集。</p>
+  <div id="nt">
+<div id="nt-intro">
+  <div class="box">
+    <svg viewBox="0 0 440 200" aria-hidden="true">
+      <circle cx="380" cy="36" r="18" fill="#FFE9A8"/><circle cx="388" cy="30" r="16" fill="#2E2360"/>
+      <g fill="#fff" opacity=".7"><circle cx="40" cy="30" r="1.5"/><circle cx="120" cy="18" r="1.2"/><circle cx="210" cy="34" r="1.5"/><circle cx="300" cy="14" r="1.2"/><circle cx="90" cy="60" r="1"/></g>
+      <rect x="0" y="182" width="440" height="18" fill="#0E0A1F"/>
+      <rect x="70" y="70" width="300" height="112" rx="6" fill="#3B2F6E"/>
+      <rect x="70" y="70" width="300" height="30" rx="6" fill="#7B4BB7"/>
+      <text x="220" y="91" text-anchor="middle" font-size="16" font-weight="900" fill="#FFD66B" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">24H 深夜超商</text>
+      <rect x="86" y="112" width="120" height="60" rx="3" fill="#FFE9A8"/>
+      <rect x="234" y="112" width="58" height="70" rx="3" fill="#FFF3C8"/>
+      <rect x="300" y="112" width="54" height="60" rx="3" fill="#FFE9A8"/>
+      <g font-size="20"><text x="96" y="150">🍜🥚🍵🥔</text><text x="306" y="150">🍺🦑</text></g>
+      <text x="254" y="160" font-size="26">🧑</text>
+      <rect x="70" y="180" width="300" height="3" fill="#FFD66B" opacity=".5"/>
+    </svg>
+    <div class="kick">關聯法則 ・ 互動小遊戲</div>
+    <div class="nt-h1">深夜櫃台</div>
+    <div class="lines" id="nt-lines">
+      <p style="animation-delay:.2s">晚上 11 點。你剛接下巷口 24 小時超商的<b>大夜班店長</b>。</p>
+      <p style="animation-delay:1s">老闆留下今晚的<b>一疊發票</b>，還有一張紙條：</p>
+      <div class="note lines" style="animation:ntFade .6s 1.8s both">📝 半夜常有廠商來推銷「<b>買了 A 的人，一定也會買 B</b>，跟我合作吧！」<br>有真有假。<b>先查發票再簽約</b>，簽錯了店要賠錢！</div>
+      <p style="animation-delay:2.6s">從發票裡找出「買了 A 的人也常買 B」的方法，就叫 <span class="term">關聯法則</span>。</p>
+    </div>
+    <button class="bell" id="nt-open" style="animation:ntFade .6s 3.2s both">🔔 開始營業</button>
+  </div>
+</div>
+<div id="nt-game">
+<div class="nt-hd"><div class="in"><div class="nt-h1">🌙 深夜櫃台</div><span class="day" id="nt-dy"></span><span class="money" id="nt-mo">$0</span></div></div>
+<div class="layout">
+  <main>
+    <div class="counter" id="nt-ct"></div>
+    <div class="sec" id="nt-tool">
+      <div class="sech"><h2>🔍 查發票</h2><small>把發票分兩堆，看他說的是真是假</small></div>
+      <div class="pr"><div class="lb">① 買了什麼的人</div><div class="chips" id="nt-ca"></div></div>
+      <div class="pr"><div class="lb">② 也買了什麼</div><div class="chips" id="nt-cb"></div></div>
+      <div class="res" id="nt-res"></div>
+      <div class="zh" id="nt-zh"></div>
+      <div class="wall" id="nt-wall"></div>
+    </div>
+  </main>
+  <aside class="side" aria-label="關聯法則小教室">
+    <div class="cls">
+      <h2>📘 什麼是關聯法則？</h2>
+      <p>從很多張購物紀錄裡，找出「<b>買了 A 的人，也常買 B</b>」這種規律，寫成 <b>A → B</b>。</p>
+      <div class="ex"><span>🏪 超商貨架擺放</span><span>🛵 外送「要不要加購」</span><span>🎬 看了這部的人也看了</span></div>
+    </div>
+    <div class="cls" id="nt-live"></div>
+    <div class="cls">
+      <h2>✍️ 判斷口訣</h2>
+      <ul class="rulebook">
+        <li><b class="pos">提升度 ＞ 1.5</b><span>真的有關係，可以簽</span></li>
+        <li><b class="zero">提升度 ≈ 1</b><span>沒關係，只是 B 本來就很多人買</span></li>
+        <li><b class="neg">提升度 ＜ 0.7</b><span>互相排斥，買了 A 反而少買 B</span></li>
+        <li><b class="neg">支持度太低</b><span>只有一兩張發票，可能是巧合</span></li>
+      </ul>
+    </div>
+  </aside>
+</div>
+</div>
+<div class="coach" id="nt-coach" role="dialog" aria-live="polite"><div class="s" id="nt-coS"></div><div class="t" id="nt-coT"></div><div class="r"><button class="skip" id="nt-coX">跳過教學</button><button class="ok" id="nt-coOk">懂了 →</button></div></div>
   </div>
   <details class="more" id="labMore"><summary>🔬 進階工具：規則地圖＋門檻滑桿（附四個小任務）</summary>
   <p style="font-size:14px;color:var(--soft);margin:10px 0 12px"><b>圓圈</b>是商品（越大＝越多人買），<b>箭頭</b>是一條規則 A → B（越粗＝信賴度越高）。點一支箭頭或表格裡的一列，會拆解那條規則怎麼算。</p>
@@ -714,7 +917,7 @@ details.myth>summary{color:var(--ink);line-height:1.6}
 
 <footer class="foot"><div class="wrap">
   <b>資料說明</b>
-  <p>本單元的超商發票、手搖飲店情境、⑤ 店長挑戰的每日客人與新聞事件皆為教學用模擬資料，依常見購物型態設計，不是任何真實門市的紀錄。</p>
+  <p>本單元的超商發票、手搖飲店情境、⑤ 深夜櫃台的發票、客人與隨機事件皆為教學用模擬資料，依常見購物型態設計，不是任何真實門市的紀錄。</p>
   <p>③ 台股例子為真實公開資料：臺灣集中保管結算所「集保戶股權分散表」（2025-12-19～2026-12-11，每週）與臺灣證券交易所每日收盤價，60 檔大型上市股票；僅用於說明關聯法則，不構成投資建議。</p>
   <p>「尿布與啤酒」是資料探勘課常被引用的故事，但原始出處與細節說法不一，本單元只把它當作引發思考的例子。</p>
   <p>Agrawal, R., Imieliński, T., &amp; Swami, A. (1993). Mining association rules between sets of items in large databases. <i>Proceedings of the ACM SIGMOD</i>, 207–216.</p>
@@ -968,121 +1171,228 @@ function reveal(r){
   } else if(r.a===CHIPS&&r.b===TEA){ m.hidden=false; m.innerHTML="<b>真正的搭檔：</b>洋芋片不常見（支持度不高），但買了洋芋片的人有 "+pct(r.conf)+" 會帶綠茶，是平常的 "+f2(r.lift)+" 倍。這種規則才真的值得拿來做加購推薦。"; }
 }
 
-/* ===================== 2026-12-15 第 5 步：超商店長 7 天挑戰 ===================== */
+/* ===================== 2026-12-21 第 5 步：深夜櫃台（由 文件/深夜櫃台_嵌入/轉成嵌入版.py 產生） ===================== */
 (function(){
-  var PRICE=[13,45,25,39,49,65,35,89], MARGIN=[4,14,8,12,15,20,11,27]; /* 售價與每件毛利（元，模擬） */
-  var DAYS=[
-    {ic:"📅",t:"平常的星期一",d:"沒什麼特別的新聞，客人跟上週差不多。",m:{}},
-    {ic:"🌧️",t:"下雨的星期二",d:"下了一整天雨，出門的人少一點，想吃熱食的人多一點。",m:{nd:1.3,be:.8}},
-    {ic:"🌀",t:"颱風夜",d:"颱風要來了！很多人來囤貨：買了泡麵的人，常常順手抱一串衛生紙。",m:{nd:1.7,ti:1.5,be:1.2},x:[[1,7,3]]},
-    {ic:"⚽",t:"世足轉播之夜",d:"今晚有世足冠軍賽轉播，大家都在找配球賽的零食和飲料。",m:{be:2.6,ch:2.2}},
-    {ic:"📚",t:"期末考週",d:"附近大學期末考，熬夜讀書的學生變多：買綠茶提神的人，常會再帶個御飯糰當宵夜；喝酒的人變少。",m:{te:1.6,on:1.2,be:.5,ch:1.4},x:[[2,6,2.5]]},
-    {ic:"🥶",t:"寒流來襲",d:"氣溫只剩 10 度，冷飲賣不動，熱食大受歡迎。",m:{nd:1.6,te:.6,eg:1.1}},
-    {ic:"🎉",t:"週五小週末",d:"明天放假！下班的人買點酒和零食回家追劇。",m:{be:2,ch:1.8,on:.8}}
-  ];
-  function genDay(seed,m,x){
-    var r=rng(seed), B=[];
-    function M(k){ return m[k]||1; }
-    for(var i=0;i<200;i++){
-      var on=r()<.30*M("on"), nd=r()<Math.min(.95,(on?.12:.42)*M("nd")), eg=r()<Math.min(.95,.72*M("eg")), ch=r()<Math.min(.9,.12*M("ch")),
-          te=r()<Math.min(.95,(ch?.85:.18)*M("te")), be=r()<Math.min(.9,.13*M("be")), ti=r()<Math.min(.9,.06*M("ti"));
-      var sq=r()<(be?.6:.04);
-      var b=[]; if(eg)b.push(EGG); if(nd)b.push(NOODLE); if(te)b.push(TEA); if(ch)b.push(CHIPS); if(be)b.push(BEER); if(sq)b.push(SQUID); if(on)b.push(ONIGIRI); if(ti)b.push(TISSUE);
-      (x||[]).forEach(function(z){ if(b.indexOf(z[0])>=0&&b.indexOf(z[1])<0&&r()<.35) b.push(z[1]); });
-      if(!b.length) b.push(EGG); B.push(b);
-    }
-    return {b:B,c:B.map(function(_,i){return i;}),items:[0,1,2,3,4,5,6,7],label:""};
+const $=id=>document.getElementById("nt-"+id);
+const logEv=(t,d)=>{ try{ if(typeof window.ev==="function") window.ev(t,d); }catch(e){} };  /* 遊戲裡的 ev 是隨機事件，網站的學習紀錄函式改用這個名字叫 */
+const P={egg:["🥚","茶葉蛋"],nd:["🍜","泡麵"],on:["🍙","御飯糰"],tea:["🍵","綠茶"],ch:["🥔","洋芋片"],be:["🍺","啤酒"],sq:["🦑","魷魚絲"],cof:["☕","咖啡"],bread:["🍞","麵包"],ice:["🍦","冰淇淋"],oden:["🍢","關東煮"],juice:["🧃","果汁"],
+  pa:["🍍","鳳梨酥"],gift:["🎁","禮盒"],rb:["🧧","紅包袋"],ora:["🍊","橘子"],cake:["🎂","蛋糕"],cdl:["🕯️","蠟燭"]};
+const COMP=[["be","sq"],["ch","tea"],["cof","bread"],["be","ch"],["ice","juice"]], SUB=[["on","nd"],["bread","on"],["oden","nd"],["ice","oden"]], FAKE=[["pa","gift"],["rb","ora"],["cake","cdl"]];
+const NORMAL=["egg","nd","on","tea","ch","be","sq","cof","bread","ice","oden","juice"];
+const AV=["🧑‍💼","👴","👩‍🍳","🕴️","👨‍🎤","🧕","👩‍💼","🧔","👵","🧑‍🎤"];
+const pick=a=>a[Math.floor(Math.random()*a.length)];
+const shuf=a=>{ for(let i=a.length-1;i>0;i--){ const j=Math.floor(Math.random()*(i+1)); [a[i],a[j]]=[a[j],a[i]]; } return a; };
+const fill=(s,o)=>s.replace(/\{(\w+)\}/g,(_,k)=>o[k]);
+const fx=x=>x>=10?Math.round(x):x.toFixed(1), pc=x=>Math.round(x*100)+"%";
+
+/* ---------- 每晚隨機產生發票與客人 ---------- */
+function statsOf(rs,a,b){ const L=rs.filter(r=>r.it.includes(a)), N=rs.length, lb=L.filter(r=>r.it.includes(b)).length, ab=rs.filter(r=>r.it.includes(b)).length, pl=L.length?lb/L.length:0, pa=N?ab/N:0;
+  return {nL:L.length,lb,N,ab,pl,pa,sup:N?lb/N:0,x:pa?pl/pa:0}; }
+function makeNight(){
+  for(let tries=0;tries<500;tries++){
+    const comps=shuf(COMP.slice()), c1=comps[0], c2=comps.find(p=>!p.some(x=>c1.includes(x)));
+    if(!c2) continue;
+    const used=[...c1,...c2], sub=shuf(SUB.slice()).find(p=>!p.some(x=>used.includes(x))); if(!sub) continue;
+    const popC=["egg","cof"].filter(x=>!used.includes(x)&&!sub.includes(x)); const pop=pick(popC); if(!pop) continue;
+    const taken=[...used,...sub,pop], fillers=shuf(NORMAL.filter(x=>!taken.includes(x))).slice(0,2), items=[...taken,...fillers];
+    const base={}; items.forEach(k=>base[k]=.22); base[pop]=.75; base[sub[0]]=.32; base[sub[1]]=.4; base[c1[0]]=base[c2[0]]=.28;
+    const rs=[];
+    for(let i=0;i<30;i++){ let it=items.filter(k=>Math.random()<base[k]);
+      [c1,c2].forEach(([a,b])=>{ if(it.includes(a)){ if(!it.includes(b)&&Math.random()<.75) it.push(b); } else if(it.includes(b)&&Math.random()<.45) it=it.filter(x=>x!==b); });
+      if(it.includes(sub[0])&&it.includes(sub[1])&&Math.random()<.9) it=it.filter(x=>x!==sub[1]);
+      if(!it.length) it=[pop];
+      rs.push({id:i,it:items.filter(k=>it.includes(k))}); }
+    const ok=(a,b,f)=>{ const s=statsOf(rs,a,b); return f(s)?s:null; };
+    const s1=ok(c1[0],c1[1],s=>s.x>=1.8&&s.nL>=5&&s.lb>=4), s2=ok(c2[0],c2[1],s=>s.x>=1.8&&s.nL>=5&&s.lb>=4), ss=ok(sub[0],sub[1],s=>s.x<=.6&&s.nL>=5);
+    const popA=items.filter(a=>a!==pop).map(a=>({a,s:statsOf(rs,a,pop)})).filter(o=>o.s.pl>=.6&&o.s.x>=.8&&o.s.x<=1.3&&o.s.nL>=5);
+    if(!s1||!s2||!ss||popA.length<2) continue;
+    const fk=pick(FAKE), pA=shuf(popA);
+    let G=[{type:"comp",a:c1[0],b:c1[1]},{type:"comp",a:c2[0],b:c2[1]},{type:"pop",a:pA[0].a,b:pop},{type:"sub",a:sub[0],b:sub[1]},{type:"fake",a:fk[0],b:fk[1]},{type:"pop",a:pA[1].a,b:pop}];
+    const first=G[0]; G=shuf(G.slice(1)); G.unshift(first);
+    const av=shuf(AV.slice()); G.forEach((g,i)=>dress(g,av[i],rs));
+    return {rs,G,items};
   }
-  function today(d){ return genDay(9100+d*37,DAYS[d].m,DAYS[d].x); }
-  /* 商品之間「真正的」搭配強度（模擬世界的設定）：啤酒↔魷魚絲、洋芋片↔綠茶是互補；御飯糰↔泡麵互相取代；其他沒關係＝1；新聞事件當天另有搭配 */
-  function aff(d,a,b){ var k=a+">"+b, base={"4>5":4,"5>4":4,"3>2":3.5,"2>3":3.5,"6>1":.5,"1>6":.5}[k]||1;
-    (DAYS[d].x||[]).forEach(function(z){ if(z[0]===a&&z[1]===b) base=Math.max(base,z[2]); }); return base; }
-  function yesterday(d){ return d===0?BASE:today(d-1); }
-  /* 接受推薦的機率：跟今天的真實提升度有關。提升度 ≤1 幾乎沒人理你 */
-  function yl(d,a,b){ var r=findRule(mine(yesterday(d)),a,b); return r?r.lift:1; }
-  function pAcc(l){ return Math.max(.02,Math.min(.6,.25*(l-1))); }
-  function evalPick(D,TM,a,b,d){ var r=findRule(TM,a,b), l=r?r.lift:1, af=aff(d,a,b), nA=0, has=0, cand=0;
-    D.b.forEach(function(x){ if(x.indexOf(a)>=0){ nA++; if(x.indexOf(b)>=0) has++; else cand++; } });
-    return {nA:nA,has:has,cand:cand,lift:l,aff:af,ev:cand*pAcc(af)*MARGIN[b]}; }
-  var G=S.lab.game=S.lab.game||{day:0,total:0,best:0,hist:[],sort:"conf",picks:[],done:0};
-  function fmt(n){ return (n<0?"-$":"$")+Math.abs(Math.round(n)).toLocaleString(); }
-  function draw(){
-    var d=G.day;
-    $("shTotal").textContent=fmt(G.total);
-    var bar='<div class="shdays">'+DAYS.map(function(_,i){ var h=G.hist[i]; return '<i class="'+(h?(h.ratio>=.7?"ok":(h.ratio>=.35?"mid":"bad")):(i===d&&!G.done?"now":""))+'" title="第 '+(i+1)+' 天"></i>'; }).join("")+'</div>';
-    if(G.done){ return drawEnd(bar); }
-    var DY=DAYS[d]; $("shDay").textContent="第 "+(d+1)+" 天 / 共 7 天"; $("shNews").textContent=DY.ic+" "+DY.t;
-    var YM=mine(yesterday(d));
-    var rules=YM.rules.filter(function(r){ return r.n>=4; });
-    var key=G.sort; rules.sort(function(x,y){ return key==="na"?(y.na-x.na):(y[key]-x[key]); });
-    var picked=function(a,b){ return G.picks.some(function(p){ return p[0]===a&&p[1]===b; }); };
-    var h=bar+'<div class="shnews"><span class="ic">'+DY.ic+'</span><div><b>今天的新聞：'+DY.t+'</b><br>'+DY.d+'</div></div>'+
-      '<div class="lbl" style="font:700 14px/1.4 var(--sans);color:var(--ar-dk);margin:4px 0 8px">📋 昨天 '+YM.N+' 張發票找到的規則（點一列放上推薦版位）</div>'+
-      '<div class="shsort">排序：'+[["conf","🎯 信賴度"],["lift","🚀 提升度"],["na","👥 買 A 的人"]].map(function(o){ return '<button class="b2" data-s="'+o[0]+'" aria-pressed="'+(G.sort===o[0])+'">'+o[1]+'</button>'; }).join("")+'</div>'+
-      '<div class="tw" style="max-height:340px;overflow-y:auto;border:1px solid var(--line);border-radius:10px"><table class="shtab"><thead><tr><th>推薦規則：買了 A → 推薦 B</th><th class="hn">買 A 的人</th><th>🎯 信賴度</th><th>🚀 提升度</th></tr></thead><tbody>'+
-      rules.map(function(r){ return '<tr data-k="'+r.a+'>'+r.b+'" class="'+(picked(r.a,r.b)?"on":"")+'"><td>'+rname(r)+'</td><td class="hn">'+r.na+'</td><td>'+pct(r.conf)+'</td><td class="'+liftCls(r.lift)+'">'+f2(r.lift)+'</td></tr>'; }).join("")+'</tbody></table></div>'+
-      '<div class="shpick">'+[0,1].map(function(i){ var p=G.picks[i]; return '<div class="shslot'+(p?" f":"")+'">'+(p?ITEMS[p[0]].e+" → "+ITEMS[p[1]].e+" "+ITEMS[p[1]].n+'<button data-rm="'+i+'" aria-label="移除">✕</button>':"推薦版位 "+(i+1)+"：還沒選")+'</div>'; }).join("")+'</div>'+
-      '<details class="more" style="margin-top:10px"><summary>💡 店長小抄（卡關再看）</summary><div style="font-size:14px;line-height:1.75;color:var(--soft);padding:6px 2px">推薦只對「<b>買了 A、還沒拿 B</b>」的客人有用。所以好的推薦要：① <b>提升度明顯大於 1</b>：買 A 的人真的比較想要 B；② <b>有夠多客人可以推</b>：買 A 的人不能太少，也不能本來就幾乎都買了 B；③ <b>小心巧合</b>：同框次數很少的規則，提升度可能只是運氣；④ 看新聞：今天客人會多買什麼、哪些東西會被一起買？毛利：魷魚絲 $20、衛生紙 $27、啤酒 $15、泡麵 $14、洋芋片 $12、御飯糰 $11、綠茶 $8、茶葉蛋 $4（每件）。</div></details>'+
-      '<button class="bh shgo" id="shGo" '+(G.picks.length<2?"disabled":"")+'>'+(G.picks.length<2?"先選 2 條規則（還差 "+(2-G.picks.length)+" 條）":"🏪 開門營業！")+'</button>'+
-      '<div id="shRes"></div>';
-    $("shBody").innerHTML=h;
-  }
-  function note(e,a,b,d){
-    var A=ITEMS[a].n, B=ITEMS[b].n;
-    if(e.aff<1.1 && d>0 && (DAYS[d-1].x||[]).some(function(z){ return z[0]===a&&z[1]===b; })) return '昨天（'+DAYS[d-1].t+'）'+A+'和'+B+'真的常一起買，所以昨天的規則看起來很強；但<b>情境結束了</b>，今天大家不再一起買，推了沒什麼用。昨天的規則，今天不一定還準。';
-    if(e.aff<1.1) return '昨天的提升度 <b>'+f2(yl(d,a,b))+'</b>、今天實際 <b>'+f2(e.lift)+'</b>'+(e.lift>=1.3?'，看起來不錯，但這只是發票太少造成的巧合，':'')+'：買'+A+'的人並沒有特別想要'+B+'。'+(e.has>e.cand?'信賴度看起來高，只是因為'+B+'本來就很多人買，推了也是白推。':'推了幾乎沒人理。')+'這個版位等於浪費了。';
-    if(e.cand<10) return '提升度 <b>'+f2(e.lift)+'</b> 很不錯，但能推薦的客人太少（買'+A+'又還沒拿'+B+'的只有 '+e.cand+' 人）。搭配很準，規模卻太小。';
-    return '提升度 <b>'+f2(e.lift)+'</b>，而且有 '+e.cand+' 位「買了'+A+'、還沒拿'+B+'」的客人可以推：<b>這就是好的加購推薦！</b>';
-  }
-  function play(){
-    var d=G.day, D=today(d), TM=mine(D), r=rng(555+d), got=0, cards=[], gotBy=[0,0], accBy=[0,0], seen={};
-    var E=G.picks.map(function(p){ return evalPick(D,TM,p[0],p[1],d); });
-    D.b.forEach(function(x,ci){ G.picks.forEach(function(p,k){ if(x.indexOf(p[0])>=0&&x.indexOf(p[1])<0&&!seen[ci+">"+p[1]]){ if(r()<pAcc(E[k].aff)){ seen[ci+">"+p[1]]=1; accBy[k]++; gotBy[k]+=MARGIN[p[1]]; } } }); });
-    /* 今天的最佳兩個推薦（事後看）：用期望值挑 */
-    var all=[]; TM.rules.forEach(function(rr){ var e=evalPick(D,TM,rr.a,rr.b,d); all.push({a:rr.a,b:rr.b,ev:e.ev}); });
-    all.sort(function(x,y){ return y.ev-x.ev; });
-    var bestPick=[all[0]], bestEV=all[0].ev; for(var i=1;i<all.length;i++){ if(all[i].b!==all[0].b||all[i].a!==all[0].a){ bestPick.push(all[i]); bestEV+=all[i].ev; break; } }
-    var myEV=E[0].ev+E[1].ev, earned=gotBy[0]+gotBy[1], ratio=bestEV>0?Math.max(0,myEV/bestEV):0;
-    G.total+=earned; G.best+=bestEV; G.hist[d]={p:G.picks.slice(),earned:earned,ratio:ratio};
-    var h='<div class="lbl" style="font:700 14px/1.4 var(--sans);color:var(--ar-dk);margin:16px 0 8px">🧾 今天的結算（200 位客人）</div><div class="shres">'+
-      G.picks.map(function(p,k){ var e=E[k], c=gotBy[k]>=60?"pos":(gotBy[k]>=15?"zero":"neg");
-        return '<div class="shcard"><h4><span>'+ITEMS[p[0]].e+' '+ITEMS[p[0]].n+' → '+ITEMS[p[1]].e+' '+ITEMS[p[1]].n+'</span><b class="'+c+'">+'+fmt(gotBy[k])+'</b></h4>'+
-          '<div class="shflow"><span>買'+ITEMS[p[0]].n+' <b>'+e.nA+'</b> 人</span>→<span>本來就買了'+ITEMS[p[1]].n+' <b>'+e.has+'</b></span><span>可以推 <b>'+e.cand+'</b></span>→<span>真的加買 <b>'+accBy[k]+'</b></span></div>'+
-          '<div class="shnote">'+note(e,p[0],p[1],d)+'</div></div>'; }).join("")+'</div>'+
-      '<div class="msg '+(ratio>=.7?"g":(ratio>=.35?"p":"r"))+'">'+(ratio>=.7?'<b>👏 今天選得很好！</b>':(ratio>=.35?'<b>還不錯。</b>':'<b>今天有點可惜。</b>'))+
-      '事後回頭看，今天最賺的兩個推薦是「'+bestPick.map(function(x){ return ITEMS[x.a].e+ITEMS[x.a].n+'→'+ITEMS[x.b].e+ITEMS[x.b].n; }).join('」和「')+'」，平均可多賺約 '+fmt(bestEV)+'；你的選擇平均約 '+fmt(myEV)+'（達成 '+Math.round(ratio*100)+'%）。</div>'+
-      '<button class="b1 shgo" id="shNext">'+(d<6?'下一天 →':'看 7 天總成績 →')+'</button>';
-    if(G.picks.some(function(p){ return p[0]===NOODLE&&p[1]===EGG; }) && S.guess.g1){ var g=S.guess.g1; h+='<div class="msg p"><b>揭曉 ② 猜題 1：</b>泡麵 → 茶葉蛋常一起出現，但茶葉蛋本來就人人買，提升度 ≈ 1。'+(g===GUESS_OK.g1?"✅ 你當時猜對了！":"你當時猜「"+GUESS_TXT.g1[g]+"」，現在知道為什麼不是了。")+'</div>'; }
-    $("shTotal").textContent=fmt(G.total);
-    $("shGo").remove(); $("shBody").querySelectorAll(".shtab tr,.shsort button,.shslot button").forEach(function(x){ x.style.pointerEvents="none"; });
-    $("shRes").innerHTML=h;
-    $("shNext").onclick=function(){ G.picks=[]; if(G.day<6) G.day++; else G.done=1; save(); draw(); $("shop").scrollIntoView({behavior:"smooth",block:"start"}); };
-    G.inDay=0; save(); ev("ar_shop",{day:d+1,earned:Math.round(earned),ratio:Math.round(ratio*100)});
-    setTimeout(function(){ $("shRes").scrollIntoView({behavior:"smooth",block:"start"}); },60);
-  }
-  function drawEnd(bar){
-    $("shDay").textContent="7 天結束！"; $("shNews").textContent="看看你的店長成績";
-    var r=G.best>0?G.total/G.best:0, st=r>=.8?3:(r>=.55?2:(r>=.3?1:0));
-    var t=st===3?"金牌店長：你很會看提升度！":(st===2?"穩健店長：大方向對了":(st===1?"見習店長：還在摸索":"新手店長：再試一次吧"));
-    var wasted=0; G.hist.forEach(function(h){ h.p.forEach(function(p){ if(aff(G.hist.indexOf(h),p[0],p[1])<1.1) wasted++; }); });
-    $("shBody").innerHTML=bar+'<div class="shend"><div class="stars">'+"★★★".slice(0,st)+'<span style="opacity:.25">'+"★★★".slice(st)+'</span></div><div style="font-weight:800;font-size:18px">'+t+'</div>'+
-      '<div class="big">'+fmt(G.total)+'</div><div style="font-size:13.5px;color:var(--faint)">7 天加購毛利（事後最佳約 '+fmt(G.best)+'）</div></div>'+
-      '<div class="msg p"><b>店長心得：</b>'+(wasted?'你有 <b>'+wasted+' 個版位</b>放了其實沒有關聯的規則（例如推茶葉蛋，或只是巧合出現的高提升度），那些客人推不推都一樣。':'你完全沒有浪費版位在沒關聯的規則上，很棒！')+
-      '真正賺錢的推薦，要同時看：<b>提升度</b>（真的有關聯）、<b>能推的人數</b>（支持度和信賴度別太極端），還有<b>情境</b>（新聞改變了大家買什麼，昨天的規則今天不一定還準）。</div>'+
-      '<div class="row" style="justify-content:center;margin-top:12px"><button class="b2" id="shAgain">↺ 再當一次店長</button><a class="b1" href="#s6" style="padding:11px 20px">去 ⑥ 看關聯法則怎麼騙人 →</a></div>';
-    $("shAgain").onclick=function(){ S.lab.game={day:0,total:0,best:0,hist:[],sort:G.sort,picks:[],done:0}; G=S.lab.game; save(); draw(); };
-  }
-  $("shBody").addEventListener("click",function(e){
-    var s1=e.target.closest("[data-s]"); if(s1){ G.sort=s1.dataset.s; save(); draw(); return; }
-    var rm=e.target.closest("[data-rm]"); if(rm){ G.picks.splice(+rm.dataset.rm,1); save(); draw(); return; }
-    var tr=e.target.closest("tr[data-k]"); if(tr){ var p=tr.dataset.k.split(">").map(Number), i=-1;
-      G.picks.forEach(function(q,k){ if(q[0]===p[0]&&q[1]===p[1]) i=k; });
-      if(i>=0) G.picks.splice(i,1); else { if(G.picks.length>=2) G.picks.shift(); G.picks.push(p); }
-      save(); draw(); return; }
-    if(e.target.closest("#shGo")&&G.picks.length===2) play();
-  });
-  if(!G.done && G.hist[G.day]){ G.picks=[]; if(G.day<6) G.day++; else G.done=1; save(); }
-  draw();
+}
+const TXT={
+  comp:{nm:["{A}公司業務","{B}代理商"],say:["買{A}的人超愛配{B}！把{B}擺{A}旁邊，業績一定漲！","{A}跟{B}是天生一對，綁在一起賣吧！"],
+    tip:"這位看起來很誠懇，數字會說話：提升度有沒有大於 1.5？",yes:"{B}真的多賣了！買{A}的人買{B}，是一般人的 {x} 倍。",no:"隔壁店簽了，{B}大賣。提升度 {x}，其實是真的。"},
+  pop:{nm:["賣{B}的阿伯","{B}連鎖的大老闆"],say:["買{A}的人，{c} 都會買{B}！做成套餐啦！","你看，買{A}的人有 {c} 帶走{B}！簽了穩賺！"],trick:"conf",
+    tip:"他拿「信賴度 {c}」唬你。可是{B}本來就很多人買……",yes:"套餐沒人特別買。{B}本來就 {pa} 的人會買，跟{A}沒關係（{x} 倍）。",no:"拒絕得好！{c} 聽起來很高，但{B}本來就 {pa} 的人買，提升度只有 {x}。"},
+  sub:{nm:["{A}工廠老闆娘","{B}批發商"],say:["買{A}的人一定還想來份{B}！做{A}＋{B}組合！","{A}配{B}，吃飽又滿足，合作吧！"],trick:"lift",
+    tip:"提升度小於 1 是什麼意思？",yes:"組合賣不動。買了{A}的人反而少買{B}（提升度 {x}）。",no:"拒絕得好！提升度 {x}，兩個是在搶生意。"},
+  fake:{nm:["神秘的{B}商","戴墨鏡的{A}商"],say:["你看這張發票！買{A}的人 100% 都買了{B}！","證據在這！買{A}的人，全部都有買{B}！"],trick:"lift",key:"sup",
+    tip:"牆上多了一張紅色虛線的發票，是他剛塞進來的。看看支持度。",yes:"被騙了！他的「證據」只有他自己塞的 1 張發票。",no:"看穿了！只有 1 張發票，100% 和超高倍數都不算數。"}
+};
+function dress(g,av,rs){
+  const T=TXT[g.type], s=g.type==="fake"?{pl:1,pa:1/31,x:31}:statsOf(rs,g.a,g.b);
+  g.v={A:P[g.a][1],B:P[g.b][1],c:pc(s.pl),pa:pc(s.pa),x:fx(s.x)};
+  g.av=av; g.nm=fill(pick(T.nm),g.v); g.say=fill(pick(T.say),g.v); g.tip=fill(T.tip,g.v); g.yes=fill(T.yes,g.v); g.no=fill(T.no,g.v);
+  g.good=g.type==="comp"; g.trick=T.trick; g.key=T.key||"lift"; g.fake=g.type==="fake";
+}
+/* ---------- 隨機事件 ---------- */
+const EV=[
+  {id:"typhoon",i:"🌀",t:"颱風夜",d:"老闆打電話來：這位客人的合約，賺跟賠都加倍！"},
+  {id:"boss",i:"🕵️",t:"老闆突擊檢查",d:"老闆站在你後面看。判斷對了獎金 +$300，錯了扣 $300。"},
+  {id:"half",i:"🧾",t:"收銀機卡紙",d:"只印得出一半的發票。發票變少，查到的數字可能不太準。"},
+  {id:"gut",i:"🧑‍🔧",t:"店員小林的直覺",d:""},
+  {id:"dark",i:"🔦",t:"停電了！",d:"發票牆看不到。這次只能靠經驗和客人的話判斷。"},
+  {id:"tip",i:"💰",t:"客人塞小費",d:"客人塞給你 $100 小費。收下了，但別因此心軟喔。"}
+];
+
+/* ---------- 狀態 ---------- */
+let NIGHT,R,ALL,A=null,B=null,gi=0,money=0,res=[],signs=[],checks=0,stamped=false,checked=false,ev=null,lastEv=null,night=0,tutOn=true,tut=0;
+const ENDS=[
+  {id:"broke",art:"💸",t:"店被騙垮了",s:"賠到老闆連夜趕來收回鑰匙。下次記得：先查發票，再簽約。"},
+  {id:"yes",art:"🤝",t:"好好先生",s:"誰來都簽！倉庫堆滿賣不掉的套餐。不是每條「常一起出現」的規則都能信。"},
+  {id:"no",art:"🙅",t:"鐵門店長",s:"誰來都拒絕，一毛沒賠也一毛沒賺。真的有關係的搭配，被隔壁店搶走了。"},
+  {id:"legend",art:"🏆",t:"數據神探",s:"每一位都查證、每一位都看穿。總公司打電話來，想請你去當數據分析師！"},
+  {id:"luck",art:"🍀",t:"天選之人",s:"幾乎沒查發票卻都猜對？運氣很好，但下次可能就沒這麼幸運了。"},
+  {id:"smart",art:"🌟",t:"精明店長",s:"大部分的推銷都被你看穿，老闆很放心把大夜班交給你。"},
+  {id:"normal",art:"😅",t:"平凡的一夜",s:"有對有錯。再開一晚，試著每一位都按「查查看」。"},
+  {id:"bad",art:"🌧️",t:"被騙的一夜",s:"今晚被唬了好幾次。記得：信賴度高不代表有關係，要看提升度。"}
+];
+const loadEnds=()=>{ try{ return JSON.parse(localStorage.getItem("arNightEnds")||"[]"); }catch(e){ return []; } };
+const saveEnds=a=>{ try{ localStorage.setItem("arNightEnds",JSON.stringify(a)); }catch(e){} };
+let gotEnds=loadEnds();
+
+/* ---------- 發票牆 ---------- */
+function setWall(){ const g=NIGHT.G[gi]||{};
+  ALL=NIGHT.rs.map(r=>({id:r.id,it:r.it.slice()})); if(g.fake) ALL.push({id:999,it:[g.a,g.b],fake:1});
+  R=(ev&&ev.id==="half")?shuf(ALL.slice()).slice(0,Math.ceil(ALL.length/2)).sort((x,y)=>x.id-y.id):ALL;
+  A=null;B=null; build(); upd(); }
+function chips(){ const ks=NIGHT.items.concat(R.some(r=>r.fake)?[NIGHT.G[gi].a,NIGHT.G[gi].b]:[]);
+  const one=(k,c,sel)=>'<button class="chip'+c+'" data-k="'+k+'" aria-pressed="'+(sel===k)+'">'+P[k][0]+'<span>'+P[k][1]+'</span></button>';
+  $("ca").innerHTML=ks.map(k=>one(k,"",A)).join(""); $("cb").innerHTML=ks.map(k=>one(k," bsel",B)).join(""); }
+$("ca").onclick=e=>{ const c=e.target.closest(".chip"); if(!c) return; A=A===c.dataset.k?null:c.dataset.k; if(B===A) B=null; upd(); };
+$("cb").onclick=e=>{ const c=e.target.closest(".chip"); if(!c) return; B=B===c.dataset.k?null:c.dataset.k; if(A===B) A=null; upd(); };
+function build(){ $("wall").innerHTML='<div class="zone" id="nt-zl"></div>'+R.map(r=>'<div class="nt-rc'+(r.fake?" fake":"")+'" data-id="'+r.id+'">'+r.it.map(k=>'<i data-k="'+k+'">'+P[k][0]+'</i>').join("")+'</div>').join(""); }
+const stats=()=>(A&&B)?statsOf(R,A,B):null;
+function layout(){
+  const el=$("wall"), W=el.clientWidth; if(!W) return;
+  const cw=W<520?58:66, ch=W<520?50:54, g=6; el.style.setProperty("--cw",cw+"px"); el.style.setProperty("--chh",ch+"px");
+  const L=A?R.filter(r=>r.it.includes(A)):[], O=A?R.filter(r=>!r.it.includes(A)):R, pos={}, vert=W<560, z=$("zl");
+  const place=(list,x0,y0,w)=>{ const per=Math.max(1,Math.floor((w-g)/(cw+g))); list.forEach((r,i)=>pos[r.id]=[x0+g+(i%per)*(cw+g),y0+g+Math.floor(i/per)*(ch+g)]); return Math.ceil(list.length/per)*(ch+g)+g; };
+  let lw=0,H;
+  if(A&&vert){ const h1=place(L,0,0,W), h2=place(O,0,h1+14,W); H=h1+14+h2; z.style.width=W+"px"; z.style.bottom="auto"; z.style.height=h1+"px"; }
+  else { if(A){ const per=Math.max(2,Math.min(4,Math.ceil(Math.sqrt(L.length)))); lw=Math.max(Math.min(per*(cw+g)+g,W*.45),2*(cw+g)+g); }
+    const rx=A?lw+12:0, h1=A?place(L,0,0,lw):0, h2=place(O,rx,0,W-rx); H=Math.max(h1,h2,ch+2*g); z.style.width=lw+"px"; z.style.bottom="0"; z.style.height=""; }
+  el.style.height=H+"px"; z.style.opacity=A?1:0;
+  el.querySelectorAll(".nt-rc").forEach(c=>{ const p=pos[c.dataset.id]; if(p) c.style.transform="translate("+p[0]+"px,"+p[1]+"px)"; });
+  $("zh").innerHTML=A?'<div class="l" style="'+(vert?"flex:1":"width:"+lw+"px")+'">有 '+P[A][0]+' 的 '+L.length+' 張</div><div class="r" style="flex:1">其他 '+O.length+' 張</div>':'<div class="r" style="flex:1">今晚的 '+R.length+' 張發票'+(R.length<ALL.length?"（卡紙，只剩一半）":"")+'</div>';
+}
+function hl(){ $("wall").querySelectorAll(".nt-rc").forEach(c=>{ const h=B&&c.querySelector('i[data-k="'+B+'"]'); c.classList.toggle("hasb",!!h); c.querySelectorAll("i").forEach(i=>i.classList.toggle("hb",i.dataset.k===B)); }); }
+function result(){ const s=stats();
+  if(!s){ $("res").innerHTML='<div class="empty">'+(gi<6?'👆 按櫃台的「🔍 查查看」，或自己點 ① ② 的商品':'自由玩：點 ① ② 的商品')+'</div>'; return; }
+  const few=s.nL<3, cls=few?"zero":(s.x>=1.5?"pos":(s.x<=.7?"neg":"zero")), w=few?"看起來很強……？":(s.x>=1.5?"真的有關係":(s.x<=.7?"互相排斥":"沒什麼關係"));
+  $("res").innerHTML='<div class="cmp"><div><div class="bar l"><div class="h"><span>有 '+P[A][0]+' 的發票裡，有 '+P[B][0]+'</span><b>'+s.lb+'/'+s.nL+' ＝ '+pc(s.pl)+'</b></div><div class="tr"><i style="transform:scaleX('+s.pl+')"></i></div></div>'+
+    '<div class="bar a"><div class="h"><span>全部發票裡，有 '+P[B][0]+'</span><b>'+s.ab+'/'+s.N+' ＝ '+pc(s.pa)+'</b></div><div class="tr"><i style="transform:scaleX('+s.pa+')"></i></div></div></div>'+
+    '<div class="x"><div class="v '+cls+'">'+fx(s.x)+' 倍</div><div class="w '+cls+'">'+w+'</div></div></div>'+
+    (few?'<div class="warn">⚠️ 左邊只有 '+s.nL+' 張，倍數再大也可能是巧合</div>':'');
+}
+function live(){
+  const g=NIGHT&&NIGHT.G[gi], a=A||(g&&g.a), b=B||(g&&g.b);
+  if(!a||!b){ $("live").innerHTML='<h2>🧮 三個數字</h2><div class="wait">點 ① ② 的商品，這裡會算給你看</div>'; return; }
+  const s=stats(), mine=g&&A===g.a&&B===g.b;
+  let h='<h2>🧮 '+(g?'這位客人的規則':'你選的規則')+'</h2><div class="now-rule">'+P[a][0]+' '+P[a][1]+' → '+P[b][0]+' '+P[b][1]+'<small>買了'+P[a][1]+'的人，也會買'+P[b][1]+'</small></div>';
+  if(ev&&ev.id==="dark"&&!stamped){ $("live").innerHTML=h+'<div class="wait">🔦 停電中，算不出來</div>'; return; }
+  if(!s){ $("live").innerHTML=h+'<div class="wait">按「🔍 查查看」，這裡會算出三個數字</div>'; return; }
+  const cls=n=>mine&&checked?(g.key===n?" key":(g.trick===n?" trick":"")):"";
+  h+='<div class="mt'+cls("sup")+'"><div class="top"><span class="k">支持度<small>常不常見</small></span><span class="v">'+pc(s.sup)+'</span></div><div class="f">兩樣都有 '+s.lb+' 張 ÷ 全部 '+s.N+' 張</div></div>'+
+     '<div class="mt'+cls("conf")+'"><div class="top"><span class="k">信賴度<small>買 A 的人幾成也買 B</small></span><span class="v">'+pc(s.pl)+'</span></div><div class="f">'+s.lb+' ÷ 有'+P[A][1]+'的 '+s.nL+' 張</div></div>'+
+     '<div class="mt'+cls("lift")+'" id="nt-mtLift"><div class="top"><span class="k">提升度<small>比一般人多幾倍</small></span><span class="v '+(s.x>=1.5?"pos":(s.x<=.7?"neg":"zero"))+'">'+fx(s.x)+'</span></div><div class="f">'+pc(s.pl)+' ÷ 全部有'+P[B][1]+'的 '+pc(s.pa)+'</div></div>';
+  if(mine&&checked&&g.tip) h+='<div class="tip">💡 '+g.tip+'</div>';
+  $("live").innerHTML=h;
+}
+function upd(){ chips(); layout(); hl(); result(); live(); coach(); }
+
+/* ---------- 新手教學（第一晚第一位） ---------- */
+function TUT(){ const g=NIGHT.G[0], s=statsOf(NIGHT.rs,g.a,g.b);
+  return [{el:"chk",t:'<span class="hand">👆</span> 客人說了一條規則。先別急著蓋章，按「🔍 查查看」用發票驗證。',btn:false},
+    {el:"res",t:"發票分成兩堆了！買"+g.v.A+"的 "+s.nL+" 張裡有 "+s.lb+" 張有"+g.v.B+"（"+pc(s.pl)+"），全部發票只有 "+pc(s.pa)+" 有"+g.v.B+"。差了 "+fx(s.x)+" 倍。",btn:true},
+    {el:"mtLift",t:"這就是關聯法則的三個數字。最重要的是「提升度」：大於 1.5 代表真的有關係。",btn:true},
+    {el:"acts",t:'<span class="hand">👆</span> 提升度 '+fx(s.x)+'，是真的！蓋「✅ 簽約」吧。',btn:false}]; }
+function coach(){
+  document.querySelectorAll(".spot").forEach(e=>e.classList.remove("spot"));
+  const c=$("coach");
+  if(!tutOn||night!==1||gi!==0||!NIGHT||tut>=4){ c.classList.remove("on"); return; }
+  const s=TUT()[tut], el=$(s.el); if(!el) return;
+  el.classList.add("spot");
+  $("coS").textContent="新手教學 "+(tut+1)+" / 4"; $("coT").innerHTML=s.t; $("coOk").hidden=!s.btn;
+  if(!c.classList.contains("on")||c.dataset.s!=tut){ c.dataset.s=tut; c.classList.remove("on"); void c.offsetWidth; c.classList.add("on");
+    const r=el.getBoundingClientRect(); if(r.top<70||r.bottom>innerHeight-170) el.scrollIntoView({behavior:"smooth",block:"center"}); }
+}
+$("coOk").onclick=()=>{ tut++; coach(); };
+$("coX").onclick=()=>{ tutOn=false; coach(); };
+
+/* ---------- 櫃台流程 ---------- */
+function queue(){ return '<div class="queue">'+NIGHT.G.map((_,i)=>'<i class="'+(res[i]!=null?(res[i]?"ok":"bad"):(i===gi?"now":""))+'">'+(res[i]!=null?(res[i]?"✓":"✗"):(i+1))+'</i>').join("")+'<span>第 '+night+' 晚的客人</span></div>'; }
+function rollEvent(){
+  if(night===1&&gi===0) return null;
+  if(Math.random()>.5) return null;
+  const pool=EV.filter(e=>e.id!==(lastEv&&lastEv.id)&&!(e.id==="half"&&NIGHT.G[gi].fake));
+  const e=Object.assign({},pick(pool));
+  if(e.id==="gut"){ const g=NIGHT.G[gi], right=Math.random()<.65; e.say=right===g.good; e.d="小林偷偷說：「我覺得"+(e.say?"這是真的，可以簽":"他在唬你，別簽")+"。」不過小林的直覺不一定準喔。"; }
+  return e;
+}
+function guest(){
+  stamped=false; checked=false; const g=NIGHT.G[gi];
+  ev=rollEvent(); lastEv=ev;
+  if(ev&&ev.id==="tip"){ money+=100; showMoney(); }
+  setWall();
+  const win=ev&&ev.id==="typhoon"?1000:500, lose=ev&&ev.id==="typhoon"?1600:800;
+  $("ct").innerHTML=queue()+(ev?'<div class="ev"><span class="i">'+ev.i+'</span><div><b>隨機事件：'+ev.t+'</b><br>'+ev.d+'</div></div>':'')+
+    '<div class="ding">🔔 叮咚～歡迎光臨</div><div class="guest"><div class="av">'+g.av+'</div><div class="bub" id="nt-bub"><div class="nm">第 '+(gi+1)+' 位・'+g.nm+'</div><div class="say">「'+g.say+'」</div>'+
+    '<span class="rule">規則：'+P[g.a][0]+' → '+P[g.b][0]+' <small>買'+g.v.A+' → 也買'+g.v.B+'</small></span>'+
+    '<div class="deal">簽約拿 <b>$'+win+'</b>　賣不好要賠 <b>$'+lose+'</b></div></div></div>'+
+    '<div class="acts" id="nt-acts"><button class="chk" id="nt-chk">🔍 查查看</button><button class="st y" id="nt-sy">✅ 簽約</button><button class="st n" id="nt-sn">❌ 拒絕</button></div><div id="nt-nx"></div>';
+  $("tool").classList.toggle("dark",!!(ev&&ev.id==="dark")); if(ev&&ev.id==="dark") $("chk").disabled=true;
+  $("chk").onclick=()=>{ A=g.a; B=g.b; checked=true; checks++; if(night===1&&gi===0&&tut===0) tut=1; upd(); if($("game").clientWidth<860&&!(tutOn&&night===1&&gi===0)) $("res").scrollIntoView({behavior:"smooth",block:"center"}); };
+  $("sy").onclick=()=>stamp(true); $("sn").onclick=()=>stamp(false);
+  live(); coach();
+}
+const showMoney=()=>$("mo").textContent=(money<0?"-$":"$")+Math.abs(money);
+function stamp(sign){
+  if(stamped) return; stamped=true; const g=NIGHT.G[gi], right=sign===g.good;
+  if(night===1&&gi===0){ tut=4; coach(); }
+  ["chk","sy","sn"].forEach(id=>$(id).disabled=true);
+  const m=document.createElement("div"); m.className="mark "+(sign?"y":"n"); m.textContent=sign?"簽約":"拒絕"; $("bub").appendChild(m);
+  const k=ev&&ev.id==="typhoon"?2:1; let d=sign?(g.good?500*k:-800*k):0, extra="";
+  if(ev&&ev.id==="boss"){ d+=right?300:-300; extra=right?"老闆點點頭：獎金 +$300。":"老闆皺眉：扣 $300。"; }
+  if(ev&&ev.id==="gut") extra="小林這次"+(ev.say===g.good?"猜對了。":"猜錯了，直覺不可靠！");
+  if(ev&&ev.id==="half"&&checked){ const s=statsOf(R,g.a,g.b), f=statsOf(ALL,g.a,g.b); extra="完整發票算出來是 "+fx(f.x)+" 倍（卡紙時看到 "+fx(s.x)+" 倍）。發票少，數字就會跳。"; }
+  if(ev&&ev.id==="dark") extra="電來了！完整的數字在右邊。";
+  money+=d; res[gi]=right; signs[gi]=sign; showMoney();
+  $("tool").classList.remove("dark");
+  if(!checked||ev&&ev.id==="dark"){ R=ALL; build(); A=g.a; B=g.b; checked=true; upd(); }
+  setTimeout(()=>{
+    $("nx").innerHTML='<div class="next '+(right?"g":"r")+'"><div class="t">☀️ 隔天：'+(right?"判斷正確！":"判斷錯了…")+'</div>'+(d?'<div class="m '+(d>0?"pos":"neg")+'">'+(d>0?"+$":"-$")+Math.abs(d)+'</div>':'')+'<p>'+(sign?g.yes:g.no)+'</p>'+(extra?'<p style="color:var(--soft)">'+extra+'</p>':'')+'</div>'+
+      '<div class="go"><button class="b1" id="nt-gn">'+(gi<5?"🚪 下一位客人":"🌅 打烊結算")+'</button></div>';
+    $("gn").onclick=()=>{ gi++; $("game").scrollIntoView({behavior:"smooth",block:"start"}); gi<6?guest():end(); };
+  },450);
+}
+function ending(){
+  const ok=res.filter(Boolean).length, ns=signs.filter(Boolean).length;
+  if(money<=-1500) return "broke"; if(ns===6) return "yes"; if(ns===0) return "no";
+  if(ok===6&&checks>=5) return "legend"; if(ok>=5&&checks<=2) return "luck"; if(ok>=5) return "smart"; if(ok>=3) return "normal"; return "bad";
+}
+function end(){
+  ev=null; $("tool").classList.remove("dark");
+  const id=ending(), E=ENDS.find(e=>e.id===id), ok=res.filter(Boolean).length, isNew=!gotEnds.includes(id);
+  if(isNew){ gotEnds.push(id); saveEnds(gotEnds); }
+  try{ const NS=S.lab.night=S.lab.night||{n:0,best:0}; NS.n++; NS.best=Math.max(NS.best,ok); NS.ends=gotEnds.length; NS.last=E.t; save(); logEv("ar_night",{end:id,ok:ok,checks:checks,money:money}); }catch(e){}
+  $("ct").innerHTML=queue()+'<div class="end ending"><div class="art">'+E.art+'</div><span class="tag">結局 '+(ENDS.indexOf(E)+1)+' / '+ENDS.length+(isNew?'・新解鎖！':'')+'</span><h2>'+E.t+'</h2>'+
+    '<div>看穿 '+ok+' / 6 位客人　查了 '+checks+' 次發票　賺了 <b style="color:var(--lamp)">'+(money<0?"-$":"$")+Math.abs(money)+'</b></div><p class="story">'+E.s+'</p>'+
+    '<div class="learn"><b>📚 結局收集 '+gotEnds.length+' / '+ENDS.length+'</b><div class="album">'+ENDS.map(e=>gotEnds.includes(e.id)?'<div><b>'+e.art+'</b>'+e.t+'</div>':'<div class="lk"><b>❔</b>還沒解鎖</div>').join("")+'</div></div>'+
+    '<div class="learn"><b>🌅 天亮了，關聯法則三個數字</b><ol><li><b>提升度</b>：買了 A 的人買 B 的比例，是一般人的幾倍。<b>大於 1 才是真的有關係</b>。</li><li><b>信賴度</b>：買了 A 的人有幾成也買 B。<b>聽起來很高也可能是假的</b>，因為 B 本來就人人買。</li><li><b>支持度</b>：這組合在全部發票裡有多常見。<b>只有一兩張就不能信</b>。</li></ol></div>'+
+    '<div class="btns"><button class="b1" id="nt-ag">🌙 再開一晚（新的發票和客人）</button><button class="b3" id="nt-home">回到開場</button></div></div>';
+  $("ag").onclick=newNight; $("home").onclick=()=>{ $("game").classList.remove("on"); $("intro").style.display=""; $("intro").scrollIntoView({block:"start"}); };
+  $("coach").classList.remove("on");
+  A=null; B=null; R=ALL=NIGHT.rs; build(); upd(); live();
+}
+function newNight(){ night++; NIGHT=makeNight(); gi=0; money=0; res=[]; signs=[]; checks=0; lastEv=null; showMoney(); $("dy").textContent="第 "+night+" 晚"; $("game").scrollIntoView({block:"start"}); guest(); }
+$("open").onclick=()=>{ $("intro").style.display="none"; $("game").classList.add("on"); newNight(); logEv("ar_night_open"); };
+const ro=new ResizeObserver(()=>layout()); ro.observe($("wall"));
+if(window.IntersectionObserver){ new IntersectionObserver(es=>{ $("coach").classList.toggle("away",!es[0].isIntersecting); }).observe($("game")); }
 })();
 
 /* ===================== 第 6 步：搞亂資料 ===================== */
@@ -1153,8 +1463,8 @@ var JUDGE=[
   ["c1","c2","c3","c4","c5"].forEach(function(k){ if(S.chaos[k]&&S.chaos[k].done) $(k).classList.add("done"); });
 })();
 
-/* 2026-12-14 台股大戶真實資料（c6）：集保股權分散表＋證交所收盤價預先算好；12-15 已逐一對照集保官網修正日期（原資料庫 2026-06 前晚標一週）並補齊缺週 */
-var LH=[["1101","台泥",48,27,13,26],["1216","統一",48,16,7,24],["1301","台塑",48,10,4,27],["1303","南亞",48,11,7,29],["1326","台化",44,7,4,28],["1402","遠東新",48,14,6,21],["2002","中鋼",48,10,3,20],["2105","正新",44,10,5,23],["2207","和泰車",48,14,6,26],["2301","光寶科",48,14,7,23],["2303","聯電",48,14,9,25],["2308","台達電",48,6,3,26],["2317","鴻海",48,13,4,21],["2324","仁寶",48,12,4,22],["2327","國巨",48,8,6,27],["2330","台積電",48,3,3,27],["2344","華邦電",48,8,2,25],["2345","智邦",48,8,5,26],["2352","佳世達",48,16,10,27],["2353","宏碁",44,14,8,22],["2356","英業達",48,17,9,25],["2357","華碩",48,12,8,25],["2379","瑞昱",48,18,12,26],["2382","廣達",48,17,5,20],["2395","研華",48,10,5,30],["2408","南亞科",48,10,7,28],["2409","友達",48,5,3,28],["2412","中華電",48,23,13,27],["2454","聯發科",48,9,7,25],["2474","可成",48,12,6,22],["2603","長榮",48,29,14,26],["2609","陽明",48,15,7,20],["2610","華航",44,21,10,22],["2615","萬海",48,18,9,22],["2618","長榮航",48,34,20,28],["2801","彰銀",48,17,11,30],["2880","華南金",48,26,17,29],["2881","富邦金",48,19,12,25],["2882","國泰金",48,21,12,28],["2883","凱基金",48,31,16,27],["2884","玉山金",48,24,12,25],["2885","元大金",48,8,2,28],["2886","兆豐金",48,17,8,28],["2887","台新新光金",48,28,16,26],["2890","永豐金",48,17,9,27],["2891","中信金",48,16,9,26],["2892","第一金",48,22,10,28],["2912","統一超",48,15,3,19],["3008","大立光",48,9,2,23],["3034","聯詠",48,19,9,26],["3037","欣興",48,12,6,30],["3045","台灣大",48,21,8,25],["3231","緯創",48,14,7,24],["3481","群創",48,8,4,25],["3711","日月光投控",48,10,7,32],["4904","遠傳",48,19,6,23],["4938","和碩",48,12,4,25],["5871","中租-KY",48,17,5,21],["5880","合庫金",48,24,12,26],["6505","台塑化",48,16,12,26]]; /* [代號,名稱,股票週數,大戶連2週增加次數,其中下週上漲次數,下週上漲總次數] */
+/* 2026-12-14 台股大戶真實資料（c6）：集保股權分散表＋證交所收盤價預先算好；2026-12-16 改成全部直接用集保官網（60 檔×51 週逐筆查詢）＋證交所 MI_INDEX 收盤價重算，見 文件\關聯法則_台股大戶資料計算\ */
+var LH=[["1101","台泥",48,27,13,26],["1216","統一",48,16,7,24],["1301","台塑",48,10,4,27],["1303","南亞",48,11,7,29],["1326","台化",48,8,4,29],["1402","遠東新",48,14,6,21],["2002","中鋼",48,10,3,20],["2105","正新",48,12,6,25],["2207","和泰車",48,14,6,26],["2301","光寶科",48,14,7,23],["2303","聯電",48,14,9,25],["2308","台達電",48,6,3,26],["2317","鴻海",48,13,4,21],["2324","仁寶",48,12,4,22],["2327","國巨",48,8,6,27],["2330","台積電",48,3,3,27],["2344","華邦電",48,8,2,25],["2345","智邦",48,8,5,26],["2352","佳世達",48,16,10,27],["2353","宏碁",48,14,8,24],["2356","英業達",48,17,9,25],["2357","華碩",48,12,8,25],["2379","瑞昱",48,18,12,26],["2382","廣達",48,17,5,20],["2395","研華",48,10,5,30],["2408","南亞科",48,10,7,28],["2409","友達",48,5,3,28],["2412","中華電",48,23,13,27],["2454","聯發科",48,9,7,25],["2474","可成",48,12,6,22],["2603","長榮",48,29,14,26],["2609","陽明",48,15,7,20],["2610","華航",48,23,12,25],["2615","萬海",48,18,9,22],["2618","長榮航",48,34,20,28],["2801","彰銀",48,17,11,30],["2880","華南金",48,26,17,29],["2881","富邦金",48,19,12,25],["2882","國泰金",48,21,12,28],["2883","凱基金",48,31,16,27],["2884","玉山金",48,24,12,25],["2885","元大金",48,8,2,28],["2886","兆豐金",48,17,8,28],["2887","台新新光金",48,28,16,26],["2890","永豐金",48,17,9,27],["2891","中信金",48,16,9,26],["2892","第一金",48,22,10,28],["2912","統一超",48,15,3,19],["3008","大立光",48,9,2,23],["3034","聯詠",48,19,9,26],["3037","欣興",48,12,6,30],["3045","台灣大",48,21,8,25],["3231","緯創",48,14,7,24],["3481","群創",48,8,4,25],["3711","日月光投控",48,10,7,32],["4904","遠傳",48,19,6,23],["4938","和碩",48,12,4,25],["5871","中租-KY",48,17,5,21],["5880","合庫金",48,24,12,26],["6505","台塑化",48,16,12,26]]; /* [代號,名稱,股票週數,大戶連2週增加次數,其中下週上漲次數,下週上漲總次數] */
 (function(){
   var T=LH.reduce(function(a,r){ a.N+=r[2]; a.A+=r[3]; a.AB+=r[4]; a.B+=r[5]; return a; },{N:0,A:0,AB:0,B:0});
   function st(r){ var conf=r.A?r.AB/r.A:0, pb=r.B/r.N; return {N:r.N,A:r.A,AB:r.AB,sup:r.AB/r.N,conf:conf,pb:pb,lift:r.A?conf/pb:0}; }
@@ -1369,7 +1679,7 @@ function renderDiag(){
   [["g1","猜題 1：常同框就代表買 A 會買 B？"],["g2","猜題 2：支持度門檻設很高會怎樣？"]].forEach(function(p){ var g=S.guess[p[0]];
     h+='<div>'+p[1]+'<br>'+(g?(g===GUESS_OK[p[0]]?'<span class="y">✓ 猜對</span>':'<span style="color:var(--acc);font-weight:800">✗ 猜「'+GUESS_TXT[p[0]][g]+'」</span>'):'<span class="n">還沒猜</span>')+'</div>'; });
   h+='</div><div class="ttl">你的實驗紀錄</div><div class="chk">';
-  h+='<div>⑤ 店長挑戰<br>'+(S.lab.game&&S.lab.game.hist&&S.lab.game.hist.length?'<span class="y">玩到第 '+S.lab.game.hist.length+' 天，賺 $'+Math.round(S.lab.game.total)+'</span>':'<span class="n">還沒玩</span>')+'</div>';
+  h+='<div>⑤ 深夜櫃台<br>'+(S.lab.night&&S.lab.night.n?'<span class="y">開了 '+S.lab.night.n+' 晚，最多看穿 '+S.lab.night.best+' / 6 位</span>':'<span class="n">還沒玩</span>')+'</div>';
   h+='<div>⑤ 進階工具<br>'+((S.lab.sel||0)+(S.lab.sl||0)?'<span class="y">調了門檻 '+(S.lab.sl||0)+' 次、看了 '+(S.lab.sel||0)+' 條規則</span>':'<span class="n">還沒玩</span>')+'</div>';
   Object.keys(CZN).forEach(function(k){ var c=S.chaos[k]; h+='<div>'+CZN[k]+'<br>'+(c&&c.done?'<span class="y">✓ 玩過</span>'+(c.ok===1?"（猜對）":(c.ok===0?"（猜錯）":"")):'<span class="n">還沒玩</span>')+'</div>'; });
   h+='</div>';
